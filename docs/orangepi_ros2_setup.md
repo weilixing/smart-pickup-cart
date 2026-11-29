@@ -118,7 +118,16 @@ ros2 launch pickup_description description.launch.py
 ros2 topic list
 ```
 
-## 5. 串口权限（联调 RA8 时再用）
+## 5. 导航软件（不需要雷达也能先装）
+
+完整步骤见 **[docs/orangepi_nav_install.md](orangepi_nav_install.md)**。一键：
+
+```bash
+cd ~/smart-pickup-cart
+bash scripts/install_nav_pkgs.sh
+```
+
+## 6. 串口权限（联调 RA8 时再用）
 
 ```bash
 sudo usermod -aG dialout $USER

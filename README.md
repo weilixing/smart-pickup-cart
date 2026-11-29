@@ -70,3 +70,6 @@ python3 scripts/uart_cmdvel_keys.py /dev/ttyAMA2   # WASD 平移，QE 旋转
 
 RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）。  
 协议与接线：`docs/serial_protocol.md`、`docs/wiring.md`。
+
+导航软件（无雷达可先装）：**[docs/orangepi_nav_install.md](docs/orangepi_nav_install.md)**  
+`bash scripts/install_nav_pkgs.sh`
