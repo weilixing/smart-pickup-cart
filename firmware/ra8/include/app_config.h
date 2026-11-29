@@ -12,8 +12,9 @@
 #define TELEMETRY_LINE_HZ           20u
 #define TELEMETRY_OBS_HZ            20u
 
-#define WHEEL_TRACK_MM              150.0f
-#define TICKS_PER_METER             4000.0f   /* 标定后改 */
+#define WHEEL_TRACK_MM              150.0f  /* 左右轮距，标定后改 */
+#define WHEELBASE_MM                200.0f  /* 前后轴距，麦轮用 */
+#define TICKS_PER_METER             4000.0f
 #define MAX_LINEAR_MM_S             400
 #define MAX_ANGULAR_MRAD_S          2000
 #define ACCEL_MM_S2                 800.0f

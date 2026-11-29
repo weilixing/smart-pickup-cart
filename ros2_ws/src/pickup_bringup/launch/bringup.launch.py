@@ -9,8 +9,8 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
     port_arg = DeclareLaunchArgument(
         "serial_port",
-        default_value="/dev/ttyUSB0",
-        description="RA8 串口设备",
+        default_value="/dev/ttyAMA2",
+        description="RA8 串口（香橙派 UART7）",
     )
 
     description = IncludeLaunchDescription(

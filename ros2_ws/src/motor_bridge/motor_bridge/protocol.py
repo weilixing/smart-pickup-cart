@@ -1,5 +1,7 @@
 """OrangePi 与 RA8 的串口帧编解码，见 docs/serial_protocol.md。"""
 
+from __future__ import annotations
+
 import struct
 
 HEADER = b"\xaa\x55"
@@ -17,11 +19,14 @@ CMD_OBSTACLE = 0x83
 CMD_ARM_STATE = 0x84
 CMD_VOICE_DONE = 0x85
 CMD_IMU = 0x86
+CMD_ACK = 0x90
 
-ODOM_STRUCT = struct.Struct("<iii hh")
+ODOM_STRUCT = struct.Struct("<iii hhh")  # x y theta, vx vy wz
+ODOM_STRUCT_LEGACY = struct.Struct("<iii hh")  # 无 vy
 LINE_STRUCT = struct.Struct("<hBB")
 OBSTACLE_STRUCT = struct.Struct("<HHHB")
 ARM_STATE_STRUCT = struct.Struct("<BBB")
+VEL_STRUCT = struct.Struct("<hhh")  # vx_mm_s, vy_mm_s, wz_mrad_s
 
 
 def _crc8(data: bytes) -> int:
@@ -29,6 +34,10 @@ def _crc8(data: bytes) -> int:
     for byte in data:
         crc ^= byte
     return crc
+
+
+def _i16(value: int) -> int:
+    return max(-32768, min(32767, int(value)))
 
 
 def pack_frame(cmd: int, payload: bytes = b"") -> bytes:
@@ -40,8 +49,10 @@ def pack_set_mode(mode: int) -> bytes:
     return pack_frame(CMD_SET_MODE, bytes([mode & 0xFF]))
 
 
-def pack_set_vel(linear_mm_s: int, angular_mrad_s: int) -> bytes:
-    return pack_frame(CMD_SET_VEL, struct.pack("<hh", linear_mm_s, angular_mrad_s))
+def pack_set_vel(vx_mm_s: int, vy_mm_s: int, wz_mrad_s: int) -> bytes:
+    return pack_frame(
+        CMD_SET_VEL, VEL_STRUCT.pack(_i16(vx_mm_s), _i16(vy_mm_s), _i16(wz_mrad_s))
+    )
 
 
 def pack_heartbeat() -> bytes:

@@ -76,3 +76,14 @@
 实测：**10/10 ACK**。
 
 根因一句话：**FSP 在 SCICLK=Disabled 时生成了错误波特率表，必须运行时重算波特率；香橙派必须用 UART7。**
+
+## 6. 遥控协议（无电机可测）
+
+在 ping 工程上替换为 `firmware/ra8/examples/uart_cmdvel.c`。
+
+```bash
+python3 scripts/uart_cmdvel_test.py /dev/ttyAMA2
+python3 scripts/uart_cmdvel_keys.py /dev/ttyAMA2
+```
+
+SET_VEL 为 vx/vy/wz 各 int16；有速度时 LED3 常亮，ACK 回显 6 字节速度。

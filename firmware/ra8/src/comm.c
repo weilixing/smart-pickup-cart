@@ -41,9 +41,15 @@ static void handle_frame(uint8_t cmd, const uint8_t *payload, uint8_t len)
         }
         break;
     case PROTO_CMD_SET_VEL:
-        if (len >= 4) {
-            g_cmd.cmd_linear_mm_s = (int16_t)(payload[0] | (payload[1] << 8));
-            g_cmd.cmd_angular_mrad_s = (int16_t)(payload[2] | (payload[3] << 8));
+        if (len >= 6) {
+            g_cmd.cmd_vx_mm_s = (int16_t)(payload[0] | (payload[1] << 8));
+            g_cmd.cmd_vy_mm_s = (int16_t)(payload[2] | (payload[3] << 8));
+            g_cmd.cmd_wz_mrad_s = (int16_t)(payload[4] | (payload[5] << 8));
+        } else if (len >= 4) {
+            /* 兼容旧 4 字节：vx + wz，无横移 */
+            g_cmd.cmd_vx_mm_s = (int16_t)(payload[0] | (payload[1] << 8));
+            g_cmd.cmd_vy_mm_s = 0;
+            g_cmd.cmd_wz_mrad_s = (int16_t)(payload[2] | (payload[3] << 8));
         }
         break;
     case PROTO_CMD_HEARTBEAT:

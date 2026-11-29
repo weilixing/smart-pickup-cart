@@ -5,7 +5,8 @@ import rclpy
 from geometry_msgs.msg import Quaternion, Twist
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
-from std_msgs.msg import Bool, Float32, Int32, String, UInt8
+from std_msgs.msg import Bool, Float32, UInt8
+from std_msgs.msg import String
 
 from . import protocol
 
@@ -23,24 +24,27 @@ def yaw_to_quat(yaw: float) -> Quaternion:
 
 
 class MotorBridge(Node):
-    """串口桥：cmd_vel / 模式 / 臂 / 语音下行；里程计、循迹、避障、臂状态上行。"""
+    """串口桥：cmd_vel（含横移 linear.y）下行；里程计等上行。"""
 
     def __init__(self) -> None:
         super().__init__("motor_bridge")
-        self.declare_parameter("port", "/dev/ttyUSB0")
+        self.declare_parameter("port", "/dev/ttyAMA2")
         self.declare_parameter("baud", 115200)
         self.declare_parameter("cmd_rate", 20.0)
 
-        if serial is None:
-            raise RuntimeError("缺少 pyserial：sudo apt install python3-serial")
-
-        port = self.get_parameter("port").value
-        baud = self.get_parameter("baud").value
-        self._ser = serial.Serial(port, baud, timeout=0.1)
+        port = str(self.get_parameter("port").value)
+        baud = int(self.get_parameter("baud").value)
+        self._mock = port.lower() in ("mock", "none", "")
         self._write_lock = threading.Lock()
         self._parser = protocol.FrameParser()
         self._last_cmd = Twist()
-        self._mode = 1  # 默认遥控，任务时切到 2
+        self._mode = 1
+        self._ser = None
+
+        if not self._mock:
+            if serial is None:
+                raise RuntimeError("缺少 pyserial：sudo apt install python3-serial")
+            self._ser = serial.Serial(port, baud, timeout=0.1)
 
         self._odom_pub = self.create_publisher(Odometry, "odom", 10)
         self._line_err_pub = self.create_publisher(Float32, "line/error_mm", 10)
@@ -50,28 +54,38 @@ class MotorBridge(Node):
         self._arm_busy_pub = self.create_publisher(Bool, "arm/busy", 10)
         self._arm_ok_pub = self.create_publisher(Bool, "arm/ok", 10)
         self._voice_done_pub = self.create_publisher(UInt8, "voice/done", 10)
+        self._ack_pub = self.create_publisher(String, "mcu/ack", 10)
 
         self.create_subscription(Twist, "cmd_vel", self._on_cmd_vel, 10)
         self.create_subscription(UInt8, "mcu/mode", self._on_mode, 10)
         self.create_subscription(UInt8, "arm/seq", self._on_arm_seq, 10)
         self.create_subscription(UInt8, "voice/play", self._on_voice, 10)
 
-        rate = self.get_parameter("cmd_rate").value
+        rate = float(self.get_parameter("cmd_rate").value)
         self.create_timer(1.0 / rate, self._send_velocity)
         self.create_timer(1.0, self._send_heartbeat)
 
         self._running = True
-        self._reader = threading.Thread(target=self._read_loop, daemon=True)
-        self._reader.start()
-        self.get_logger().info(f"串口已打开 {port} @ {baud}")
+        if not self._mock:
+            self._reader = threading.Thread(target=self._read_loop, daemon=True)
+            self._reader.start()
+            self._write(protocol.pack_set_mode(1))
+            self.get_logger().info(f"串口已打开 {port} @ {baud}（麦轮 SET_VEL=vx,vy,wz）")
+        else:
+            self.get_logger().warn("mock 模式：不打开串口，只记录 cmd_vel")
 
     def destroy_node(self):
         self._running = False
         try:
             self._write(protocol.pack_set_mode(0))
-            self._write(protocol.pack_set_vel(0, 0))
+            self._write(protocol.pack_set_vel(0, 0, 0))
         except Exception:
             pass
+        if self._ser is not None:
+            try:
+                self._ser.close()
+            except Exception:
+                pass
         super().destroy_node()
 
     def _on_cmd_vel(self, msg: Twist) -> None:
@@ -90,19 +104,26 @@ class MotorBridge(Node):
     def _send_velocity(self) -> None:
         if self._mode != 1:
             return
-        linear_mm_s = int(self._last_cmd.linear.x * 1000.0)
-        angular_mrad_s = int(self._last_cmd.angular.z * 1000.0)
-        self._write(protocol.pack_set_vel(linear_mm_s, angular_mrad_s))
+        vx = int(self._last_cmd.linear.x * 1000.0)
+        vy = int(self._last_cmd.linear.y * 1000.0)
+        wz = int(self._last_cmd.angular.z * 1000.0)
+        frame = protocol.pack_set_vel(vx, vy, wz)
+        if self._mock:
+            self.get_logger().info(f"mock SET_VEL vx={vx} vy={vy} wz={wz} {frame.hex()}")
+            return
+        self._write(frame)
 
     def _send_heartbeat(self) -> None:
         self._write(protocol.pack_heartbeat())
 
     def _write(self, frame: bytes) -> None:
+        if self._ser is None:
+            return
         with self._write_lock:
             self._ser.write(frame)
 
     def _read_loop(self) -> None:
-        while self._running:
+        while self._running and self._ser is not None:
             data = self._ser.read(256)
             if not data:
                 continue
@@ -110,8 +131,14 @@ class MotorBridge(Node):
                 self._dispatch(cmd, payload)
 
     def _dispatch(self, cmd: int, payload: bytes) -> None:
-        if cmd == protocol.CMD_ODOM and len(payload) == protocol.ODOM_STRUCT.size:
-            self._publish_odom(payload)
+        if cmd == protocol.CMD_ACK:
+            msg = String()
+            msg.data = payload.hex()
+            self._ack_pub.publish(msg)
+        elif cmd == protocol.CMD_ODOM and len(payload) == protocol.ODOM_STRUCT.size:
+            self._publish_odom(payload, legacy=False)
+        elif cmd == protocol.CMD_ODOM and len(payload) == protocol.ODOM_STRUCT_LEGACY.size:
+            self._publish_odom(payload, legacy=True)
         elif cmd == protocol.CMD_LINE and len(payload) == protocol.LINE_STRUCT.size:
             err, on_line, station = protocol.LINE_STRUCT.unpack(payload)
             self._line_err_pub.publish(Float32(data=float(err)))
@@ -129,8 +156,16 @@ class MotorBridge(Node):
         elif cmd == protocol.CMD_VOICE_DONE and len(payload) >= 1:
             self._voice_done_pub.publish(UInt8(data=payload[0]))
 
-    def _publish_odom(self, payload: bytes) -> None:
-        x_mm, y_mm, theta_mrad, v_mm_s, w_mrad_s = protocol.ODOM_STRUCT.unpack(payload)
+    def _publish_odom(self, payload: bytes, legacy: bool) -> None:
+        if legacy:
+            x_mm, y_mm, theta_mrad, vx_mm_s, w_mrad_s = protocol.ODOM_STRUCT_LEGACY.unpack(
+                payload
+            )
+            vy_mm_s = 0
+        else:
+            x_mm, y_mm, theta_mrad, vx_mm_s, vy_mm_s, w_mrad_s = protocol.ODOM_STRUCT.unpack(
+                payload
+            )
         msg = Odometry()
         msg.header.stamp = self.get_clock().now().to_msg()
         msg.header.frame_id = "odom"
@@ -138,7 +173,8 @@ class MotorBridge(Node):
         msg.pose.pose.position.x = x_mm / 1000.0
         msg.pose.pose.position.y = y_mm / 1000.0
         msg.pose.pose.orientation = yaw_to_quat(theta_mrad / 1000.0)
-        msg.twist.twist.linear.x = v_mm_s / 1000.0
+        msg.twist.twist.linear.x = vx_mm_s / 1000.0
+        msg.twist.twist.linear.y = vy_mm_s / 1000.0
         msg.twist.twist.angular.z = w_mrad_s / 1000.0
         self._odom_pub.publish(msg)
 

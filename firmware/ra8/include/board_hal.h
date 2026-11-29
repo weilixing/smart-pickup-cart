@@ -15,6 +15,8 @@ void     board_delay_ms(uint32_t ms);
 
 /* 电机：duty ∈ [-1000, 1000]，负值为反转 */
 void board_motor_set_duty(int16_t left_duty, int16_t right_duty);
+/* 麦轮四驱：前左 / 前右 / 后左 / 后右。未接 4 路 PWM 时 stub 会折成左右两路。 */
+void board_motor_set_duty4(int16_t fl, int16_t fr, int16_t rl, int16_t rr);
 
 /* 编码器累计脉冲（可正可负） */
 int32_t board_encoder_left(void);

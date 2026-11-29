@@ -14,7 +14,7 @@
 
 /* 下行 */
 #define PROTO_CMD_SET_MODE  0x01u /* uint8: 0停 1遥控 2循迹任务 3急停 */
-#define PROTO_CMD_SET_VEL   0x02u /* int16 linear_mm_s + int16 angular_mrad_s */
+#define PROTO_CMD_SET_VEL   0x02u /* int16 vx_mm_s + int16 vy_mm_s + int16 wz_mrad_s（麦轮横移） */
 #define PROTO_CMD_HEARTBEAT 0x03u
 #define PROTO_CMD_ARM_SEQ   0x10u /* uint8 seq_id: 0回零 1抓取 2投放 */
 #define PROTO_CMD_ARM_JOINT 0x11u /* uint8 joint + uint16 angle_cdeg */
@@ -27,12 +27,14 @@
 #define PROTO_CMD_ARM_STATE  0x84u
 #define PROTO_CMD_VOICE_DONE 0x85u
 #define PROTO_CMD_IMU        0x86u
+#define PROTO_CMD_ACK        0x90u /* 下行帧应答：payload[0]=原 CMD；SET_VEL 时再跟 6 字节回显 */
 
 typedef struct __attribute__((packed)) {
     int32_t x_mm;
     int32_t y_mm;
     int32_t theta_mrad;
-    int16_t v_mm_s;
+    int16_t vx_mm_s;
+    int16_t vy_mm_s;
     int16_t w_mrad_s;
 } proto_odom_t;
 

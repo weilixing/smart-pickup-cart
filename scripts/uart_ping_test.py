@@ -2,7 +2,7 @@
 """向 RA8 发送协议心跳，看是否回 ACK(0x90) —— 双板串口冒烟测试。
 
 用法（香橙派上）：
-  python3 scripts/uart_ping_test.py /dev/ttyUSB0
+  python3 scripts/uart_ping_test.py /dev/ttyAMA2
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ def pack(cmd: int, payload: bytes = b"") -> bytes:
 
 
 def main() -> None:
-    port = sys.argv[1] if len(sys.argv) > 1 else "/dev/ttyUSB0"
+    port = sys.argv[1] if len(sys.argv) > 1 else "/dev/ttyAMA2"
     ser = serial.Serial(port, 115200, timeout=0.3)
     print(f"打开 {port} @ 115200")
     hb = pack(0x03)

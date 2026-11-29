@@ -1,6 +1,7 @@
 # 基于 ROS2 的智能取货小车
 
-按开题报告方案实现：**循迹行进 → 超声波避障 → 四自由度舵机机械臂抓取投放 → 返航 → 关键节点语音播报**。
+双板 ROS2 取货小车：**麦轮底盘遥控（含横移）→ 雷达导航 → 取货投放 → 语音**。  
+当前已打通 OrangePi UART7 ↔ RA8 SCI1；底盘采购期间先跑 `/cmd_vel` 协议。
 
 双板架构：
 
@@ -57,7 +58,15 @@ docs/                   # 机械规格、串口协议、接线表、开题底稿
 
 ```bash
 cd ros2_ws && colcon build && source install/setup.bash
-ros2 launch pickup_bringup bringup.launch.py serial_port:=/dev/ttyUSB0
+ros2 launch pickup_bringup teleop.launch.py serial_port:=/dev/ttyAMA2
 ```
 
-协议与接线见 `docs/serial_protocol.md`、`docs/wiring.md`。
+无 ROS 串口遥控（推荐先做）：
+
+```bash
+python3 scripts/uart_cmdvel_test.py /dev/ttyAMA2
+python3 scripts/uart_cmdvel_keys.py /dev/ttyAMA2   # WASD 平移，QE 旋转
+```
+
+RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）。  
+协议与接线：`docs/serial_protocol.md`、`docs/wiring.md`。

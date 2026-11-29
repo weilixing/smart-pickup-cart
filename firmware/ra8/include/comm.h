@@ -6,8 +6,9 @@
 
 typedef struct {
     uint8_t mode;              /* 0停 1遥控 2循迹 3急停 */
-    int16_t cmd_linear_mm_s;
-    int16_t cmd_angular_mrad_s;
+    int16_t cmd_vx_mm_s;
+    int16_t cmd_vy_mm_s;
+    int16_t cmd_wz_mrad_s;
     uint8_t arm_seq_req;       /* 0xFF=无新请求 */
     uint8_t voice_index_req;   /* 0xFF=无 */
     uint32_t last_rx_ms;

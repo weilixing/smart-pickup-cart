@@ -28,9 +28,13 @@ void board_motor_set_duty(int16_t left_duty, int16_t right_duty)
 {
     (void)left_duty;
     (void)right_duty;
-    /* stub：假编码器随 duty 走动，便于无板冒烟 */
     g_enc_l += left_duty / 100;
     g_enc_r += right_duty / 100;
+}
+
+void board_motor_set_duty4(int16_t fl, int16_t fr, int16_t rl, int16_t rr)
+{
+    board_motor_set_duty((int16_t)((fl + rl) / 2), (int16_t)((fr + rr) / 2));
 }
 
 int32_t board_encoder_left(void)

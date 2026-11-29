@@ -59,21 +59,24 @@ void app_loop(void)
     if ((now - g_last_1khz) >= (1000u / MOTOR_CTRL_HZ)) {
         g_last_1khz = now;
 
-        int16_t lin = 0;
-        int16_t ang = 0;
+        int16_t vx = 0;
+        int16_t vy = 0;
+        int16_t wz = 0;
         if (!force_stop && cmd->mode == 1) {
-            lin = cmd->cmd_linear_mm_s;
-            ang = cmd->cmd_angular_mrad_s;
+            vx = cmd->cmd_vx_mm_s;
+            vy = cmd->cmd_vy_mm_s;
+            wz = cmd->cmd_wz_mrad_s;
         } else if (!force_stop && cmd->mode == 2) {
-            line_get_cmd(&lin, &ang);
-            obstacle_apply(&lin, &ang);
+            line_get_cmd(&vx, &wz);
+            obstacle_apply(&vx, &wz);
+            vy = 0;
         }
 
         if (force_stop) {
             motor_estop();
         } else {
             motor_clear_estop();
-            motor_set_target(lin, ang);
+            motor_set_target(vx, vy, wz);
         }
         motor_update_1khz();
     }
