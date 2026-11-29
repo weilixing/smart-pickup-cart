@@ -5,15 +5,16 @@ import rclpy
 from geometry_msgs.msg import Quaternion, Twist
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
-from std_msgs.msg import Bool, Float32, UInt8
-from std_msgs.msg import String
+from std_msgs.msg import Bool, Float32, String, UInt8
 
 from . import protocol
 
 try:
     import serial
+    from serial import SerialException
 except ImportError:  # pragma: no cover
     serial = None
+    SerialException = OSError  # type: ignore[misc, assignment]
 
 
 def yaw_to_quat(yaw: float) -> Quaternion:
@@ -40,6 +41,8 @@ class MotorBridge(Node):
         self._last_cmd = Twist()
         self._mode = 1
         self._ser = None
+        self._reader = None
+        self._running = True
 
         if not self._mock:
             if serial is None:
@@ -65,7 +68,6 @@ class MotorBridge(Node):
         self.create_timer(1.0 / rate, self._send_velocity)
         self.create_timer(1.0, self._send_heartbeat)
 
-        self._running = True
         if not self._mock:
             self._reader = threading.Thread(target=self._read_loop, daemon=True)
             self._reader.start()
@@ -76,16 +78,22 @@ class MotorBridge(Node):
 
     def destroy_node(self):
         self._running = False
+        ser = self._ser
+        self._ser = None
         try:
-            self._write(protocol.pack_set_mode(0))
-            self._write(protocol.pack_set_vel(0, 0, 0))
+            if ser is not None and ser.is_open:
+                with self._write_lock:
+                    ser.write(protocol.pack_set_mode(0))
+                    ser.write(protocol.pack_set_vel(0, 0, 0))
         except Exception:
             pass
-        if self._ser is not None:
-            try:
-                self._ser.close()
-            except Exception:
-                pass
+        try:
+            if ser is not None and ser.is_open:
+                ser.close()
+        except Exception:
+            pass
+        if self._reader is not None and self._reader.is_alive():
+            self._reader.join(timeout=0.5)
         super().destroy_node()
 
     def _on_cmd_vel(self, msg: Twist) -> None:
@@ -117,17 +125,31 @@ class MotorBridge(Node):
         self._write(protocol.pack_heartbeat())
 
     def _write(self, frame: bytes) -> None:
-        if self._ser is None:
+        ser = self._ser
+        if ser is None or not self._running:
             return
-        with self._write_lock:
-            self._ser.write(frame)
+        try:
+            with self._write_lock:
+                if self._ser is None:
+                    return
+                ser.write(frame)
+        except (SerialException, OSError, TypeError, ValueError):
+            pass
 
     def _read_loop(self) -> None:
-        while self._running and self._ser is not None:
-            data = self._ser.read(256)
+        while self._running:
+            ser = self._ser
+            if ser is None:
+                break
+            try:
+                data = ser.read(256)
+            except (SerialException, OSError, TypeError, ValueError):
+                break
             if not data:
                 continue
             for cmd, payload in self._parser.feed(data):
+                if not self._running:
+                    break
                 self._dispatch(cmd, payload)
 
     def _dispatch(self, cmd: int, payload: bytes) -> None:
@@ -184,9 +206,18 @@ def main(args=None) -> None:
     node = MotorBridge()
     try:
         rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
     finally:
-        node.destroy_node()
-        rclpy.shutdown()
+        try:
+            node.destroy_node()
+        except Exception:
+            pass
+        try:
+            if rclpy.ok():
+                rclpy.shutdown()
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":
