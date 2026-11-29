@@ -114,6 +114,12 @@ void board_motor_set_duty(int16_t left_duty, int16_t right_duty)
     (void)right_duty;
 }
 
+void board_motor_set_duty4(int16_t fl, int16_t fr, int16_t rl, int16_t rr)
+{
+    /* TODO: 麦轮四路 PWM；未接齐时先折成左右两路 */
+    board_motor_set_duty((int16_t)((fl + rl) / 2), (int16_t)((fr + rr) / 2));
+}
+
 int32_t board_encoder_left(void)
 {
     /* TODO: 左编码器累计脉冲 */
