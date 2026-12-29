@@ -1,0 +1,1948 @@
+{
+  "source_xml": "pickup_power_draft.xml",
+  "source_sha256": "bdeb0472d8d84007474cf991508bb36310bcbeffd348787367627f5dd90a6d99",
+  "components": 82,
+  "nets": 46,
+  "assigned_footprints": 82,
+  "missing_footprints": 0,
+  "parts": [
+    {
+      "reference": "C1",
+      "value": "100 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/input_protection/",
+      "sheet_uuid_path": "/a8566805-e17c-50c6-b757-08e182a96eac/",
+      "symbol_uuid": "373a4b37-97b9-5f37-8aa9-07662571dcc1",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/input_protection/VIN",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C2",
+      "value": "220 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/input_protection/",
+      "sheet_uuid_path": "/a8566805-e17c-50c6-b757-08e182a96eac/",
+      "symbol_uuid": "99d6f20d-e99f-5104-8c26-f722c5439c0f",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/input_protection/VCAP",
+        "2": "/input_protection/VIN"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "F1",
+      "value": "20 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/input_protection/",
+      "sheet_uuid_path": "/a8566805-e17c-50c6-b757-08e182a96eac/",
+      "symbol_uuid": "22854137-b257-529b-87f1-d5695588cc68",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/input_protection/BMS_PPLUS",
+        "2": "/input_protection/FUSED_BAT"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "J1",
+      "value": "XT60PW-M: 1- / 2+",
+      "footprint": "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal",
+      "source_sheet": "/input_protection/",
+      "sheet_uuid_path": "/a8566805-e17c-50c6-b757-08e182a96eac/",
+      "symbol_uuid": "02eb8899-76fc-59e1-aea0-7a5aeee433a0",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/GND",
+        "2": "/input_protection/BMS_PPLUS"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_AMASS.pretty/AMASS_XT60PW-M_1x02_P7.20mm_Horizontal.kicad_mod",
+      "library_sha256": "512162f6937fb56de40364d2c83588e024a9e4319b9599bc7c3b449df8eae790"
+    },
+    {
+      "reference": "J2",
+      "value": "EXTERNAL MAIN SWITCH >=20 A DC",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "source_sheet": "/input_protection/",
+      "sheet_uuid_path": "/a8566805-e17c-50c6-b757-08e182a96eac/",
+      "symbol_uuid": "c8e529ca-199c-5b2b-836d-261fd1c6756e",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/input_protection/FUSED_BAT",
+        "2": "/input_protection/VIN"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_Molex.pretty/Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical.kicad_mod",
+      "library_sha256": "0daaecf0b579c41dfe5fda352e1d75042b6aa31c921eef3ca7e5134503a883a9"
+    },
+    {
+      "reference": "Q1",
+      "value": "CSD18536KCS CANDIDATE",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "source_sheet": "/input_protection/",
+      "sheet_uuid_path": "/a8566805-e17c-50c6-b757-08e182a96eac/",
+      "symbol_uuid": "216438cf-0b02-5535-81bb-60f908f2f2c7",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pin_nets": {
+        "1": "/input_protection/REV_GATE",
+        "2": "/VSAFE",
+        "3": "/input_protection/VIN"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/CSD18536KCS_TO2203_Drill1p2.kicad_mod",
+      "library_sha256": "921f8dc2d0098560033a1c5c8a88c2948ced4bb051a37d8b7f9ba156ef3bd684"
+    },
+    {
+      "reference": "U1",
+      "value": "LM74500-Q1",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-8_HandSoldering",
+      "source_sheet": "/input_protection/",
+      "sheet_uuid_path": "/a8566805-e17c-50c6-b757-08e182a96eac/",
+      "symbol_uuid": "7a75ff6a-5708-5d24-a737-c2a7cb9251b2",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "pin_nets": {
+        "1": "/input_protection/VIN",
+        "2": "/GND",
+        "3": "unconnected-(U1-NC-Pad3)",
+        "4": "/input_protection/VCAP",
+        "5": "/input_protection/VIN",
+        "6": "/input_protection/REV_GATE",
+        "7": "unconnected-(U1-NC-Pad7)",
+        "8": "unconnected-(U1-NC-Pad8)"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "library_file": "libraries/Package_TO_SOT_SMD.pretty/TSOT-23-8_HandSoldering.kicad_mod",
+      "library_sha256": "60e6f36d43b7cd7ad5810c2b33abfb7ddf8445e768855d04028ded02b8c2e0b3"
+    },
+    {
+      "reference": "C101",
+      "value": "470 uF / 35 V CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "6333762d-0c68-5bfe-be8e-3add209ed1dd",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_VIN_FUSED",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D8.0mm_P3.50mm.kicad_mod",
+      "library_sha256": "a408de9854a71cfd369e8d996c82712decfe96402c4331e1233c3ee62cc94653"
+    },
+    {
+      "reference": "C102",
+      "value": "470 uF / 35 V CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "bb65d697-904a-5063-a25c-d72b5ca03d89",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_VIN_FUSED",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D8.0mm_P3.50mm.kicad_mod",
+      "library_sha256": "a408de9854a71cfd369e8d996c82712decfe96402c4331e1233c3ee62cc94653"
+    },
+    {
+      "reference": "C103",
+      "value": "470 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "b14a2836-715e-57e3-99ad-23203b2a56e3",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_VIN_FUSED",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C104",
+      "value": "10 nF / 50 V CANDIDATE",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "6ed38f8a-fbf0-53f4-a12a-8eef2fb00965",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_CB",
+        "2": "/buck_5V/5V_SW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C105",
+      "value": "560 uF / 35 V EEUFR1V561 CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "116380b6-1bcf-531e-b0af-f160404cc4b0",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D10.0mm_P5.00mm.kicad_mod",
+      "library_sha256": "4dc92dfba15e9e5f6e7a5d62f182619d7116b1f802aa5bc6654ff2a7746416b4"
+    },
+    {
+      "reference": "C106",
+      "value": "100 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "572e733e-0c3c-52b5-9eee-288479a6ad70",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "D101",
+      "value": "STPS10L60D | TO-220AC",
+      "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "464d2f64-a903-5474-a456-372587d189ec",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_SW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/STPS10L60D_TO220AC_Drill1p3.kicad_mod",
+      "library_sha256": "5b3f9d1bf6a0b540efe3b867ab3e96b36b7e02370664336feef3bbf7cc05dc60"
+    },
+    {
+      "reference": "F101",
+      "value": "5 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "620c8771-96d0-5f22-994a-c329171241fe",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/VSAFE",
+        "2": "/buck_5V/5V_VIN_FUSED"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "L101",
+      "value": "33 uH CANDIDATE",
+      "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "19ae3c08-a546-5c79-87b0-a4b1908518f3",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_SW",
+        "2": "/+5V_AUX_RAW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Inductor_SMD.pretty/L_Wuerth_HCI-2212.kicad_mod",
+      "library_sha256": "0edfcc90050790d722c055ad8ebadba9f9ca70eb8839c96fa48d85b47f3cf3ef"
+    },
+    {
+      "reference": "R101",
+      "value": "3.13 k / 0.1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "34a05788-0453-5ae0-b964-f34e4f89905a",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW",
+        "2": "/buck_5V/5V_FB"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R102",
+      "value": "1.00 k / 0.1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "671e05df-8973-5766-9417-8d4f76c322a1",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_FB",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "TP101",
+      "value": "TP 5V_VIN_FUSED",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "a9454ae5-bc59-5d1a-b017-91ed550dbc63",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_VIN_FUSED"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "TP102",
+      "value": "TP +5V_AUX_RAW",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "92c88dc1-61e7-5a47-aaee-88fd5bd66848",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "TP103",
+      "value": "TP GND",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "04d70c09-414a-5d17-ac3c-764628e28364",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "U101",
+      "value": "LM2678T-ADJ | TO-220-7",
+      "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+      "source_sheet": "/buck_5V/",
+      "sheet_uuid_path": "/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/",
+      "symbol_uuid": "f554b657-3390-54e4-95c5-d45e991462c0",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "pin_nets": {
+        "1": "/buck_5V/5V_SW",
+        "2": "/buck_5V/5V_VIN_FUSED",
+        "3": "/buck_5V/5V_CB",
+        "4": "/GND",
+        "5": "unconnected-(U101-NC-Pad5)",
+        "6": "/buck_5V/5V_FB",
+        "7": "unconnected-(U101-ON_OFF-Pad7)"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/LM2678_NDZ_TO2207_Drill1p2.kicad_mod",
+      "library_sha256": "4efeaf113cb1c3a5ca840ca95809ee53cb20be52f908404c0d2b23123d27a1a1"
+    },
+    {
+      "reference": "C201",
+      "value": "470 uF / 35 V CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "1cbab5c2-1d98-586a-aa9b-17d9a4bad61e",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_VIN_FUSED",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D8.0mm_P3.50mm.kicad_mod",
+      "library_sha256": "a408de9854a71cfd369e8d996c82712decfe96402c4331e1233c3ee62cc94653"
+    },
+    {
+      "reference": "C202",
+      "value": "470 uF / 35 V CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "6b1ba7cf-2675-5844-add0-0adf08076b95",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_VIN_FUSED",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D8.0mm_P3.50mm.kicad_mod",
+      "library_sha256": "a408de9854a71cfd369e8d996c82712decfe96402c4331e1233c3ee62cc94653"
+    },
+    {
+      "reference": "C203",
+      "value": "470 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "b038fada-de96-57b8-82f1-dc87fc066566",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_VIN_FUSED",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C204",
+      "value": "10 nF / 50 V CANDIDATE",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "5c870055-5b4f-594a-8b32-55b476f1438a",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_CB",
+        "2": "/buck_6V/6V_SW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C205",
+      "value": "560 uF / 35 V EEUFR1V561 CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "20bd55ce-9b14-5494-8539-03e2f09b6b98",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO_RAW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D10.0mm_P5.00mm.kicad_mod",
+      "library_sha256": "4dc92dfba15e9e5f6e7a5d62f182619d7116b1f802aa5bc6654ff2a7746416b4"
+    },
+    {
+      "reference": "C206",
+      "value": "100 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "f66dad31-fb05-5731-824f-bcc4fce97ed1",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO_RAW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "D201",
+      "value": "STPS10L60D | TO-220AC",
+      "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "0adf736e-354c-5b04-8f7d-c0d1c9a00c9c",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_SW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/STPS10L60D_TO220AC_Drill1p3.kicad_mod",
+      "library_sha256": "5b3f9d1bf6a0b540efe3b867ab3e96b36b7e02370664336feef3bbf7cc05dc60"
+    },
+    {
+      "reference": "F201",
+      "value": "5 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "0fe9d049-5c36-5c3f-a589-91e8955b183f",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/ACT_BUS",
+        "2": "/buck_6V/6V_VIN_FUSED"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "L201",
+      "value": "33 uH CANDIDATE",
+      "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "8413e54e-4a08-5b02-9e30-7cb3c7937e61",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_SW",
+        "2": "/+6V_SERVO_RAW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Inductor_SMD.pretty/L_Wuerth_HCI-2212.kicad_mod",
+      "library_sha256": "0edfcc90050790d722c055ad8ebadba9f9ca70eb8839c96fa48d85b47f3cf3ef"
+    },
+    {
+      "reference": "R201",
+      "value": "3.96 k / 0.1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "cd4b3a04-872d-5d7c-9df1-6a45ec93cec7",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO_RAW",
+        "2": "/buck_6V/6V_FB"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R202",
+      "value": "1.00 k / 0.1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "d9801553-15c0-5aa4-bdde-8b3d89a94e57",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_FB",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "TP201",
+      "value": "TP 6V_VIN_FUSED",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "f53f4590-3ba9-5676-aef1-c8337ae0b592",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_VIN_FUSED"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "TP202",
+      "value": "TP +6V_SERVO_RAW",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "5377eb76-67f1-5b1d-9e28-e44555473f6f",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO_RAW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "TP203",
+      "value": "TP GND",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "b1759ed2-49ae-56de-8432-2f2fa71b7476",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "U201",
+      "value": "LM2678T-ADJ | TO-220-7",
+      "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+      "source_sheet": "/buck_6V/",
+      "sheet_uuid_path": "/235524ae-30df-5ff7-8f5c-2f2cfa74982c/",
+      "symbol_uuid": "2b2c7268-a408-50df-bad8-4f9156a88a81",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "pin_nets": {
+        "1": "/buck_6V/6V_SW",
+        "2": "/buck_6V/6V_VIN_FUSED",
+        "3": "/buck_6V/6V_CB",
+        "4": "/GND",
+        "5": "unconnected-(U201-NC-Pad5)",
+        "6": "/buck_6V/6V_FB",
+        "7": "unconnected-(U201-ON_OFF-Pad7)"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/LM2678_NDZ_TO2207_Drill1p2.kicad_mod",
+      "library_sha256": "4efeaf113cb1c3a5ca840ca95809ee53cb20be52f908404c0d2b23123d27a1a1"
+    },
+    {
+      "reference": "D301",
+      "value": "1N4007 | SLOW RELEASE",
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "938e924b-0f6a-5300-9c88-e920f68a825f",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/estop_and_actuator_bus/RUN_COIL",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+      "library_sha256": "8c872e25e2e69dbf090875cbac3c6793bcb6257edf9d621afc646f8ba57b7324"
+    },
+    {
+      "reference": "D302",
+      "value": "1N4007 | SLOW RELEASE",
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "8baea42e-d955-5446-a556-0d7611687c7c",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/estop_and_actuator_bus/RUN_COIL",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Diode_THT.pretty/D_DO-41_SOD81_P10.16mm_Horizontal.kicad_mod",
+      "library_sha256": "8c872e25e2e69dbf090875cbac3c6793bcb6257edf9d621afc646f8ba57b7324"
+    },
+    {
+      "reference": "F301",
+      "value": "1 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "a1f0ae26-75d6-54c6-984c-e4ddae71a21e",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW",
+        "2": "/estop_and_actuator_bus/CTRL_FUSED"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "J301",
+      "value": "EXTERNAL NC E-STOP",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "36ead13f-5f5f-5af5-b8cd-3df5a80db703",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/estop_and_actuator_bus/CTRL_FUSED",
+        "2": "/estop_and_actuator_bus/E_STOP_OK"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_JST.pretty/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.kicad_mod",
+      "library_sha256": "6bdcdd3e0fc147e54702d8a54c9f4ebcd696151a04599b3e01e3686e541f59fd"
+    },
+    {
+      "reference": "J302",
+      "value": "EXTERNAL NO START",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "a6e46474-d98f-589c-be0a-dd021bab539b",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/estop_and_actuator_bus/E_STOP_OK",
+        "2": "/estop_and_actuator_bus/RUN_COIL"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_JST.pretty/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.kicad_mod",
+      "library_sha256": "6bdcdd3e0fc147e54702d8a54c9f4ebcd696151a04599b3e01e3686e541f59fd"
+    },
+    {
+      "reference": "J303",
+      "value": "K301 POWER NO CONTACT",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "b38cdaa9-08e5-5cb2-b3ab-8ef72d5ee27c",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/VSAFE",
+        "2": "/ACT_BUS"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_Molex.pretty/Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical.kicad_mod",
+      "library_sha256": "0daaecf0b579c41dfe5fda352e1d75042b6aa31c921eef3ca7e5134503a883a9"
+    },
+    {
+      "reference": "J304",
+      "value": "K301 COIL PORT",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "225767f6-60b2-55ff-8794-0ec2a1c5f953",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/estop_and_actuator_bus/RUN_COIL",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_JST.pretty/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.kicad_mod",
+      "library_sha256": "6bdcdd3e0fc147e54702d8a54c9f4ebcd696151a04599b3e01e3686e541f59fd"
+    },
+    {
+      "reference": "J305",
+      "value": "K302 NO HOLD CONTACT",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "fd37a624-3e08-514a-a57b-18cb36db0095",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/estop_and_actuator_bus/E_STOP_OK",
+        "2": "/estop_and_actuator_bus/RUN_COIL"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_JST.pretty/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.kicad_mod",
+      "library_sha256": "6bdcdd3e0fc147e54702d8a54c9f4ebcd696151a04599b3e01e3686e541f59fd"
+    },
+    {
+      "reference": "J306",
+      "value": "K302 COIL PORT",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "source_sheet": "/estop_and_actuator_bus/",
+      "sheet_uuid_path": "/acd4c07f-1682-5fcf-84c2-3850702355e6/",
+      "symbol_uuid": "ee987239-b549-5559-b9a1-8c0c2b9768a9",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/estop_and_actuator_bus/RUN_COIL",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_JST.pretty/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.kicad_mod",
+      "library_sha256": "6bdcdd3e0fc147e54702d8a54c9f4ebcd696151a04599b3e01e3686e541f59fd"
+    },
+    {
+      "reference": "F402",
+      "value": "10 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/battery_voltage_branches/",
+      "sheet_uuid_path": "/f8eb337e-efa3-5693-b770-a22a53790228/",
+      "symbol_uuid": "48b0870a-ead1-5a48-abc3-c3883ddf48fb",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/VSAFE",
+        "2": "/battery_voltage_branches/PI_3S"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "F403",
+      "value": "15 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/battery_voltage_branches/",
+      "sheet_uuid_path": "/f8eb337e-efa3-5693-b770-a22a53790228/",
+      "symbol_uuid": "f262e497-b78d-5367-8611-a31dcaa9fc12",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/ACT_BUS",
+        "2": "/battery_voltage_branches/MOTOR_3S"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "J3",
+      "value": "MOTOR DRIVER SUPPLY | PINOUT DRAFT",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "source_sheet": "/battery_voltage_branches/",
+      "sheet_uuid_path": "/f8eb337e-efa3-5693-b770-a22a53790228/",
+      "symbol_uuid": "0c366174-6a90-55bc-bcb9-f4efd9efd29c",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/battery_voltage_branches/MOTOR_3S",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_Molex.pretty/Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical.kicad_mod",
+      "library_sha256": "0daaecf0b579c41dfe5fda352e1d75042b6aa31c921eef3ca7e5134503a883a9"
+    },
+    {
+      "reference": "J4",
+      "value": "ORANGEPI AIPRO 20T BATTERY INPUT | PINOUT DRAFT",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "source_sheet": "/battery_voltage_branches/",
+      "sheet_uuid_path": "/f8eb337e-efa3-5693-b770-a22a53790228/",
+      "symbol_uuid": "d84c3c74-a355-567d-a61c-7b2120631cb7",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/battery_voltage_branches/PI_3S",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_Molex.pretty/Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical.kicad_mod",
+      "library_sha256": "0daaecf0b579c41dfe5fda352e1d75042b6aa31c921eef3ca7e5134503a883a9"
+    },
+    {
+      "reference": "C501",
+      "value": "100 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "9089af65-ea55-5630-99b0-6227fbd43679",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C502",
+      "value": "47 nF / 5% / 50 V C0G",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "7f294295-977a-51f6-a988-f2fabedf98a4",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_TIMER",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C503",
+      "value": "10 nF / 50 V C0G CANDIDATE",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "5bf35e29-39e1-5fb7-afdb-73d56fa8d486",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_COMP",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C504",
+      "value": "22 uF / 50 V CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "ad256c95-c6a4-5735-8dd2-95be54c98029",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/+5V_RA8_PRE_FUSE",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D5.0mm_P2.00mm.kicad_mod",
+      "library_sha256": "aeab8f323b2ce3d2ff7249ca1ebb77e79574b2ff582824476b890b8447360a6e"
+    },
+    {
+      "reference": "F501",
+      "value": "3 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "dae7ac92-7a85-5eb2-a10c-bad104ca50be",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/+5V_RA8_PRE_FUSE",
+        "2": "/+5V_RA8"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "J11",
+      "value": "RA8 POWER OUTPUT | PINOUT DRAFT",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "c1967eb5-4439-58f9-9dad-a0a20860280d",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_RA8",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_JST.pretty/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.kicad_mod",
+      "library_sha256": "6bdcdd3e0fc147e54702d8a54c9f4ebcd696151a04599b3e01e3686e541f59fd"
+    },
+    {
+      "reference": "Q501",
+      "value": "CSD18536KCS CANDIDATE",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "38ed8b27-509d-583f-a97a-f5ad5a4c93bf",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_GATE",
+        "2": "/protection_ra8/RA8_SENSE",
+        "3": "/protection_ra8/+5V_RA8_PRE_FUSE"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/CSD18536KCS_TO2203_Drill1p2.kicad_mod",
+      "library_sha256": "921f8dc2d0098560033a1c5c8a88c2948ced4bb051a37d8b7f9ba156ef3bd684"
+    },
+    {
+      "reference": "R501",
+      "value": "14 mOhm / 1% / >=1 W CANDIDATE",
+      "footprint": "Resistor_SMD:R_2512_6332Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "a5d2c458-fa53-53d1-95d5-1bef36a78611",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW",
+        "2": "/protection_ra8/RA8_SENSE"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_2512_6332Metric.kicad_mod",
+      "library_sha256": "5b21a75a329ffda1a2f6a355fd5ca5241c3fac2265d592a758aca2b667e9b90b"
+    },
+    {
+      "reference": "R502",
+      "value": "100 Ohm GATE",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "f8cc4dcc-e61f-5b70-bba1-3ac57f371493",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_GATE_DRIVE",
+        "2": "/protection_ra8/RA8_GATE"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R503",
+      "value": "100 Ohm COMP",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "34b4db81-87be-5c2b-a49e-9e6346575890",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_GATE_DRIVE",
+        "2": "/protection_ra8/RA8_COMP"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R504",
+      "value": "20.0 k / 1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "794aba22-4c12-5337-9d37-6ce688f163de",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+5V_AUX_RAW",
+        "2": "/protection_ra8/RA8_ON"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R505",
+      "value": "10.0 k / 1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "5bcb3521-271b-5570-87d8-9ca4094a088d",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_ON",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "SW501",
+      "value": "MANUAL RESET (NO)",
+      "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "509dbb1c-8492-5637-9165-bc7307e4c832",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_ON",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/SW_ALPS_SKHHAMA010.kicad_mod",
+      "library_sha256": "3421f8789bc79467facf93194715973374c2a1f66c4a93a3c085028945a35f91"
+    },
+    {
+      "reference": "TP501",
+      "value": "TP +5V_RA8",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "9fa2a5e3-3b8c-5826-8d6f-bcb59882ea86",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/+5V_RA8"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "TP502",
+      "value": "TP GND",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "22d3107c-5ba1-5673-a86e-97156fe14e0d",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "U501",
+      "value": "LTC4210-2IS6#TRMPBF",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+      "source_sheet": "/protection_ra8/",
+      "sheet_uuid_path": "/955bf71e-2215-5af8-8d82-4ed235275f54/",
+      "symbol_uuid": "06f604b1-bfdf-559f-885e-a859857d622d",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "pin_nets": {
+        "1": "/protection_ra8/RA8_TIMER",
+        "2": "/GND",
+        "3": "/protection_ra8/RA8_ON",
+        "4": "/protection_ra8/RA8_GATE_DRIVE",
+        "5": "/protection_ra8/RA8_SENSE",
+        "6": "/+5V_AUX_RAW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "library_file": "libraries/Package_TO_SOT_SMD.pretty/TSOT-23-6_HandSoldering.kicad_mod",
+      "library_sha256": "8f9c51cdf9756bdfce1dfea25e8770c9af232b3e27260e2260d188c53b7294e3"
+    },
+    {
+      "reference": "C601",
+      "value": "100 nF / 50 V X7R",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "99c26471-20e7-5a60-8ce3-7847a2727036",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO_RAW",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C602",
+      "value": "47 nF / 5% / 50 V C0G",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "1abdc6ac-7b08-53ba-88b4-7ebfd916ec43",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_TIMER",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C603",
+      "value": "10 nF / 50 V C0G CANDIDATE",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "5bd6917e-f217-5445-bbb6-7d069d291262",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_COMP",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_SMD.pretty/C_1206_3216Metric.kicad_mod",
+      "library_sha256": "0bbfd1e461a7affe3ccb4f4dfe2534925ca853c7537e23addb29066df8015135"
+    },
+    {
+      "reference": "C604",
+      "value": "22 uF / 50 V CANDIDATE",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "7a49d6b3-7bc8-5f29-b96e-a443ad868ee8",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/+6V_SERVO_PRE_FUSE",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Capacitor_THT.pretty/CP_Radial_D5.0mm_P2.00mm.kicad_mod",
+      "library_sha256": "aeab8f323b2ce3d2ff7249ca1ebb77e79574b2ff582824476b890b8447360a6e"
+    },
+    {
+      "reference": "F601",
+      "value": "5 A PROVISIONAL",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "af4f1290-284e-5734-a3e2-a15dce3a1791",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/+6V_SERVO_PRE_FUSE",
+        "2": "/+6V_SERVO"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Fuse.pretty/FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165.kicad_mod",
+      "library_sha256": "f33189b2966c570f1890a7deecdaa932e9e411730c9c52f86213db10d20824db"
+    },
+    {
+      "reference": "J7",
+      "value": "SERVO POWER OUTPUT | PINOUT DRAFT",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "990bfbea-74a5-5a06-b5ca-0a93a7b7d3e0",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Connector_JST.pretty/JST_VH_B2P-VH_1x02_P3.96mm_Vertical.kicad_mod",
+      "library_sha256": "6bdcdd3e0fc147e54702d8a54c9f4ebcd696151a04599b3e01e3686e541f59fd"
+    },
+    {
+      "reference": "Q601",
+      "value": "CSD18536KCS CANDIDATE",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "1fead3b6-6610-50d3-b3db-b8aa62be7388",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_GATE",
+        "2": "/protection_servo/SERVO_SENSE",
+        "3": "/protection_servo/+6V_SERVO_PRE_FUSE"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/CSD18536KCS_TO2203_Drill1p2.kicad_mod",
+      "library_sha256": "921f8dc2d0098560033a1c5c8a88c2948ced4bb051a37d8b7f9ba156ef3bd684"
+    },
+    {
+      "reference": "R601",
+      "value": "14 mOhm / 1% / >=1 W CANDIDATE",
+      "footprint": "Resistor_SMD:R_2512_6332Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "ee76c961-2ba7-50ef-97e3-229d09089e6a",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO_RAW",
+        "2": "/protection_servo/SERVO_SENSE"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_2512_6332Metric.kicad_mod",
+      "library_sha256": "5b21a75a329ffda1a2f6a355fd5ca5241c3fac2265d592a758aca2b667e9b90b"
+    },
+    {
+      "reference": "R602",
+      "value": "100 Ohm GATE",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "5b2c3b3c-8858-57e7-a517-cf7868e2fa07",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_GATE_DRIVE",
+        "2": "/protection_servo/SERVO_GATE"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R603",
+      "value": "100 Ohm COMP",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "d42153c7-2e5b-5820-aaa0-5b4e26d7281e",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_GATE_DRIVE",
+        "2": "/protection_servo/SERVO_COMP"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R604",
+      "value": "20.0 k / 1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "663f319b-f1ce-549c-ab4f-c4a3e731f7e5",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO_RAW",
+        "2": "/protection_servo/SERVO_ON"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "R605",
+      "value": "10.0 k / 1%",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "c672e7c3-414c-5ffb-93c2-f3c5db437296",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_ON",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod",
+      "library_sha256": "704d1094b0451245bffd3829cb0570418ca82d48bda9912ed1808ac90ff79667"
+    },
+    {
+      "reference": "SW601",
+      "value": "MANUAL RESET (NO)",
+      "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "3fc0651d-af5f-525a-804e-26e925729587",
+      "symbol_pins": [
+        "1",
+        "2"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_ON",
+        "2": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2"
+      ],
+      "library_file": "libraries/PickupPowerDraft.pretty/SW_ALPS_SKHHAMA010.kicad_mod",
+      "library_sha256": "3421f8789bc79467facf93194715973374c2a1f66c4a93a3c085028945a35f91"
+    },
+    {
+      "reference": "TP601",
+      "value": "TP +6V_SERVO",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "0c513dfc-5d0c-5bfb-a3e7-d905d34f03fc",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/+6V_SERVO"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "TP602",
+      "value": "TP GND",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "677c5daf-e77d-5e91-acfb-b54db15a8843",
+      "symbol_pins": [
+        "1"
+      ],
+      "pin_nets": {
+        "1": "/GND"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1"
+      ],
+      "library_file": "libraries/TestPoint.pretty/TestPoint_THTPad_D3.0mm_Drill1.5mm.kicad_mod",
+      "library_sha256": "5f28d5c345ece4d79a6d2596db6ac7461fd254a5586d33bbfae5727ecb41d409"
+    },
+    {
+      "reference": "U601",
+      "value": "LTC4210-2IS6#TRMPBF",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+      "source_sheet": "/protection_servo/",
+      "sheet_uuid_path": "/ac030632-47f2-5490-9549-39381958bda6/",
+      "symbol_uuid": "e5f6122f-baea-52d3-8a14-8c70340e3944",
+      "symbol_pins": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "pin_nets": {
+        "1": "/protection_servo/SERVO_TIMER",
+        "2": "/GND",
+        "3": "/protection_servo/SERVO_ON",
+        "4": "/protection_servo/SERVO_GATE_DRIVE",
+        "5": "/protection_servo/SERVO_SENSE",
+        "6": "/+6V_SERVO_RAW"
+      },
+      "status": "assigned_pad_numbers_match",
+      "footprint_pad_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "library_file": "libraries/Package_TO_SOT_SMD.pretty/TSOT-23-6_HandSoldering.kicad_mod",
+      "library_sha256": "8f9c51cdf9756bdfce1dfea25e8770c9af232b3e27260e2260d188c53b7294e3"
+    }
+  ],
+  "scope": "Pad-number match only. Package dimensions, manufacturer orientation and exact assembly MPN are not newly qualified by this inventory."
+}

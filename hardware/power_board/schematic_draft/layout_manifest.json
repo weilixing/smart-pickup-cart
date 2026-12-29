@@ -1,0 +1,3039 @@
+{
+  "source_xml": "pickup_power_draft.xml",
+  "source_sha256": "bdeb0472d8d84007474cf991508bb36310bcbeffd348787367627f5dd90a6d99",
+  "source_components": 82,
+  "source_nets": 46,
+  "placed_circuit_footprints": 82,
+  "mechanical_holes": 4,
+  "tracks": 6,
+  "track_details": [
+    {
+      "from": [
+        "U101",
+        "6"
+      ],
+      "to": [
+        "R101",
+        "2"
+      ],
+      "layer": "B.Cu",
+      "width_mm": 0.25,
+      "purpose": "feedback sense only",
+      "net": "/buck_5V/5V_FB",
+      "length_mm": 3.7375000000001335
+    },
+    {
+      "from": [
+        "U201",
+        "6"
+      ],
+      "to": [
+        "R201",
+        "2"
+      ],
+      "layer": "B.Cu",
+      "width_mm": 0.25,
+      "purpose": "feedback sense only",
+      "net": "/buck_6V/6V_FB",
+      "length_mm": 3.7375000000001335
+    },
+    {
+      "from": [
+        "R101",
+        "2"
+      ],
+      "to": [
+        "R102",
+        "1"
+      ],
+      "layer": "B.Cu",
+      "width_mm": 0.25,
+      "purpose": "feedback divider midpoint only",
+      "net": "/buck_5V/5V_FB",
+      "length_mm": 4.0
+    },
+    {
+      "from": [
+        "R201",
+        "2"
+      ],
+      "to": [
+        "R202",
+        "1"
+      ],
+      "layer": "B.Cu",
+      "width_mm": 0.25,
+      "purpose": "feedback divider midpoint only",
+      "net": "/buck_6V/6V_FB",
+      "length_mm": 4.0
+    },
+    {
+      "from": [
+        "R503",
+        "2"
+      ],
+      "to": [
+        "C503",
+        "1"
+      ],
+      "layer": "F.Cu",
+      "width_mm": 0.25,
+      "purpose": "LTC4210 compensation branch only",
+      "net": "/protection_ra8/RA8_COMP",
+      "length_mm": 2.6125
+    },
+    {
+      "from": [
+        "R603",
+        "2"
+      ],
+      "to": [
+        "C603",
+        "1"
+      ],
+      "layer": "F.Cu",
+      "width_mm": 0.25,
+      "purpose": "LTC4210 compensation branch only",
+      "net": "/protection_servo/SERVO_COMP",
+      "length_mm": 2.6125
+    }
+  ],
+  "label_placement_issues": [],
+  "bottom_side_references": [
+    "C103",
+    "C104",
+    "C203",
+    "C204",
+    "R101",
+    "R102",
+    "R201",
+    "R202"
+  ],
+  "unresolved_footprints": 0,
+  "outline_mm": [
+    180,
+    130
+  ],
+  "placed": [
+    {
+      "reference": "C1",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac/373a4b37-97b9-5f37-8aa9-07662571dcc1",
+      "position_mm": [
+        84,
+        104
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/input_protection/VIN",
+          "x_mm": 84.0,
+          "y_mm": 105.475
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 84.0,
+          "y_mm": 102.525
+        }
+      ]
+    },
+    {
+      "reference": "C2",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac/99d6f20d-e99f-5104-8c26-f722c5439c0f",
+      "position_mm": [
+        89,
+        113
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/input_protection/VCAP",
+          "x_mm": 87.525,
+          "y_mm": 113.0
+        },
+        {
+          "number": "2",
+          "net": "/input_protection/VIN",
+          "x_mm": 90.475,
+          "y_mm": 113.0
+        }
+      ]
+    },
+    {
+      "reference": "F1",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac/22854137-b257-529b-87f1-d5695588cc68",
+      "position_mm": [
+        76,
+        82
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/input_protection/BMS_PPLUS",
+          "x_mm": 76.0,
+          "y_mm": 82.0
+        },
+        {
+          "number": "1",
+          "net": "/input_protection/BMS_PPLUS",
+          "x_mm": 76.0,
+          "y_mm": 84.5
+        },
+        {
+          "number": "1",
+          "net": "/input_protection/BMS_PPLUS",
+          "x_mm": 79.5,
+          "y_mm": 82.0
+        },
+        {
+          "number": "1",
+          "net": "/input_protection/BMS_PPLUS",
+          "x_mm": 79.5,
+          "y_mm": 84.5
+        },
+        {
+          "number": "2",
+          "net": "/input_protection/FUSED_BAT",
+          "x_mm": 85.3,
+          "y_mm": 82.0
+        },
+        {
+          "number": "2",
+          "net": "/input_protection/FUSED_BAT",
+          "x_mm": 85.3,
+          "y_mm": 84.5
+        },
+        {
+          "number": "2",
+          "net": "/input_protection/FUSED_BAT",
+          "x_mm": 88.8,
+          "y_mm": 82.0
+        },
+        {
+          "number": "2",
+          "net": "/input_protection/FUSED_BAT",
+          "x_mm": 88.8,
+          "y_mm": 84.5
+        }
+      ]
+    },
+    {
+      "reference": "J1",
+      "footprint": "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac/02eb8899-76fc-59e1-aea0-7a5aeee433a0",
+      "position_mm": [
+        68,
+        73
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal",
+        "mpn": "AMASS XT60PW-M per original V1.2 drawing; M30 substitution remains unverified",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x_mm": 68.0,
+          "y_mm": 73.0
+        },
+        {
+          "number": "2",
+          "net": "/input_protection/BMS_PPLUS",
+          "x_mm": 68.0,
+          "y_mm": 65.8
+        }
+      ]
+    },
+    {
+      "reference": "J2",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac/c8e529ca-199c-5b2b-836d-261fd1c6756e",
+      "position_mm": [
+        94,
+        64
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+        "mpn": "Molex 76829-0002",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/input_protection/FUSED_BAT",
+          "x_mm": 94.0,
+          "y_mm": 64.0
+        },
+        {
+          "number": "2",
+          "net": "/input_protection/VIN",
+          "x_mm": 94.0,
+          "y_mm": 69.7
+        }
+      ]
+    },
+    {
+      "reference": "Q1",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac/216438cf-0b02-5535-81bb-60f908f2f2c7",
+      "position_mm": [
+        99,
+        110
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+        "mpn": "CSD18536KCS",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only",
+        "drill_override_mm": 1.2
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/input_protection/REV_GATE",
+          "x_mm": 99.0,
+          "y_mm": 110.0
+        },
+        {
+          "number": "2",
+          "net": "/VSAFE",
+          "x_mm": 101.54,
+          "y_mm": 110.0
+        },
+        {
+          "number": "3",
+          "net": "/input_protection/VIN",
+          "x_mm": 104.08,
+          "y_mm": 110.0
+        }
+      ]
+    },
+    {
+      "reference": "U1",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-8_HandSoldering",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac/7a75ff6a-5708-5d24-a737-c2a7cb9251b2",
+      "position_mm": [
+        89,
+        108
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Package_TO_SOT_SMD:TSOT-23-8_HandSoldering",
+        "mpn": "LM74500QDDFRQ1",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/input_protection/VIN",
+          "x_mm": 87.29,
+          "y_mm": 107.03
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 87.29,
+          "y_mm": 107.67
+        },
+        {
+          "number": "3",
+          "net": "unconnected-(U1-NC-Pad3)",
+          "x_mm": 87.29,
+          "y_mm": 108.33
+        },
+        {
+          "number": "4",
+          "net": "/input_protection/VCAP",
+          "x_mm": 87.29,
+          "y_mm": 108.97
+        },
+        {
+          "number": "5",
+          "net": "/input_protection/VIN",
+          "x_mm": 90.71,
+          "y_mm": 108.97
+        },
+        {
+          "number": "6",
+          "net": "/input_protection/REV_GATE",
+          "x_mm": 90.71,
+          "y_mm": 108.33
+        },
+        {
+          "number": "7",
+          "net": "unconnected-(U1-NC-Pad7)",
+          "x_mm": 90.71,
+          "y_mm": 107.67
+        },
+        {
+          "number": "8",
+          "net": "unconnected-(U1-NC-Pad8)",
+          "x_mm": 90.71,
+          "y_mm": 107.03
+        }
+      ]
+    },
+    {
+      "reference": "C101",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/6333762d-0c68-5bfe-be8e-3add209ed1dd",
+      "position_mm": [
+        62,
+        128
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+        "mpn": "EEUFR1V471L",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 62.0,
+          "y_mm": 128.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 58.5,
+          "y_mm": 128.0
+        }
+      ]
+    },
+    {
+      "reference": "C102",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/bb65d697-904a-5063-a25c-d72b5ca03d89",
+      "position_mm": [
+        61,
+        138
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+        "mpn": "EEUFR1V471L",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 61.0,
+          "y_mm": 138.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 57.5,
+          "y_mm": 138.0
+        }
+      ]
+    },
+    {
+      "reference": "C103",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/b14a2836-715e-57e3-99ad-23203b2a56e3",
+      "position_mm": [
+        70.54,
+        132.46
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "basis": "root selected 1206 ceramic",
+        "status": "candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 69.065,
+          "y_mm": 132.46
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 72.015,
+          "y_mm": 132.46
+        }
+      ]
+    },
+    {
+      "reference": "C104",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/6ed38f8a-fbf0-53f4-a12a-8eef2fb00965",
+      "position_mm": [
+        69.27,
+        138
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_CB",
+          "x_mm": 70.745,
+          "y_mm": 138.0
+        },
+        {
+          "number": "2",
+          "net": "/buck_5V/5V_SW",
+          "x_mm": 67.795,
+          "y_mm": 138.0
+        }
+      ]
+    },
+    {
+      "reference": "C105",
+      "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/116380b6-1bcf-531e-b0af-f160404cc4b0",
+      "position_mm": [
+        109,
+        136
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+        "mpn": "EEUFR1V561",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 109.0,
+          "y_mm": 136.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 114.0,
+          "y_mm": 136.0
+        }
+      ]
+    },
+    {
+      "reference": "C106",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/572e733e-0c3c-52b5-9eee-288479a6ad70",
+      "position_mm": [
+        108,
+        154
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "basis": "root selected 1206 ceramic",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 106.525,
+          "y_mm": 154.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 109.475,
+          "y_mm": 154.0
+        }
+      ]
+    },
+    {
+      "reference": "D101",
+      "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/464d2f64-a903-5474-a456-372587d189ec",
+      "position_mm": [
+        72,
+        141
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+        "mpn": "STPS10L60D",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only",
+        "drill_override_mm": 1.3
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_SW",
+          "x_mm": 72.0,
+          "y_mm": 141.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 66.92,
+          "y_mm": 141.0
+        }
+      ]
+    },
+    {
+      "reference": "F101",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/620c8771-96d0-5f22-994a-c329171241fe",
+      "position_mm": [
+        55,
+        119
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 55.0,
+          "y_mm": 119.0
+        },
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 57.5,
+          "y_mm": 119.0
+        },
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 55.0,
+          "y_mm": 115.5
+        },
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 57.5,
+          "y_mm": 115.5
+        },
+        {
+          "number": "2",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 55.0,
+          "y_mm": 109.7
+        },
+        {
+          "number": "2",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 57.5,
+          "y_mm": 109.7
+        },
+        {
+          "number": "2",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 55.0,
+          "y_mm": 106.2
+        },
+        {
+          "number": "2",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 57.5,
+          "y_mm": 106.2
+        }
+      ]
+    },
+    {
+      "reference": "L101",
+      "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/19ae3c08-a546-5c79-87b0-a4b1908518f3",
+      "position_mm": [
+        90,
+        136
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+        "mpn": "74435583300",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_SW",
+          "x_mm": 81.75,
+          "y_mm": 136.0
+        },
+        {
+          "number": "2",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 98.25,
+          "y_mm": 136.0
+        }
+      ]
+    },
+    {
+      "reference": "R101",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/34a05788-0453-5ae0-b964-f34e4f89905a",
+      "position_mm": [
+        79,
+        129.92
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 79.9125,
+          "y_mm": 129.919999
+        },
+        {
+          "number": "2",
+          "net": "/buck_5V/5V_FB",
+          "x_mm": 78.0875,
+          "y_mm": 129.919999
+        }
+      ]
+    },
+    {
+      "reference": "R102",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/671e05df-8973-5766-9417-8d4f76c322a1",
+      "position_mm": [
+        79,
+        133.92
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_FB",
+          "x_mm": 78.0875,
+          "y_mm": 133.919999
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 79.9125,
+          "y_mm": 133.919999
+        }
+      ]
+    },
+    {
+      "reference": "TP101",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/a9454ae5-bc59-5d1a-b017-91ed550dbc63",
+      "position_mm": [
+        58,
+        149
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 58.0,
+          "y_mm": 149.0
+        }
+      ]
+    },
+    {
+      "reference": "TP102",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/92c88dc1-61e7-5a47-aaee-88fd5bd66848",
+      "position_mm": [
+        107,
+        175
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 107.0,
+          "y_mm": 175.0
+        }
+      ]
+    },
+    {
+      "reference": "TP103",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/04d70c09-414a-5d17-ac3c-764628e28364",
+      "position_mm": [
+        65,
+        174
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x_mm": 65.0,
+          "y_mm": 174.0
+        }
+      ]
+    },
+    {
+      "reference": "U101",
+      "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/f554b657-3390-54e4-95c5-d45e991462c0",
+      "position_mm": [
+        68,
+        135
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+        "mpn": "LM2678T-ADJ/NOPB",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only",
+        "drill_override_mm": 1.2
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_5V/5V_SW",
+          "x_mm": 68.0,
+          "y_mm": 135.0
+        },
+        {
+          "number": "2",
+          "net": "/buck_5V/5V_VIN_FUSED",
+          "x_mm": 69.27,
+          "y_mm": 129.92
+        },
+        {
+          "number": "3",
+          "net": "/buck_5V/5V_CB",
+          "x_mm": 70.54,
+          "y_mm": 135.0
+        },
+        {
+          "number": "4",
+          "net": "/GND",
+          "x_mm": 71.81,
+          "y_mm": 129.92
+        },
+        {
+          "number": "5",
+          "net": "unconnected-(U101-NC-Pad5)",
+          "x_mm": 73.08,
+          "y_mm": 135.0
+        },
+        {
+          "number": "6",
+          "net": "/buck_5V/5V_FB",
+          "x_mm": 74.35,
+          "y_mm": 129.92
+        },
+        {
+          "number": "7",
+          "net": "unconnected-(U101-ON_OFF-Pad7)",
+          "x_mm": 75.62,
+          "y_mm": 135.0
+        }
+      ]
+    },
+    {
+      "reference": "C201",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/1cbab5c2-1d98-586a-aa9b-17d9a4bad61e",
+      "position_mm": [
+        154,
+        128
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+        "mpn": "EEUFR1V471L",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 154.0,
+          "y_mm": 128.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 150.5,
+          "y_mm": 128.0
+        }
+      ]
+    },
+    {
+      "reference": "C202",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/6b1ba7cf-2675-5844-add0-0adf08076b95",
+      "position_mm": [
+        153,
+        138
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+        "mpn": "EEUFR1V471L",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 153.0,
+          "y_mm": 138.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 149.5,
+          "y_mm": 138.0
+        }
+      ]
+    },
+    {
+      "reference": "C203",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/b038fada-de96-57b8-82f1-dc87fc066566",
+      "position_mm": [
+        162.54,
+        132.46
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "basis": "root selected 1206 ceramic",
+        "status": "candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 161.065,
+          "y_mm": 132.46
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 164.015,
+          "y_mm": 132.46
+        }
+      ]
+    },
+    {
+      "reference": "C204",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/5c870055-5b4f-594a-8b32-55b476f1438a",
+      "position_mm": [
+        161.27,
+        138
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_CB",
+          "x_mm": 162.745,
+          "y_mm": 138.0
+        },
+        {
+          "number": "2",
+          "net": "/buck_6V/6V_SW",
+          "x_mm": 159.795,
+          "y_mm": 138.0
+        }
+      ]
+    },
+    {
+      "reference": "C205",
+      "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/20bd55ce-9b14-5494-8539-03e2f09b6b98",
+      "position_mm": [
+        201,
+        136
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+        "mpn": "EEUFR1V561",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 201.0,
+          "y_mm": 136.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 206.0,
+          "y_mm": 136.0
+        }
+      ]
+    },
+    {
+      "reference": "C206",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/f66dad31-fb05-5731-824f-bcc4fce97ed1",
+      "position_mm": [
+        200,
+        154
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "basis": "root selected 1206 ceramic",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 198.525,
+          "y_mm": 154.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 201.475,
+          "y_mm": 154.0
+        }
+      ]
+    },
+    {
+      "reference": "D201",
+      "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/0adf736e-354c-5b04-8f7d-c0d1c9a00c9c",
+      "position_mm": [
+        164,
+        141
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+        "mpn": "STPS10L60D",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only",
+        "drill_override_mm": 1.3
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_SW",
+          "x_mm": 164.0,
+          "y_mm": 141.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 158.92,
+          "y_mm": 141.0
+        }
+      ]
+    },
+    {
+      "reference": "F201",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/0fe9d049-5c36-5c3f-a589-91e8955b183f",
+      "position_mm": [
+        146,
+        119
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 146.0,
+          "y_mm": 119.0
+        },
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 148.5,
+          "y_mm": 119.0
+        },
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 146.0,
+          "y_mm": 115.5
+        },
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 148.5,
+          "y_mm": 115.5
+        },
+        {
+          "number": "2",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 146.0,
+          "y_mm": 109.7
+        },
+        {
+          "number": "2",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 148.5,
+          "y_mm": 109.7
+        },
+        {
+          "number": "2",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 146.0,
+          "y_mm": 106.2
+        },
+        {
+          "number": "2",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 148.5,
+          "y_mm": 106.2
+        }
+      ]
+    },
+    {
+      "reference": "L201",
+      "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/8413e54e-4a08-5b02-9e30-7cb3c7937e61",
+      "position_mm": [
+        182,
+        136
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+        "mpn": "74435583300",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_SW",
+          "x_mm": 173.75,
+          "y_mm": 136.0
+        },
+        {
+          "number": "2",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 190.25,
+          "y_mm": 136.0
+        }
+      ]
+    },
+    {
+      "reference": "R201",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/cd4b3a04-872d-5d7c-9df1-6a45ec93cec7",
+      "position_mm": [
+        171,
+        129.92
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 171.9125,
+          "y_mm": 129.919999
+        },
+        {
+          "number": "2",
+          "net": "/buck_6V/6V_FB",
+          "x_mm": 170.0875,
+          "y_mm": 129.919999
+        }
+      ]
+    },
+    {
+      "reference": "R202",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/d9801553-15c0-5aa4-bdde-8b3d89a94e57",
+      "position_mm": [
+        171,
+        133.92
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "bottom",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_FB",
+          "x_mm": 170.0875,
+          "y_mm": 133.919999
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 171.9125,
+          "y_mm": 133.919999
+        }
+      ]
+    },
+    {
+      "reference": "TP201",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/f53f4590-3ba9-5676-aef1-c8337ae0b592",
+      "position_mm": [
+        150,
+        148
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 150.0,
+          "y_mm": 148.0
+        }
+      ]
+    },
+    {
+      "reference": "TP202",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/5377eb76-67f1-5b1d-9e28-e44555473f6f",
+      "position_mm": [
+        192,
+        174
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 192.0,
+          "y_mm": 174.0
+        }
+      ]
+    },
+    {
+      "reference": "TP203",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/b1759ed2-49ae-56de-8432-2f2fa71b7476",
+      "position_mm": [
+        154,
+        174
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x_mm": 154.0,
+          "y_mm": 174.0
+        }
+      ]
+    },
+    {
+      "reference": "U201",
+      "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c/2b2c7268-a408-50df-bad8-4f9156a88a81",
+      "position_mm": [
+        160,
+        135
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+        "mpn": "LM2678T-ADJ/NOPB",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only",
+        "drill_override_mm": 1.2
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/buck_6V/6V_SW",
+          "x_mm": 160.0,
+          "y_mm": 135.0
+        },
+        {
+          "number": "2",
+          "net": "/buck_6V/6V_VIN_FUSED",
+          "x_mm": 161.27,
+          "y_mm": 129.92
+        },
+        {
+          "number": "3",
+          "net": "/buck_6V/6V_CB",
+          "x_mm": 162.54,
+          "y_mm": 135.0
+        },
+        {
+          "number": "4",
+          "net": "/GND",
+          "x_mm": 163.81,
+          "y_mm": 129.92
+        },
+        {
+          "number": "5",
+          "net": "unconnected-(U201-NC-Pad5)",
+          "x_mm": 165.08,
+          "y_mm": 135.0
+        },
+        {
+          "number": "6",
+          "net": "/buck_6V/6V_FB",
+          "x_mm": 166.35,
+          "y_mm": 129.92
+        },
+        {
+          "number": "7",
+          "net": "unconnected-(U201-ON_OFF-Pad7)",
+          "x_mm": 167.62,
+          "y_mm": 135.0
+        }
+      ]
+    },
+    {
+      "reference": "D301",
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/938e924b-0f6a-5300-9c88-e920f68a825f",
+      "position_mm": [
+        126,
+        104
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/estop_and_actuator_bus/RUN_COIL",
+          "x_mm": 126.0,
+          "y_mm": 104.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 136.16,
+          "y_mm": 104.0
+        }
+      ]
+    },
+    {
+      "reference": "D302",
+      "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/8baea42e-d955-5446-a556-0d7611687c7c",
+      "position_mm": [
+        166,
+        103
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/estop_and_actuator_bus/RUN_COIL",
+          "x_mm": 166.0,
+          "y_mm": 103.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 176.16,
+          "y_mm": 103.0
+        }
+      ]
+    },
+    {
+      "reference": "F301",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/a1f0ae26-75d6-54c6-984c-e4ddae71a21e",
+      "position_mm": [
+        183,
+        94
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 183.0,
+          "y_mm": 94.0
+        },
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 183.0,
+          "y_mm": 96.5
+        },
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 186.5,
+          "y_mm": 94.0
+        },
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 186.5,
+          "y_mm": 96.5
+        },
+        {
+          "number": "2",
+          "net": "/estop_and_actuator_bus/CTRL_FUSED",
+          "x_mm": 192.3,
+          "y_mm": 94.0
+        },
+        {
+          "number": "2",
+          "net": "/estop_and_actuator_bus/CTRL_FUSED",
+          "x_mm": 192.3,
+          "y_mm": 96.5
+        },
+        {
+          "number": "2",
+          "net": "/estop_and_actuator_bus/CTRL_FUSED",
+          "x_mm": 195.8,
+          "y_mm": 94.0
+        },
+        {
+          "number": "2",
+          "net": "/estop_and_actuator_bus/CTRL_FUSED",
+          "x_mm": 195.8,
+          "y_mm": 96.5
+        }
+      ]
+    },
+    {
+      "reference": "J301",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/36ead13f-5f5f-5af5-b8cd-3df5a80db703",
+      "position_mm": [
+        106,
+        80
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+        "mpn": "JST B2P-VH (LF)(SN)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/estop_and_actuator_bus/CTRL_FUSED",
+          "x_mm": 106.0,
+          "y_mm": 80.0
+        },
+        {
+          "number": "2",
+          "net": "/estop_and_actuator_bus/E_STOP_OK",
+          "x_mm": 109.96,
+          "y_mm": 80.0
+        }
+      ]
+    },
+    {
+      "reference": "J302",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/a6e46474-d98f-589c-be0a-dd021bab539b",
+      "position_mm": [
+        121,
+        94
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+        "mpn": "JST B2P-VH (LF)(SN)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/estop_and_actuator_bus/E_STOP_OK",
+          "x_mm": 121.0,
+          "y_mm": 94.0
+        },
+        {
+          "number": "2",
+          "net": "/estop_and_actuator_bus/RUN_COIL",
+          "x_mm": 124.96,
+          "y_mm": 94.0
+        }
+      ]
+    },
+    {
+      "reference": "J303",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/b38cdaa9-08e5-5cb2-b3ab-8ef72d5ee27c",
+      "position_mm": [
+        196,
+        60
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+        "mpn": "Molex 76829-0002",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 196.0,
+          "y_mm": 60.0
+        },
+        {
+          "number": "2",
+          "net": "/ACT_BUS",
+          "x_mm": 196.0,
+          "y_mm": 65.7
+        }
+      ]
+    },
+    {
+      "reference": "J304",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/225767f6-60b2-55ff-8794-0ec2a1c5f953",
+      "position_mm": [
+        132,
+        94
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+        "mpn": "JST B2P-VH (LF)(SN)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/estop_and_actuator_bus/RUN_COIL",
+          "x_mm": 132.0,
+          "y_mm": 94.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 135.96,
+          "y_mm": 94.0
+        }
+      ]
+    },
+    {
+      "reference": "J305",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/fd37a624-3e08-514a-a57b-18cb36db0095",
+      "position_mm": [
+        146,
+        94
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+        "mpn": "JST B2P-VH (LF)(SN)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/estop_and_actuator_bus/E_STOP_OK",
+          "x_mm": 146.0,
+          "y_mm": 94.0
+        },
+        {
+          "number": "2",
+          "net": "/estop_and_actuator_bus/RUN_COIL",
+          "x_mm": 149.96,
+          "y_mm": 94.0
+        }
+      ]
+    },
+    {
+      "reference": "J306",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6/ee987239-b549-5559-b9a1-8c0c2b9768a9",
+      "position_mm": [
+        160,
+        94
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+        "mpn": "JST B2P-VH (LF)(SN)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/estop_and_actuator_bus/RUN_COIL",
+          "x_mm": 160.0,
+          "y_mm": 94.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 163.96,
+          "y_mm": 94.0
+        }
+      ]
+    },
+    {
+      "reference": "F402",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/f8eb337e-efa3-5693-b770-a22a53790228/48b0870a-ead1-5a48-abc3-c3883ddf48fb",
+      "position_mm": [
+        153,
+        81
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 153.0,
+          "y_mm": 81.0
+        },
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 153.0,
+          "y_mm": 83.5
+        },
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 156.5,
+          "y_mm": 81.0
+        },
+        {
+          "number": "1",
+          "net": "/VSAFE",
+          "x_mm": 156.5,
+          "y_mm": 83.5
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/PI_3S",
+          "x_mm": 162.3,
+          "y_mm": 81.0
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/PI_3S",
+          "x_mm": 162.3,
+          "y_mm": 83.5
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/PI_3S",
+          "x_mm": 165.8,
+          "y_mm": 81.0
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/PI_3S",
+          "x_mm": 165.8,
+          "y_mm": 83.5
+        }
+      ]
+    },
+    {
+      "reference": "F403",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/f8eb337e-efa3-5693-b770-a22a53790228/f262e497-b78d-5367-8611-a31dcaa9fc12",
+      "position_mm": [
+        119,
+        81
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 119.0,
+          "y_mm": 81.0
+        },
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 119.0,
+          "y_mm": 83.5
+        },
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 122.5,
+          "y_mm": 81.0
+        },
+        {
+          "number": "1",
+          "net": "/ACT_BUS",
+          "x_mm": 122.5,
+          "y_mm": 83.5
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "x_mm": 128.3,
+          "y_mm": 81.0
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "x_mm": 128.3,
+          "y_mm": 83.5
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "x_mm": 131.8,
+          "y_mm": 81.0
+        },
+        {
+          "number": "2",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "x_mm": 131.8,
+          "y_mm": 83.5
+        }
+      ]
+    },
+    {
+      "reference": "J3",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/f8eb337e-efa3-5693-b770-a22a53790228/0c366174-6a90-55bc-bcb9-f4efd9efd29c",
+      "position_mm": [
+        125,
+        60
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+        "mpn": "Molex 76829-0002",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "x_mm": 125.0,
+          "y_mm": 60.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 125.0,
+          "y_mm": 65.7
+        }
+      ]
+    },
+    {
+      "reference": "J4",
+      "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/f8eb337e-efa3-5693-b770-a22a53790228/d84c3c74-a355-567d-a61c-7b2120631cb7",
+      "position_mm": [
+        158,
+        60
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+        "mpn": "Molex 76829-0002",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/battery_voltage_branches/PI_3S",
+          "x_mm": 158.0,
+          "y_mm": 60.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 158.0,
+          "y_mm": 65.7
+        }
+      ]
+    },
+    {
+      "reference": "C501",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/9089af65-ea55-5630-99b0-6227fbd43679",
+      "position_mm": [
+        121,
+        140
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 119.525,
+          "y_mm": 140.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 122.475,
+          "y_mm": 140.0
+        }
+      ]
+    },
+    {
+      "reference": "C502",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/7f294295-977a-51f6-a988-f2fabedf98a4",
+      "position_mm": [
+        121,
+        149
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_TIMER",
+          "x_mm": 119.525,
+          "y_mm": 149.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 122.475,
+          "y_mm": 149.0
+        }
+      ]
+    },
+    {
+      "reference": "C503",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/5bf35e29-39e1-5fb7-afdb-73d56fa8d486",
+      "position_mm": [
+        130,
+        153
+      ],
+      "rotation_deg": 270,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_COMP",
+          "x_mm": 130.0,
+          "y_mm": 151.525
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 130.0,
+          "y_mm": 154.475
+        }
+      ]
+    },
+    {
+      "reference": "C504",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/ad256c95-c6a4-5735-8dd2-95be54c98029",
+      "position_mm": [
+        134,
+        140
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+        "mpn": "EEUFR1H220",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+          "x_mm": 134.0,
+          "y_mm": 140.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 136.0,
+          "y_mm": 140.0
+        }
+      ]
+    },
+    {
+      "reference": "F501",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/dae7ac92-7a85-5eb2-a10c-bad104ca50be",
+      "position_mm": [
+        143,
+        158
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+          "x_mm": 143.0,
+          "y_mm": 158.0
+        },
+        {
+          "number": "1",
+          "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+          "x_mm": 145.5,
+          "y_mm": 158.0
+        },
+        {
+          "number": "1",
+          "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+          "x_mm": 143.0,
+          "y_mm": 154.5
+        },
+        {
+          "number": "1",
+          "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+          "x_mm": 145.5,
+          "y_mm": 154.5
+        },
+        {
+          "number": "2",
+          "net": "/+5V_RA8",
+          "x_mm": 143.0,
+          "y_mm": 148.7
+        },
+        {
+          "number": "2",
+          "net": "/+5V_RA8",
+          "x_mm": 145.5,
+          "y_mm": 148.7
+        },
+        {
+          "number": "2",
+          "net": "/+5V_RA8",
+          "x_mm": 143.0,
+          "y_mm": 145.2
+        },
+        {
+          "number": "2",
+          "net": "/+5V_RA8",
+          "x_mm": 145.5,
+          "y_mm": 145.2
+        }
+      ]
+    },
+    {
+      "reference": "J11",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/c1967eb5-4439-58f9-9dad-a0a20860280d",
+      "position_mm": [
+        143,
+        172
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+        "mpn": "JST B2P-VH (LF)(SN)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_RA8",
+          "x_mm": 143.0,
+          "y_mm": 172.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 139.04,
+          "y_mm": 172.0
+        }
+      ]
+    },
+    {
+      "reference": "Q501",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/38ed8b27-509d-583f-a97a-f5ad5a4c93bf",
+      "position_mm": [
+        120,
+        135
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+        "mpn": "CSD18536KCS",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only",
+        "drill_override_mm": 1.2
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_GATE",
+          "x_mm": 120.0,
+          "y_mm": 135.0
+        },
+        {
+          "number": "2",
+          "net": "/protection_ra8/RA8_SENSE",
+          "x_mm": 122.54,
+          "y_mm": 135.0
+        },
+        {
+          "number": "3",
+          "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+          "x_mm": 125.08,
+          "y_mm": 135.0
+        }
+      ]
+    },
+    {
+      "reference": "R501",
+      "footprint": "Resistor_SMD:R_2512_6332Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/a5d2c458-fa53-53d1-95d5-1bef36a78611",
+      "position_mm": [
+        113,
+        144
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Resistor_SMD:R_2512_6332Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 110.0375,
+          "y_mm": 144.0
+        },
+        {
+          "number": "2",
+          "net": "/protection_ra8/RA8_SENSE",
+          "x_mm": 115.9625,
+          "y_mm": 144.0
+        }
+      ]
+    },
+    {
+      "reference": "R502",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/f8cc4dcc-e61f-5b70-bba1-3ac57f371493",
+      "position_mm": [
+        128,
+        142
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_GATE_DRIVE",
+          "x_mm": 127.0875,
+          "y_mm": 142.0
+        },
+        {
+          "number": "2",
+          "net": "/protection_ra8/RA8_GATE",
+          "x_mm": 128.9125,
+          "y_mm": 142.0
+        }
+      ]
+    },
+    {
+      "reference": "R503",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/34b4db81-87be-5c2b-a49e-9e6346575890",
+      "position_mm": [
+        130,
+        148
+      ],
+      "rotation_deg": 270,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_GATE_DRIVE",
+          "x_mm": 130.0,
+          "y_mm": 147.0875
+        },
+        {
+          "number": "2",
+          "net": "/protection_ra8/RA8_COMP",
+          "x_mm": 130.0,
+          "y_mm": 148.9125
+        }
+      ]
+    },
+    {
+      "reference": "R504",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/794aba22-4c12-5337-9d37-6ce688f163de",
+      "position_mm": [
+        120,
+        153
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 120.0,
+          "y_mm": 153.9125
+        },
+        {
+          "number": "2",
+          "net": "/protection_ra8/RA8_ON",
+          "x_mm": 120.0,
+          "y_mm": 152.0875
+        }
+      ]
+    },
+    {
+      "reference": "R505",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/5bcb3521-271b-5570-87d8-9ca4094a088d",
+      "position_mm": [
+        120,
+        157
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_ON",
+          "x_mm": 120.0,
+          "y_mm": 157.9125
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 120.0,
+          "y_mm": 156.0875
+        }
+      ]
+    },
+    {
+      "reference": "SW501",
+      "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/509dbb1c-8492-5637-9165-bc7307e4c832",
+      "position_mm": [
+        124,
+        166
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+        "mpn": "ALPS SKHHAMA010 candidate",
+        "basis": "ALPS official drawing 2 contact groups and minimum load checked by review_bringup",
+        "status": "candidate; application and assembly not production qualified",
+        "drill_override_mm": 1.0
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_ON",
+          "x_mm": 124.0,
+          "y_mm": 166.0
+        },
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_ON",
+          "x_mm": 130.5,
+          "y_mm": 166.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 124.0,
+          "y_mm": 170.5
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 130.5,
+          "y_mm": 170.5
+        }
+      ]
+    },
+    {
+      "reference": "TP501",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/9fa2a5e3-3b8c-5826-8d6f-bcb59882ea86",
+      "position_mm": [
+        150,
+        170
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+5V_RA8",
+          "x_mm": 150.0,
+          "y_mm": 170.0
+        }
+      ]
+    },
+    {
+      "reference": "TP502",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/22d3107c-5ba1-5673-a86e-97156fe14e0d",
+      "position_mm": [
+        158,
+        175
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x_mm": 158.0,
+          "y_mm": 175.0
+        }
+      ]
+    },
+    {
+      "reference": "U501",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54/06f604b1-bfdf-559f-885e-a859857d622d",
+      "position_mm": [
+        121,
+        145
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+        "mpn": "LTC4210-2IS6#TRMPBF",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_ra8/RA8_TIMER",
+          "x_mm": 119.29,
+          "y_mm": 144.05
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 119.29,
+          "y_mm": 145.0
+        },
+        {
+          "number": "3",
+          "net": "/protection_ra8/RA8_ON",
+          "x_mm": 119.29,
+          "y_mm": 145.95
+        },
+        {
+          "number": "4",
+          "net": "/protection_ra8/RA8_GATE_DRIVE",
+          "x_mm": 122.71,
+          "y_mm": 145.95
+        },
+        {
+          "number": "5",
+          "net": "/protection_ra8/RA8_SENSE",
+          "x_mm": 122.71,
+          "y_mm": 145.0
+        },
+        {
+          "number": "6",
+          "net": "/+5V_AUX_RAW",
+          "x_mm": 122.71,
+          "y_mm": 144.05
+        }
+      ]
+    },
+    {
+      "reference": "C601",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/99c26471-20e7-5a60-8ce3-7847a2727036",
+      "position_mm": [
+        218,
+        140
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 216.525,
+          "y_mm": 140.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 219.475,
+          "y_mm": 140.0
+        }
+      ]
+    },
+    {
+      "reference": "C602",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/1abdc6ac-7b08-53ba-88b4-7ebfd916ec43",
+      "position_mm": [
+        218,
+        149
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_TIMER",
+          "x_mm": 216.525,
+          "y_mm": 149.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 219.475,
+          "y_mm": 149.0
+        }
+      ]
+    },
+    {
+      "reference": "C603",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/5bd6917e-f217-5445-bbb6-7d069d291262",
+      "position_mm": [
+        212,
+        154
+      ],
+      "rotation_deg": 270,
+      "source": {
+        "footprint": "Capacitor_SMD:C_1206_3216Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_COMP",
+          "x_mm": 212.0,
+          "y_mm": 152.525
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 212.0,
+          "y_mm": 155.475
+        }
+      ]
+    },
+    {
+      "reference": "C604",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/7a49d6b3-7bc8-5f29-b96e-a443ad868ee8",
+      "position_mm": [
+        224,
+        131
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+        "mpn": "EEUFR1H220",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+          "x_mm": 224.0,
+          "y_mm": 131.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 226.0,
+          "y_mm": 131.0
+        }
+      ]
+    },
+    {
+      "reference": "F601",
+      "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/af4f1290-284e-5734-a3e2-a15dce3a1791",
+      "position_mm": [
+        225,
+        157
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+        "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+          "x_mm": 225.0,
+          "y_mm": 157.0
+        },
+        {
+          "number": "1",
+          "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+          "x_mm": 227.5,
+          "y_mm": 157.0
+        },
+        {
+          "number": "1",
+          "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+          "x_mm": 225.0,
+          "y_mm": 153.5
+        },
+        {
+          "number": "1",
+          "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+          "x_mm": 227.5,
+          "y_mm": 153.5
+        },
+        {
+          "number": "2",
+          "net": "/+6V_SERVO",
+          "x_mm": 225.0,
+          "y_mm": 147.7
+        },
+        {
+          "number": "2",
+          "net": "/+6V_SERVO",
+          "x_mm": 227.5,
+          "y_mm": 147.7
+        },
+        {
+          "number": "2",
+          "net": "/+6V_SERVO",
+          "x_mm": 225.0,
+          "y_mm": 144.2
+        },
+        {
+          "number": "2",
+          "net": "/+6V_SERVO",
+          "x_mm": 227.5,
+          "y_mm": 144.2
+        }
+      ]
+    },
+    {
+      "reference": "J7",
+      "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/990bfbea-74a5-5a06-b5ca-0a93a7b7d3e0",
+      "position_mm": [
+        218.5,
+        171
+      ],
+      "rotation_deg": 180,
+      "source": {
+        "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+        "mpn": "JST B2P-VH (LF)(SN)",
+        "basis": "connectors_candidate.json",
+        "status": "candidate placement; drawing and cable qualifications remain"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO",
+          "x_mm": 218.5,
+          "y_mm": 171.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 214.54,
+          "y_mm": 171.0
+        }
+      ]
+    },
+    {
+      "reference": "Q601",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/1fead3b6-6610-50d3-b3db-b8aa62be7388",
+      "position_mm": [
+        214,
+        135
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+        "mpn": "CSD18536KCS",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only",
+        "drill_override_mm": 1.2
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_GATE",
+          "x_mm": 214.0,
+          "y_mm": 135.0
+        },
+        {
+          "number": "2",
+          "net": "/protection_servo/SERVO_SENSE",
+          "x_mm": 216.54,
+          "y_mm": 135.0
+        },
+        {
+          "number": "3",
+          "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+          "x_mm": 219.08,
+          "y_mm": 135.0
+        }
+      ]
+    },
+    {
+      "reference": "R601",
+      "footprint": "Resistor_SMD:R_2512_6332Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/ee76c961-2ba7-50ef-97e3-229d09089e6a",
+      "position_mm": [
+        207,
+        144
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Resistor_SMD:R_2512_6332Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 204.0375,
+          "y_mm": 144.0
+        },
+        {
+          "number": "2",
+          "net": "/protection_servo/SERVO_SENSE",
+          "x_mm": 209.9625,
+          "y_mm": 144.0
+        }
+      ]
+    },
+    {
+      "reference": "R602",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/5b2c3b3c-8858-57e7-a517-cf7868e2fa07",
+      "position_mm": [
+        214,
+        139
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_GATE_DRIVE",
+          "x_mm": 213.0875,
+          "y_mm": 139.0
+        },
+        {
+          "number": "2",
+          "net": "/protection_servo/SERVO_GATE",
+          "x_mm": 214.9125,
+          "y_mm": 139.0
+        }
+      ]
+    },
+    {
+      "reference": "R603",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/d42153c7-2e5b-5820-aaa0-5b4e26d7281e",
+      "position_mm": [
+        212,
+        149
+      ],
+      "rotation_deg": 270,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_GATE_DRIVE",
+          "x_mm": 212.0,
+          "y_mm": 148.0875
+        },
+        {
+          "number": "2",
+          "net": "/protection_servo/SERVO_COMP",
+          "x_mm": 212.0,
+          "y_mm": 149.9125
+        }
+      ]
+    },
+    {
+      "reference": "R604",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/663f319b-f1ce-549c-ab4f-c4a3e731f7e5",
+      "position_mm": [
+        207,
+        153
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 207.0,
+          "y_mm": 153.9125
+        },
+        {
+          "number": "2",
+          "net": "/protection_servo/SERVO_ON",
+          "x_mm": 207.0,
+          "y_mm": 152.0875
+        }
+      ]
+    },
+    {
+      "reference": "R605",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/c672e7c3-414c-5ffb-93c2-f3c5db437296",
+      "position_mm": [
+        207,
+        158
+      ],
+      "rotation_deg": 90,
+      "source": {
+        "footprint": "Resistor_SMD:R_0805_2012Metric",
+        "status": "existing schematic candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_ON",
+          "x_mm": 207.0,
+          "y_mm": 158.9125
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 207.0,
+          "y_mm": 157.0875
+        }
+      ]
+    },
+    {
+      "reference": "SW601",
+      "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/3fc0651d-af5f-525a-804e-26e925729587",
+      "position_mm": [
+        209,
+        103
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+        "mpn": "ALPS SKHHAMA010 candidate",
+        "basis": "ALPS official drawing 2 contact groups and minimum load checked by review_bringup",
+        "status": "candidate; application and assembly not production qualified",
+        "drill_override_mm": 1.0
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_ON",
+          "x_mm": 209.0,
+          "y_mm": 103.0
+        },
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_ON",
+          "x_mm": 215.5,
+          "y_mm": 103.0
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 209.0,
+          "y_mm": 107.5
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 215.5,
+          "y_mm": 107.5
+        }
+      ]
+    },
+    {
+      "reference": "TP601",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/0c513dfc-5d0c-5bfb-a3e7-d905d34f03fc",
+      "position_mm": [
+        205,
+        175
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/+6V_SERVO",
+          "x_mm": 205.0,
+          "y_mm": 175.0
+        }
+      ]
+    },
+    {
+      "reference": "TP602",
+      "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/677c5daf-e77d-5e91-acfb-b54db15a8843",
+      "position_mm": [
+        208,
+        170
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+        "basis": "root selected PCB test pad; no purchased part",
+        "status": "candidate"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/GND",
+          "x_mm": 208.0,
+          "y_mm": 170.0
+        }
+      ]
+    },
+    {
+      "reference": "U601",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+      "symbol_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6/e5f6122f-baea-52d3-8a14-8c70340e3944",
+      "position_mm": [
+        218,
+        145
+      ],
+      "rotation_deg": 0,
+      "source": {
+        "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+        "mpn": "LTC4210-2IS6#TRMPBF",
+        "basis": "power_components_candidate.json",
+        "status": "candidate placement only"
+      },
+      "side": "top",
+      "pads": [
+        {
+          "number": "1",
+          "net": "/protection_servo/SERVO_TIMER",
+          "x_mm": 216.29,
+          "y_mm": 144.05
+        },
+        {
+          "number": "2",
+          "net": "/GND",
+          "x_mm": 216.29,
+          "y_mm": 145.0
+        },
+        {
+          "number": "3",
+          "net": "/protection_servo/SERVO_ON",
+          "x_mm": 216.29,
+          "y_mm": 145.95
+        },
+        {
+          "number": "4",
+          "net": "/protection_servo/SERVO_GATE_DRIVE",
+          "x_mm": 219.71,
+          "y_mm": 145.95
+        },
+        {
+          "number": "5",
+          "net": "/protection_servo/SERVO_SENSE",
+          "x_mm": 219.71,
+          "y_mm": 145.0
+        },
+        {
+          "number": "6",
+          "net": "/+6V_SERVO_RAW",
+          "x_mm": 219.71,
+          "y_mm": 144.05
+        }
+      ]
+    }
+  ],
+  "pending": [],
+  "fabrication_ready": false,
+  "status": "PLACEMENT DRAFT ONLY; NOT FABRICATABLE",
+  "board_file": "pickup_power_draft.kicad_pcb",
+  "board_sha256": "e9598e9f6bbeef6cbfe6ee229f7cc8d4c483a2dc8cb3587c5e8020279b9a8e4b",
+  "board_thickness_mm": 1.6,
+  "copper_layers": 2,
+  "copper_thickness_design_assumption_um": 70,
+  "stackup_status": "2 oz assumption documented; manufacturing stackup and copper-current rating are not qualified",
+  "bom_excluded_testpoints": [
+    "TP101",
+    "TP102",
+    "TP103",
+    "TP201",
+    "TP202",
+    "TP203",
+    "TP501",
+    "TP502",
+    "TP601",
+    "TP602"
+  ]
+}

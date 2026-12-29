@@ -1,6 +1,6 @@
 Board connector,Board pin (NOT mating device pin),Net,Description
-J1,1,/input_protection/BMS_PPLUS,BMS P+ / P- | XT60 DRAFT
-J1,2,/GND,BMS P+ / P- | XT60 DRAFT
+J1,1,/GND,XT60PW-M: 1- / 2+
+J1,2,/input_protection/BMS_PPLUS,XT60PW-M: 1- / 2+
 J2,1,/input_protection/FUSED_BAT,EXTERNAL MAIN SWITCH >=20 A DC
 J2,2,/input_protection/VIN,EXTERNAL MAIN SWITCH >=20 A DC
 J301,1,/estop_and_actuator_bus/CTRL_FUSED,EXTERNAL NC E-STOP

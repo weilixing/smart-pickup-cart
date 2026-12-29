@@ -76,4 +76,4 @@ RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）�
 
 ## 电源板重新设计
 
-3S 四路共地电源板的需求、八页可编辑原理图审查稿及检查记录见 [电源板目录](hardware/power_board/README.md)。当前尚未完成 PCB 和制造验证，不能投板。
+3S 四路共地电源板的需求、八页可编辑原理图、PCB 器件放置草稿及检查记录见 [电源板目录](hardware/power_board/README.md)。当前主功率布线和制造验证未完成，不能投板。

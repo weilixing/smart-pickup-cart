@@ -1,0 +1,1273 @@
+{
+  "status": "Layout candidate table, not BOM release or electrical/thermal qualification",
+  "selection_authorization": "Parent accepted these candidates for schematic/PCB synchronization on 2026-12-29",
+  "source_scope": "Manufacturer documents and local KiCad footprint library; no distributor stock guarantee",
+  "local_footprint_root": "work/tooling/kicad/root/usr/share/kicad/footprints",
+  "components": {
+    "L101": {
+      "ref": "L101",
+      "mpn": "74435583300",
+      "manufacturer": "Würth Elektronik",
+      "value": "33 uH / +/-20% CANDIDATE",
+      "symbol": "Device:L",
+      "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+      "datasheet": "https://www.we-online.com/components/products/datasheet/74435583300.pdf",
+      "geometry": {
+        "body_nominal_mm": [
+          22.5,
+          22.0,
+          12.0
+        ],
+        "body_tolerance_mm": [
+          1.0,
+          1.0,
+          0.4
+        ],
+        "body_max_mm": [
+          23.5,
+          23.0,
+          12.4
+        ],
+        "mounting": "SMD; broad terminals, not through-hole",
+        "pad_centres_mm": [
+          [
+            -8.25,
+            0
+          ],
+          [
+            8.25,
+            0
+          ]
+        ],
+        "pad_size_mm": [
+          7,
+          5.5
+        ],
+        "pad_inner_gap_mm": 9.5
+      },
+      "electrical_screen": {
+        "L_uH": 33,
+        "L_tolerance_pct": 20,
+        "L_at_11p5A_typ_uH": 30.5,
+        "Isat_10pct_typ_A": 12.5,
+        "Isat_30pct_typ_A": 15,
+        "Irp_40K_A": 10.6,
+        "Ir_50K_A": 11.5,
+        "DCR_nom_mOhm": 13.2,
+        "DCR_tolerance_pct": 10,
+        "conditions": "Electrical parameters at +20 C unless stated; Isat typical, not a hot minimum. Irp is based on IEC 62024-2 Class D test board (40 mm conductor width, 1000 um copper) and cannot be assumed for this PCB."
+      },
+      "status": "Candidate selected for geometry; high-current/AC-loss/thermal/saturation and actual soldering accessibility require verification",
+      "notes": [
+        "Standard KiCad pads match official 7 x 5.5 mm land dimensions and 9.5 mm inner gap.",
+        "Do not substitute any other 33 uH part without checking DC-bias inductance, AC losses, thermal rise and footprint."
+      ]
+    },
+    "L201": {
+      "ref": "L201",
+      "mpn": "74435583300",
+      "manufacturer": "Würth Elektronik",
+      "value": "33 uH / +/-20% CANDIDATE",
+      "symbol": "Device:L",
+      "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+      "datasheet": "https://www.we-online.com/components/products/datasheet/74435583300.pdf",
+      "geometry": {
+        "body_nominal_mm": [
+          22.5,
+          22.0,
+          12.0
+        ],
+        "body_tolerance_mm": [
+          1.0,
+          1.0,
+          0.4
+        ],
+        "body_max_mm": [
+          23.5,
+          23.0,
+          12.4
+        ],
+        "mounting": "SMD; broad terminals, not through-hole",
+        "pad_centres_mm": [
+          [
+            -8.25,
+            0
+          ],
+          [
+            8.25,
+            0
+          ]
+        ],
+        "pad_size_mm": [
+          7,
+          5.5
+        ],
+        "pad_inner_gap_mm": 9.5
+      },
+      "electrical_screen": {
+        "L_uH": 33,
+        "L_tolerance_pct": 20,
+        "L_at_11p5A_typ_uH": 30.5,
+        "Isat_10pct_typ_A": 12.5,
+        "Isat_30pct_typ_A": 15,
+        "Irp_40K_A": 10.6,
+        "Ir_50K_A": 11.5,
+        "DCR_nom_mOhm": 13.2,
+        "DCR_tolerance_pct": 10,
+        "conditions": "Electrical parameters at +20 C unless stated; Isat typical, not a hot minimum. Irp is based on IEC 62024-2 Class D test board (40 mm conductor width, 1000 um copper) and cannot be assumed for this PCB."
+      },
+      "status": "Candidate selected for geometry; high-current/AC-loss/thermal/saturation and actual soldering accessibility require verification",
+      "notes": [
+        "Standard KiCad pads match official 7 x 5.5 mm land dimensions and 9.5 mm inner gap.",
+        "Do not substitute any other 33 uH part without checking DC-bias inductance, AC losses, thermal rise and footprint."
+      ]
+    },
+    "C101": {
+      "ref": "C101",
+      "mpn": "EEUFR1V471L",
+      "manufacturer": "Panasonic",
+      "value": "470 uF / 35 V EEUFR1V471L CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V471L",
+      "geometry": {
+        "body_diameter_nominal_mm": 8,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 20,
+        "body_length_tolerance_mm": 2,
+        "body_diameter_max_mm": 8.5,
+        "body_length_max_mm": 22,
+        "lead_pitch_mm": 3.5,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.6,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 470,
+        "rated_voltage_V": 35,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 376.0,
+        "rated_ripple_100kHz_105C_A": 1.56,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Two identical input capacitors per rail: arithmetic ripple sum 3.12 Arms at the rating conditions exceeds 1.75 Arms screening target. Layout/ESR mismatch can cause unequal sharing."
+      ]
+    },
+    "C102": {
+      "ref": "C102",
+      "mpn": "EEUFR1V471L",
+      "manufacturer": "Panasonic",
+      "value": "470 uF / 35 V EEUFR1V471L CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V471L",
+      "geometry": {
+        "body_diameter_nominal_mm": 8,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 20,
+        "body_length_tolerance_mm": 2,
+        "body_diameter_max_mm": 8.5,
+        "body_length_max_mm": 22,
+        "lead_pitch_mm": 3.5,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.6,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 470,
+        "rated_voltage_V": 35,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 376.0,
+        "rated_ripple_100kHz_105C_A": 1.56,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Two identical input capacitors per rail: arithmetic ripple sum 3.12 Arms at the rating conditions exceeds 1.75 Arms screening target. Layout/ESR mismatch can cause unequal sharing."
+      ]
+    },
+    "C201": {
+      "ref": "C201",
+      "mpn": "EEUFR1V471L",
+      "manufacturer": "Panasonic",
+      "value": "470 uF / 35 V EEUFR1V471L CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V471L",
+      "geometry": {
+        "body_diameter_nominal_mm": 8,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 20,
+        "body_length_tolerance_mm": 2,
+        "body_diameter_max_mm": 8.5,
+        "body_length_max_mm": 22,
+        "lead_pitch_mm": 3.5,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.6,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 470,
+        "rated_voltage_V": 35,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 376.0,
+        "rated_ripple_100kHz_105C_A": 1.56,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Two identical input capacitors per rail: arithmetic ripple sum 3.12 Arms at the rating conditions exceeds 1.75 Arms screening target. Layout/ESR mismatch can cause unequal sharing."
+      ]
+    },
+    "C202": {
+      "ref": "C202",
+      "mpn": "EEUFR1V471L",
+      "manufacturer": "Panasonic",
+      "value": "470 uF / 35 V EEUFR1V471L CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V471L",
+      "geometry": {
+        "body_diameter_nominal_mm": 8,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 20,
+        "body_length_tolerance_mm": 2,
+        "body_diameter_max_mm": 8.5,
+        "body_length_max_mm": 22,
+        "lead_pitch_mm": 3.5,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.6,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 470,
+        "rated_voltage_V": 35,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 376.0,
+        "rated_ripple_100kHz_105C_A": 1.56,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Two identical input capacitors per rail: arithmetic ripple sum 3.12 Arms at the rating conditions exceeds 1.75 Arms screening target. Layout/ESR mismatch can cause unequal sharing."
+      ]
+    },
+    "C105": {
+      "ref": "C105",
+      "mpn": "EEUFR1V561",
+      "manufacturer": "Panasonic",
+      "value": "560 uF / 35 V EEUFR1V561 CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V561",
+      "geometry": {
+        "body_diameter_nominal_mm": 10,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 20,
+        "body_length_tolerance_mm": 2,
+        "body_diameter_max_mm": 10.5,
+        "body_length_max_mm": 22,
+        "lead_pitch_mm": 5,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.6,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 560,
+        "rated_voltage_V": 35,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 448.0,
+        "rated_ripple_100kHz_105C_A": 2.18,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Output capacitance and ESR must be verified with LM2678 closed-loop and transient behavior."
+      ]
+    },
+    "C205": {
+      "ref": "C205",
+      "mpn": "EEUFR1V561",
+      "manufacturer": "Panasonic",
+      "value": "560 uF / 35 V EEUFR1V561 CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V561",
+      "geometry": {
+        "body_diameter_nominal_mm": 10,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 20,
+        "body_length_tolerance_mm": 2,
+        "body_diameter_max_mm": 10.5,
+        "body_length_max_mm": 22,
+        "lead_pitch_mm": 5,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.6,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 560,
+        "rated_voltage_V": 35,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 448.0,
+        "rated_ripple_100kHz_105C_A": 2.18,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Output capacitance and ESR must be verified with LM2678 closed-loop and transient behavior."
+      ]
+    },
+    "C504": {
+      "ref": "C504",
+      "mpn": "EEUFR1H220",
+      "manufacturer": "Panasonic",
+      "value": "22 uF / 50 V EEUFR1H220 CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1H220",
+      "geometry": {
+        "body_diameter_nominal_mm": 5,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 11,
+        "body_length_tolerance_mm": 1.5,
+        "body_diameter_max_mm": 5.5,
+        "body_length_max_mm": 12.5,
+        "lead_pitch_mm": 2,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.5,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 22,
+        "rated_voltage_V": 50,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 17.6,
+        "rated_ripple_100kHz_105C_A": 0.25,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Changes previous unselected 22 uF / 25 V ceramic placeholder to polarized 22 uF / 50 V radial capacitor.",
+        "Initial 17.6 uF lower bound is not an all-temperature/all-frequency guarantee of >=10 uF effective capacitance. Verify LTC4210 compensation with actual load."
+      ]
+    },
+    "C604": {
+      "ref": "C604",
+      "mpn": "EEUFR1H220",
+      "manufacturer": "Panasonic",
+      "value": "22 uF / 50 V EEUFR1H220 CANDIDATE",
+      "symbol": "Device:C_Polarized",
+      "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf",
+      "product_url": "https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1H220",
+      "geometry": {
+        "body_diameter_nominal_mm": 5,
+        "body_diameter_tolerance_mm": 0.5,
+        "body_length_nominal_mm": 11,
+        "body_length_tolerance_mm": 1.5,
+        "body_diameter_max_mm": 5.5,
+        "body_length_max_mm": 12.5,
+        "lead_pitch_mm": 2,
+        "lead_pitch_tolerance_mm": 0.5,
+        "lead_diameter_mm": 0.5,
+        "lead_diameter_tolerance_mm": 0.05,
+        "mounting": "Radial through-hole"
+      },
+      "pin_map": {
+        "1": "positive",
+        "2": "negative / GND"
+      },
+      "electrical_screen": {
+        "capacitance_uF": 22,
+        "rated_voltage_V": 50,
+        "initial_tolerance_pct": 20,
+        "capacitance_min_initial_uF": 17.6,
+        "rated_ripple_100kHz_105C_A": 0.25,
+        "temperature_range_C": [
+          -40,
+          105
+        ],
+        "conditions": "Capacitance tolerance is at 120 Hz / +20 C; ripple specified at 100 kHz / +105 C. Do not invent extra temperature or above-100-kHz uplift. Verify actual self-heating and current sharing."
+      },
+      "status": "Official part and mechanical dimensions verified; selected as layout candidate, electrical/thermal behavior not qualified",
+      "notes": [
+        "Changes previous unselected 22 uF / 25 V ceramic placeholder to polarized 22 uF / 50 V radial capacitor.",
+        "Initial 17.6 uF lower bound is not an all-temperature/all-frequency guarantee of >=10 uF effective capacitance. Verify LTC4210 compensation with actual load."
+      ]
+    },
+    "U101": {
+      "ref": "U101",
+      "mpn": "LM2678T-ADJ/NOPB",
+      "manufacturer": "Texas Instruments",
+      "value": "LM2678T-ADJ/NOPB CANDIDATE",
+      "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lm2678.pdf",
+      "geometry": {
+        "package": "NDZ0007B, TO-220-7",
+        "adjacent_pin_x_pitch_mm": 1.27,
+        "same_row_pin_pitch_mm": 2.54,
+        "stagger_row_spacing_mm": 5.08,
+        "body_width_min_max_mm": [
+          10.04,
+          10.41
+        ],
+        "body_thickness_min_max_mm": [
+          4.45,
+          4.69
+        ],
+        "mounting_hole_diameter_min_max_mm": [
+          3.79,
+          3.89
+        ],
+        "KiCad_pad_diameter_mm": 1.8,
+        "KiCad_drill_mm": 1.1,
+        "mounting": "Through-hole, vertical",
+        "maximum_lead_width_thickness_mm": [
+          0.88,
+          0.55
+        ],
+        "maximum_rectangular_lead_diagonal_mm": 1.0377379245262264,
+        "proposed_drill_override_mm": 1.2,
+        "proposed_annular_ring_mm": 0.3,
+        "project_drill_mm": 1.2
+      },
+      "pin_map": {
+        "1": "SW",
+        "2": "VIN",
+        "3": "CB",
+        "4": "GND",
+        "5": "NC",
+        "6": "FB",
+        "7": "ON/OFF",
+        "metal_tab": "GND"
+      },
+      "status": "Project-specific hole enlargement selected for draft; source geometry and package mapping reviewed, guaranteed finished-hole tolerance remains pending",
+      "notes": [
+        "Do not use the 3.7 mm stagger-row TO-220-7 footprint.",
+        "Heat sink, insulation stack, component elevation and actual populated clearances are not qualified.",
+        "Stock 1.1 mm hole leaves only about 0.062 mm diameter margin over the maximum rectangular lead diagonal (1.038 mm). Prefer 1.2 mm candidate drill and validate finished-hole tolerances."
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical",
+      "custom_footprint_modification_record": "custom_footprint_modifications.json"
+    },
+    "U201": {
+      "ref": "U201",
+      "mpn": "LM2678T-ADJ/NOPB",
+      "manufacturer": "Texas Instruments",
+      "value": "LM2678T-ADJ/NOPB CANDIDATE",
+      "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lm2678.pdf",
+      "geometry": {
+        "package": "NDZ0007B, TO-220-7",
+        "adjacent_pin_x_pitch_mm": 1.27,
+        "same_row_pin_pitch_mm": 2.54,
+        "stagger_row_spacing_mm": 5.08,
+        "body_width_min_max_mm": [
+          10.04,
+          10.41
+        ],
+        "body_thickness_min_max_mm": [
+          4.45,
+          4.69
+        ],
+        "mounting_hole_diameter_min_max_mm": [
+          3.79,
+          3.89
+        ],
+        "KiCad_pad_diameter_mm": 1.8,
+        "KiCad_drill_mm": 1.1,
+        "mounting": "Through-hole, vertical",
+        "maximum_lead_width_thickness_mm": [
+          0.88,
+          0.55
+        ],
+        "maximum_rectangular_lead_diagonal_mm": 1.0377379245262264,
+        "proposed_drill_override_mm": 1.2,
+        "proposed_annular_ring_mm": 0.3,
+        "project_drill_mm": 1.2
+      },
+      "pin_map": {
+        "1": "SW",
+        "2": "VIN",
+        "3": "CB",
+        "4": "GND",
+        "5": "NC",
+        "6": "FB",
+        "7": "ON/OFF",
+        "metal_tab": "GND"
+      },
+      "status": "Project-specific hole enlargement selected for draft; source geometry and package mapping reviewed, guaranteed finished-hole tolerance remains pending",
+      "notes": [
+        "Do not use the 3.7 mm stagger-row TO-220-7 footprint.",
+        "Heat sink, insulation stack, component elevation and actual populated clearances are not qualified.",
+        "Stock 1.1 mm hole leaves only about 0.062 mm diameter margin over the maximum rectangular lead diagonal (1.038 mm). Prefer 1.2 mm candidate drill and validate finished-hole tolerances."
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical",
+      "custom_footprint_modification_record": "custom_footprint_modifications.json"
+    },
+    "D101": {
+      "ref": "D101",
+      "mpn": "STPS10L60D",
+      "manufacturer": "STMicroelectronics",
+      "value": "STPS10L60D CANDIDATE",
+      "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+      "datasheet": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "geometry": {
+        "package": "TO-220AC",
+        "body_width_min_max_mm": [
+          10.0,
+          10.4
+        ],
+        "body_thickness_min_max_mm": [
+          4.4,
+          4.6
+        ],
+        "lead_pitch_min_max_mm": [
+          4.95,
+          5.15
+        ],
+        "KiCad_lead_pitch_mm": 5.08,
+        "KiCad_pad_size_mm": [
+          2,
+          2
+        ],
+        "KiCad_drill_mm": 1.1,
+        "lead_width_min_max_mm": [
+          0.61,
+          0.88
+        ],
+        "lead_thickness_min_max_mm": [
+          0.49,
+          0.7
+        ],
+        "mounting_hole_diameter_min_max_mm": [
+          3.75,
+          3.85
+        ],
+        "mounting": "Through-hole, vertical",
+        "maximum_rectangular_lead_diagonal_mm": 1.1244554237496478,
+        "proposed_drill_override_mm": 1.3,
+        "proposed_annular_ring_mm": 0.35,
+        "project_drill_mm": 1.3
+      },
+      "pin_map": {
+        "1": "K / cathode / SW",
+        "2": "A / anode / GND",
+        "metal_tab": "K / cathode / SW"
+      },
+      "status": "Project-specific hole enlargement selected for draft; source geometry and package mapping reviewed, guaranteed finished-hole tolerance remains pending",
+      "notes": [
+        "Tab is switching node, not GND. Do not share an uninsulated heat sink with the LM2678 grounded tab.",
+        "Drill and pin tolerances should be rechecked against manufactured-board hole tolerance before release.",
+        "The maximum rectangular lead diagonal is 1.12446 mm, larger than stock 1.1 mm drill. Proposed 1.3 mm hole is a mechanical-clearance candidate, not a finished-hole guarantee."
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-2_Vertical",
+      "custom_footprint_modification_record": "custom_footprint_modifications.json"
+    },
+    "D201": {
+      "ref": "D201",
+      "mpn": "STPS10L60D",
+      "manufacturer": "STMicroelectronics",
+      "value": "STPS10L60D CANDIDATE",
+      "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+      "datasheet": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "geometry": {
+        "package": "TO-220AC",
+        "body_width_min_max_mm": [
+          10.0,
+          10.4
+        ],
+        "body_thickness_min_max_mm": [
+          4.4,
+          4.6
+        ],
+        "lead_pitch_min_max_mm": [
+          4.95,
+          5.15
+        ],
+        "KiCad_lead_pitch_mm": 5.08,
+        "KiCad_pad_size_mm": [
+          2,
+          2
+        ],
+        "KiCad_drill_mm": 1.1,
+        "lead_width_min_max_mm": [
+          0.61,
+          0.88
+        ],
+        "lead_thickness_min_max_mm": [
+          0.49,
+          0.7
+        ],
+        "mounting_hole_diameter_min_max_mm": [
+          3.75,
+          3.85
+        ],
+        "mounting": "Through-hole, vertical",
+        "maximum_rectangular_lead_diagonal_mm": 1.1244554237496478,
+        "proposed_drill_override_mm": 1.3,
+        "proposed_annular_ring_mm": 0.35,
+        "project_drill_mm": 1.3
+      },
+      "pin_map": {
+        "1": "K / cathode / SW",
+        "2": "A / anode / GND",
+        "metal_tab": "K / cathode / SW"
+      },
+      "status": "Project-specific hole enlargement selected for draft; source geometry and package mapping reviewed, guaranteed finished-hole tolerance remains pending",
+      "notes": [
+        "Tab is switching node, not GND. Do not share an uninsulated heat sink with the LM2678 grounded tab.",
+        "Drill and pin tolerances should be rechecked against manufactured-board hole tolerance before release.",
+        "The maximum rectangular lead diagonal is 1.12446 mm, larger than stock 1.1 mm drill. Proposed 1.3 mm hole is a mechanical-clearance candidate, not a finished-hole guarantee."
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-2_Vertical",
+      "custom_footprint_modification_record": "custom_footprint_modifications.json"
+    },
+    "U501": {
+      "ref": "U501",
+      "mpn": "LTC4210-2IS6#TRMPBF",
+      "manufacturer": "Analog Devices",
+      "value": "LTC4210-2IS6#TRMPBF",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+      "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf",
+      "geometry": {
+        "package": "S6 / 6-lead plastic TSOT-23",
+        "body_length_nominal_mm": 2.9,
+        "body_width_min_max_mm": [
+          1.5,
+          1.75
+        ],
+        "body_height_max_mm": 1.0,
+        "lead_pitch_mm": 0.95,
+        "KiCad_pad_centres_x_mm": [
+          -1.71,
+          1.71
+        ],
+        "KiCad_pad_size_mm": [
+          2,
+          0.65
+        ],
+        "mounting": "SMD, visible leads"
+      },
+      "pin_map": {
+        "1": "TIMER",
+        "2": "GND",
+        "3": "ON",
+        "4": "GATE",
+        "5": "SENSE",
+        "6": "VCC"
+      },
+      "status": "Specific S6 package name, pin numbering and local handsoldering footprint verified",
+      "notes": [
+        "For this part S6 is TSOT-23; do not substitute a guessed TS6 order code."
+      ]
+    },
+    "U601": {
+      "ref": "U601",
+      "mpn": "LTC4210-2IS6#TRMPBF",
+      "manufacturer": "Analog Devices",
+      "value": "LTC4210-2IS6#TRMPBF",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+      "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf",
+      "geometry": {
+        "package": "S6 / 6-lead plastic TSOT-23",
+        "body_length_nominal_mm": 2.9,
+        "body_width_min_max_mm": [
+          1.5,
+          1.75
+        ],
+        "body_height_max_mm": 1.0,
+        "lead_pitch_mm": 0.95,
+        "KiCad_pad_centres_x_mm": [
+          -1.71,
+          1.71
+        ],
+        "KiCad_pad_size_mm": [
+          2,
+          0.65
+        ],
+        "mounting": "SMD, visible leads"
+      },
+      "pin_map": {
+        "1": "TIMER",
+        "2": "GND",
+        "3": "ON",
+        "4": "GATE",
+        "5": "SENSE",
+        "6": "VCC"
+      },
+      "status": "Specific S6 package name, pin numbering and local handsoldering footprint verified",
+      "notes": [
+        "For this part S6 is TSOT-23; do not substitute a guessed TS6 order code."
+      ]
+    },
+    "U1": {
+      "ref": "U1",
+      "mpn": "LM74500QDDFRQ1",
+      "manufacturer": "Texas Instruments",
+      "value": "LM74500QDDFRQ1",
+      "footprint": "Package_TO_SOT_SMD:TSOT-23-8_HandSoldering",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lm74500-q1.pdf",
+      "geometry": {
+        "package": "DDF0008A / SOT-23-THIN",
+        "body_length_min_max_mm": [
+          2.85,
+          2.95
+        ],
+        "body_width_min_max_mm": [
+          1.55,
+          1.65
+        ],
+        "body_height_max_mm": 1.1,
+        "terminal_span_typ_min_max_mm": [
+          2.65,
+          2.95
+        ],
+        "lead_pitch_mm": 0.65,
+        "KiCad_pad_centres_x_mm": [
+          -1.71,
+          1.71
+        ],
+        "KiCad_pad_size_mm": [
+          2,
+          0.4
+        ],
+        "mounting": "SMD, visible leads"
+      },
+      "pin_map": {
+        "1": "EN",
+        "2": "GND",
+        "3": "NC",
+        "4": "VCAP",
+        "5": "SOURCE",
+        "6": "GATE",
+        "7": "NC",
+        "8": "NC"
+      },
+      "status": "Official DDF0008A dimensions/pins checked; extended local handsoldering pads selected for layout",
+      "notes": [
+        "KiCad pad extension is a hand-soldering variant, not an exact copy of TI nominal paste stencil.",
+        "Small rounded pad-coordinate differences in KiCad are less than 0.01 mm relative to 0.65 mm pitch."
+      ]
+    },
+    "Q1": {
+      "ref": "Q1",
+      "mpn": "CSD18536KCS",
+      "manufacturer": "Texas Instruments",
+      "value": "CSD18536KCS CANDIDATE",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf",
+      "geometry": {
+        "package": "KCS0003B / TO-220-3",
+        "body_width_min_max_mm": [
+          9.96,
+          10.36
+        ],
+        "body_thickness_min_max_mm": [
+          4.4,
+          4.7
+        ],
+        "lead_pitch_mm": 2.54,
+        "insertion_lead_width_min_max_mm": [
+          0.77,
+          0.9
+        ],
+        "lead_thickness_min_max_mm": [
+          0.34,
+          0.47
+        ],
+        "shoulder_width_min_max_mm": [
+          1.23,
+          1.36
+        ],
+        "project_drill_mm": 1.2
+      },
+      "pin_map": {
+        "1": "GATE",
+        "2": "DRAIN",
+        "3": "SOURCE",
+        "metal_tab": "DRAIN"
+      },
+      "notes": [
+        "TI KCS0003B example land pattern uses 1.2 mm holes.",
+        "Shoulder must remain above PCB; do not enlarge the hole to accept the lead shoulder.",
+        "Electrical topology differs between input reverse-polarity MOSFET Q1 and output protection Q501/Q601; pin mapping is identical."
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "custom_footprint_modification_record": "custom_footprint_modifications.json",
+      "status": "Project-specific hole enlargement selected for draft; source geometry and package mapping reviewed, guaranteed finished-hole tolerance remains pending"
+    },
+    "Q501": {
+      "ref": "Q501",
+      "mpn": "CSD18536KCS",
+      "manufacturer": "Texas Instruments",
+      "value": "CSD18536KCS CANDIDATE",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf",
+      "geometry": {
+        "package": "KCS0003B / TO-220-3",
+        "body_width_min_max_mm": [
+          9.96,
+          10.36
+        ],
+        "body_thickness_min_max_mm": [
+          4.4,
+          4.7
+        ],
+        "lead_pitch_mm": 2.54,
+        "insertion_lead_width_min_max_mm": [
+          0.77,
+          0.9
+        ],
+        "lead_thickness_min_max_mm": [
+          0.34,
+          0.47
+        ],
+        "shoulder_width_min_max_mm": [
+          1.23,
+          1.36
+        ],
+        "project_drill_mm": 1.2
+      },
+      "pin_map": {
+        "1": "GATE",
+        "2": "DRAIN",
+        "3": "SOURCE",
+        "metal_tab": "DRAIN"
+      },
+      "notes": [
+        "TI KCS0003B example land pattern uses 1.2 mm holes.",
+        "Shoulder must remain above PCB; do not enlarge the hole to accept the lead shoulder.",
+        "Electrical topology differs between input reverse-polarity MOSFET Q1 and output protection Q501/Q601; pin mapping is identical."
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "custom_footprint_modification_record": "custom_footprint_modifications.json",
+      "status": "Project-specific hole enlargement selected for draft; source geometry and package mapping reviewed, guaranteed finished-hole tolerance remains pending"
+    },
+    "Q601": {
+      "ref": "Q601",
+      "mpn": "CSD18536KCS",
+      "manufacturer": "Texas Instruments",
+      "value": "CSD18536KCS CANDIDATE",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf",
+      "geometry": {
+        "package": "KCS0003B / TO-220-3",
+        "body_width_min_max_mm": [
+          9.96,
+          10.36
+        ],
+        "body_thickness_min_max_mm": [
+          4.4,
+          4.7
+        ],
+        "lead_pitch_mm": 2.54,
+        "insertion_lead_width_min_max_mm": [
+          0.77,
+          0.9
+        ],
+        "lead_thickness_min_max_mm": [
+          0.34,
+          0.47
+        ],
+        "shoulder_width_min_max_mm": [
+          1.23,
+          1.36
+        ],
+        "project_drill_mm": 1.2
+      },
+      "pin_map": {
+        "1": "GATE",
+        "2": "DRAIN",
+        "3": "SOURCE",
+        "metal_tab": "DRAIN"
+      },
+      "notes": [
+        "TI KCS0003B example land pattern uses 1.2 mm holes.",
+        "Shoulder must remain above PCB; do not enlarge the hole to accept the lead shoulder.",
+        "Electrical topology differs between input reverse-polarity MOSFET Q1 and output protection Q501/Q601; pin mapping is identical."
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "custom_footprint_modification_record": "custom_footprint_modifications.json",
+      "status": "Project-specific hole enlargement selected for draft; source geometry and package mapping reviewed, guaranteed finished-hole tolerance remains pending"
+    }
+  },
+  "global_constraints": [
+    "All electrolytic capacitors must use positive pin 1 and negative pin 2 and corresponding polarized symbol.",
+    "Allow body tolerances and soldering access, not only nominal footprint outline.",
+    "No routing, copper-current capability, thermal design, closed-loop stability or production suitability is established by this table."
+  ],
+  "custom_footprint_modifications": [
+    {
+      "references": [
+        "U101",
+        "U201"
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical",
+      "new_footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+      "source_file": "work/tooling/kicad/root/usr/share/kicad/footprints/Package_TO_SOT_THT.pretty/TO-220-7_P2.54x5.08mm_StaggerOdd_Lead3.08mm_Vertical.kicad_mod",
+      "source_sha256": "bfd2d8dde81e15419145bb54b2c36f454870363d29cb3c3b6166219458a88dc0",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/lm2678.pdf",
+      "evidence": "NDZ0007B mechanical drawing, local downloaded PDF page 38",
+      "max_insertion_lead_width_thickness_mm": [
+        0.88,
+        0.55
+      ],
+      "max_rectangular_insertion_lead_diagonal_mm": 1.0377379245262264,
+      "reason": "The stock 1.1 mm hole has only 0.062 mm nominal diameter margin over the maximum rectangular lead diagonal. 1.2 mm is the proposed assembly-clearance candidate; board vendor finished-hole tolerance must be confirmed.",
+      "pads": [
+        {
+          "number": "1",
+          "at_mm": [
+            0.0,
+            0.0
+          ],
+          "size_before_mm": [
+            1.8,
+            1.8
+          ],
+          "size_after_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.30000000000000004
+        },
+        {
+          "number": "2",
+          "at_mm": [
+            1.27,
+            -5.08
+          ],
+          "size_before_mm": [
+            1.8,
+            1.8
+          ],
+          "size_after_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.30000000000000004
+        },
+        {
+          "number": "3",
+          "at_mm": [
+            2.54,
+            0.0
+          ],
+          "size_before_mm": [
+            1.8,
+            1.8
+          ],
+          "size_after_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.30000000000000004
+        },
+        {
+          "number": "4",
+          "at_mm": [
+            3.81,
+            -5.08
+          ],
+          "size_before_mm": [
+            1.8,
+            1.8
+          ],
+          "size_after_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.30000000000000004
+        },
+        {
+          "number": "5",
+          "at_mm": [
+            5.08,
+            0.0
+          ],
+          "size_before_mm": [
+            1.8,
+            1.8
+          ],
+          "size_after_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.30000000000000004
+        },
+        {
+          "number": "6",
+          "at_mm": [
+            6.35,
+            -5.08
+          ],
+          "size_before_mm": [
+            1.8,
+            1.8
+          ],
+          "size_after_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.30000000000000004
+        },
+        {
+          "number": "7",
+          "at_mm": [
+            7.62,
+            0.0
+          ],
+          "size_before_mm": [
+            1.8,
+            1.8
+          ],
+          "size_after_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.30000000000000004
+        }
+      ],
+      "unchanged": [
+        "Pad positions and numbers",
+        "Pad copper sizes and shapes",
+        "Silkscreen, Fab and courtyard geometries",
+        "3D model mapping"
+      ],
+      "fabrication_status": "Candidate hole enlargement only. Confirm guaranteed finished plated-hole diameter range and assembly clearance with the selected PCB fabricator; no fabrication release."
+    },
+    {
+      "references": [
+        "D101",
+        "D201"
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-2_Vertical",
+      "new_footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+      "source_file": "work/tooling/kicad/root/usr/share/kicad/footprints/Package_TO_SOT_THT.pretty/TO-220-2_Vertical.kicad_mod",
+      "source_sha256": "7a1dca133929e9dfcce99bb1318a6f42056a3308de2f84523d838b2a32c4220b",
+      "datasheet": "https://www.st.com/resource/en/datasheet/stps10l60.pdf",
+      "evidence": "TO-220AC Figure 8 and Table 4, pages 5-6",
+      "max_insertion_lead_width_thickness_mm": [
+        0.88,
+        0.7
+      ],
+      "max_rectangular_insertion_lead_diagonal_mm": 1.1244554237496478,
+      "reason": "The maximum rectangular lead diagonal is 1.124 mm, exceeding the stock 1.1 mm hole even before assembly clearance. 1.3 mm is a conservative candidate; board vendor finished-hole tolerance must be confirmed.",
+      "pads": [
+        {
+          "number": "1",
+          "at_mm": [
+            0.0,
+            0.0
+          ],
+          "size_before_mm": [
+            2.0,
+            2.0
+          ],
+          "size_after_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.3,
+          "minimum_nominal_annular_ring_mm": 0.35
+        },
+        {
+          "number": "2",
+          "at_mm": [
+            5.08,
+            0.0
+          ],
+          "size_before_mm": [
+            2.0,
+            2.0
+          ],
+          "size_after_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.3,
+          "minimum_nominal_annular_ring_mm": 0.35
+        }
+      ],
+      "unchanged": [
+        "Pad positions and numbers",
+        "Pad copper sizes and shapes",
+        "Silkscreen, Fab and courtyard geometries",
+        "3D model mapping"
+      ],
+      "fabrication_status": "Candidate hole enlargement only. Confirm guaranteed finished plated-hole diameter range and assembly clearance with the selected PCB fabricator; no fabrication release."
+    },
+    {
+      "references": [
+        "Q1",
+        "Q501",
+        "Q601"
+      ],
+      "source_footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+      "new_footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+      "source_file": "work/tooling/kicad/root/usr/share/kicad/footprints/Package_TO_SOT_THT.pretty/TO-220-3_Vertical.kicad_mod",
+      "source_sha256": "6b833c0eb0487be34d2a77aac4eeb30814b709a8ee52fa8d958820204ae3d48b",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf",
+      "evidence": "KCS0003B package outline and example board layout, local downloaded PDF pages 11-12",
+      "max_insertion_lead_width_thickness_mm": [
+        0.9,
+        0.47
+      ],
+      "max_rectangular_insertion_lead_diagonal_mm": 1.015332457867865,
+      "reason": "TI explicitly shows 1.2 mm holes in its example board layout. The 1.36 mm upper lead shoulder is not the insertion-section width and must remain above the PCB.",
+      "pads": [
+        {
+          "number": "1",
+          "at_mm": [
+            0.0,
+            0.0
+          ],
+          "size_before_mm": [
+            1.905,
+            2.0
+          ],
+          "size_after_mm": [
+            1.905,
+            2.0
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.35250000000000004
+        },
+        {
+          "number": "2",
+          "at_mm": [
+            2.54,
+            0.0
+          ],
+          "size_before_mm": [
+            1.905,
+            2.0
+          ],
+          "size_after_mm": [
+            1.905,
+            2.0
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.35250000000000004
+        },
+        {
+          "number": "3",
+          "at_mm": [
+            5.08,
+            0.0
+          ],
+          "size_before_mm": [
+            1.905,
+            2.0
+          ],
+          "size_after_mm": [
+            1.905,
+            2.0
+          ],
+          "drill_before_mm": 1.1,
+          "drill_after_mm": 1.2,
+          "minimum_nominal_annular_ring_mm": 0.35250000000000004
+        }
+      ],
+      "unchanged": [
+        "Pad positions and numbers",
+        "Pad copper sizes and shapes",
+        "Silkscreen, Fab and courtyard geometries",
+        "3D model mapping"
+      ],
+      "fabrication_status": "Candidate hole enlargement only. Confirm guaranteed finished plated-hole diameter range and assembly clearance with the selected PCB fabricator; no fabrication release."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "UNROUTED_DRAFT",
+  "fabrication_ready": false,
+  "scope": "DRC and schematic parity only; component ratings, thermals, cable clearances, load behavior and chassis remain unqualified.",
+  "mode": "strict",
+  "kicad_version": "9.0.9",
+  "counts": {
+    "violations": 0,
+    "schematic_parity": 0,
+    "unconnected_items": 181
+  },
+  "rule_counts": {
+    "unconnected_items": 181
+  },
+  "source_sha256": {
+    "pickup_power_draft.kicad_pcb": "e9598e9f6bbeef6cbfe6ee229f7cc8d4c483a2dc8cb3587c5e8020279b9a8e4b",
+    "pickup_power_draft.kicad_sch": "e00fcf386f111f9b1bc637315e964f00f0d7f43385f0d9e02a375c34f7a40281",
+    "pickup_power_draft.xml": "bdeb0472d8d84007474cf991508bb36310bcbeffd348787367627f5dd90a6d99"
+  },
+  "remaining_work": "Complete and review routing, return paths, Kelvin sensing, mechanical fit, power/thermal and functional qualification before any manufacturing release."
+}

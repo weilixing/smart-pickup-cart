@@ -3,5 +3,5 @@
   "errors": 0,
   "warnings": 0,
   "violations": 0,
-  "scope": "Electrical-rule connectivity only. No PCB, manufacturing, thermal, transient or safety validation."
+  "scope": "Electrical-rule connectivity only. Does not validate PCB routing, manufacturing, thermals, transients or safety behavior."
 }

@@ -57,7 +57,7 @@ class Topology:
             "/+5V_RA8": ("J11", "1"),
             "/+6V_SERVO_RAW": ("L201", "2"),
             "/+6V_SERVO": ("J7", "1"),
-            "/GND": ("J1", "2"),
+            "/GND": ("J1", "1"),
         }
         for net, pin in rails.items():
             self.exact(net, pin)
@@ -89,7 +89,7 @@ def run_checks(topology: Topology) -> list[dict[str, str]]:
           lambda: (same(("U1", "4"), ("C2", "1")),
                    same(("C2", "2"), ("U1", "5"))))
     check("input_series_fuse_switch", "BMS positive passes through F1 and external J2 switch",
-          lambda: (same(("J1", "1"), ("F1", "1")),
+          lambda: (same(("J1", "2"), ("F1", "1")),
                    same(("F1", "2"), ("J2", "1"))))
     check("controllers_before_estop", "5V and OrangePi branches receive pre-estop VSAFE",
           lambda: exact("/VSAFE", ("Q1", "2"), ("F101", "1"),
@@ -128,7 +128,7 @@ def run_checks(topology: Topology) -> list[dict[str, str]]:
           lambda: (same(("F402", "2"), ("J4", "1")),
                    same(("F403", "2"), ("J3", "1"))))
     check("all_output_ground_returns", "All four output returns share the BMS P-minus net",
-          lambda: exact("/GND", ("J1", "2"), ("J3", "2"), ("J4", "2"),
+          lambda: exact("/GND", ("J1", "1"), ("J3", "2"), ("J4", "2"),
                         ("J7", "2"), ("J11", "2")))
     check("distinct_supply_rails", "Protected, actuator, raw and delivered rails remain separate",
           topology.distinct_rails)

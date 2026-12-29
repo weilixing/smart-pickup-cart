@@ -1,6 +1,6 @@
 # 整车供电设计（3S、四路共地，重新设计中）
 
-更新：2026-12-29。保留 OrangePi AIpro 20T 与 RA8P1 双开发板，重新设计配电、保护及舵机/RA8 稳压。已建立[八页原理图审查稿](../hardware/power_board/schematic_draft/README.md)，PCB 和制造文件尚未完成；本文不是投板或采购定稿。
+更新：2026-12-29。保留 OrangePi AIpro 20T 与 RA8P1 双开发板，重新设计配电、保护及舵机/RA8 稳压。已建立[八页原理图和 PCB 放置草稿](../hardware/power_board/schematic_draft/README.md)，主功率布线和制造文件尚未完成；本文不是投板或采购定稿。
 
 完整需求见 [电源板设计需求](../hardware/power_board/README.md)。
 

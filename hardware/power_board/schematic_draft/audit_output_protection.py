@@ -83,7 +83,7 @@ def audit(netlist: Path) -> dict:
             ref("C", 1): "100 nF / 50 V X7R",
             ref("C", 2): "47 nF / 5% / 50 V C0G",
             ref("C", 3): "10 nF / 50 V C0G CANDIDATE",
-            ref("C", 4): "22 uF / 25 V CANDIDATE",
+            ref("C", 4): "22 uF / 50 V CANDIDATE",
             ref("SW", 1): "MANUAL RESET (NO)",
             ref("F", 1): ("3 A PROVISIONAL" if base == 500 else "5 A PROVISIONAL"),
         }
@@ -91,7 +91,7 @@ def audit(netlist: Path) -> dict:
             require(component in components and components[component].findtext("value") == value, f"{component}: reviewed value {value}")
         for component, footprint in [
             (u, "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering"),
-            (q, "Package_TO_SOT_THT:TO-220-3_Vertical"),
+            (q, "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2"),
             (ref("R", 1), "Resistor_SMD:R_2512_6332Metric"),
         ]:
             require(component in components and components[component].findtext("footprint") == footprint, f"{component}: candidate footprint matches selected package")

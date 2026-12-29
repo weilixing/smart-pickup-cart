@@ -1,0 +1,437 @@
+{
+  "C1": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "C2": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "Q1": {
+    "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+    "mpn": "CSD18536KCS",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only",
+    "drill_override_mm": 1.2
+  },
+  "U1": {
+    "footprint": "Package_TO_SOT_SMD:TSOT-23-8_HandSoldering",
+    "mpn": "LM74500QDDFRQ1",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C104": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "R101": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R102": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "C204": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "R201": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R202": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "D301": {
+    "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+    "status": "existing schematic candidate"
+  },
+  "D302": {
+    "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+    "status": "existing schematic candidate"
+  },
+  "C501": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "C502": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "C503": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "C504": {
+    "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+    "mpn": "EEUFR1H220",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "Q501": {
+    "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+    "mpn": "CSD18536KCS",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only",
+    "drill_override_mm": 1.2
+  },
+  "R501": {
+    "footprint": "Resistor_SMD:R_2512_6332Metric",
+    "status": "existing schematic candidate"
+  },
+  "R502": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R503": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R504": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R505": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "U501": {
+    "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+    "mpn": "LTC4210-2IS6#TRMPBF",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C601": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "C602": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "C603": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "status": "existing schematic candidate"
+  },
+  "C604": {
+    "footprint": "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
+    "mpn": "EEUFR1H220",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "Q601": {
+    "footprint": "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2",
+    "mpn": "CSD18536KCS",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only",
+    "drill_override_mm": 1.2
+  },
+  "R601": {
+    "footprint": "Resistor_SMD:R_2512_6332Metric",
+    "status": "existing schematic candidate"
+  },
+  "R602": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R603": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R604": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "R605": {
+    "footprint": "Resistor_SMD:R_0805_2012Metric",
+    "status": "existing schematic candidate"
+  },
+  "U601": {
+    "footprint": "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering",
+    "mpn": "LTC4210-2IS6#TRMPBF",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "J1": {
+    "footprint": "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal",
+    "mpn": "AMASS XT60PW-M per original V1.2 drawing; M30 substitution remains unverified",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J2": {
+    "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+    "mpn": "Molex 76829-0002",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J303": {
+    "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+    "mpn": "Molex 76829-0002",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J3": {
+    "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+    "mpn": "Molex 76829-0002",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J4": {
+    "footprint": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+    "mpn": "Molex 76829-0002",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J7": {
+    "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "mpn": "JST B2P-VH (LF)(SN)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J11": {
+    "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "mpn": "JST B2P-VH (LF)(SN)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J301": {
+    "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "mpn": "JST B2P-VH (LF)(SN)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J302": {
+    "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "mpn": "JST B2P-VH (LF)(SN)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J304": {
+    "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "mpn": "JST B2P-VH (LF)(SN)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J305": {
+    "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "mpn": "JST B2P-VH (LF)(SN)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "J306": {
+    "footprint": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "mpn": "JST B2P-VH (LF)(SN)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F1": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F101": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F201": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F301": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F402": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F403": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F501": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "F601": {
+    "footprint": "Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+    "mpn": "Littelfuse 178.6165.0001 (holder; fuse sold separately)",
+    "basis": "connectors_candidate.json",
+    "status": "candidate placement; drawing and cable qualifications remain"
+  },
+  "L101": {
+    "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+    "mpn": "74435583300",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "L201": {
+    "footprint": "Inductor_SMD:L_Wuerth_HCI-2212",
+    "mpn": "74435583300",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C101": {
+    "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+    "mpn": "EEUFR1V471L",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C102": {
+    "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+    "mpn": "EEUFR1V471L",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C201": {
+    "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+    "mpn": "EEUFR1V471L",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C202": {
+    "footprint": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+    "mpn": "EEUFR1V471L",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C105": {
+    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+    "mpn": "EEUFR1V561",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "C205": {
+    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+    "mpn": "EEUFR1V561",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only"
+  },
+  "U101": {
+    "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+    "mpn": "LM2678T-ADJ/NOPB",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only",
+    "drill_override_mm": 1.2
+  },
+  "U201": {
+    "footprint": "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2",
+    "mpn": "LM2678T-ADJ/NOPB",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only",
+    "drill_override_mm": 1.2
+  },
+  "D101": {
+    "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+    "mpn": "STPS10L60D",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only",
+    "drill_override_mm": 1.3
+  },
+  "D201": {
+    "footprint": "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3",
+    "mpn": "STPS10L60D",
+    "basis": "power_components_candidate.json",
+    "status": "candidate placement only",
+    "drill_override_mm": 1.3
+  },
+  "C103": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "basis": "root selected 1206 ceramic",
+    "status": "candidate"
+  },
+  "C106": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "basis": "root selected 1206 ceramic",
+    "status": "candidate"
+  },
+  "C203": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "basis": "root selected 1206 ceramic",
+    "status": "candidate"
+  },
+  "C206": {
+    "footprint": "Capacitor_SMD:C_1206_3216Metric",
+    "basis": "root selected 1206 ceramic",
+    "status": "candidate"
+  },
+  "TP101": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP102": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP103": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP201": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP202": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP203": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP501": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP502": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP601": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "TP602": {
+    "footprint": "TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm",
+    "basis": "root selected PCB test pad; no purchased part",
+    "status": "candidate"
+  },
+  "SW501": {
+    "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+    "mpn": "ALPS SKHHAMA010 candidate",
+    "basis": "ALPS official drawing 2 contact groups and minimum load checked by review_bringup",
+    "status": "candidate; application and assembly not production qualified",
+    "drill_override_mm": 1.0
+  },
+  "SW601": {
+    "footprint": "PickupPowerDraft:SW_ALPS_SKHHAMA010",
+    "mpn": "ALPS SKHHAMA010 candidate",
+    "basis": "ALPS official drawing 2 contact groups and minimum load checked by review_bringup",
+    "status": "candidate; application and assembly not production qualified",
+    "drill_override_mm": 1.0
+  }
+}

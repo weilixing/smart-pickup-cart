@@ -1,0 +1,22 @@
+{
+  "board_file": "../pickup_power_draft.kicad_pcb",
+  "board_sha256": "e9598e9f6bbeef6cbfe6ee229f7cc8d4c483a2dc8cb3587c5e8020279b9a8e4b",
+  "views": {
+    "assembly-top.svg": {
+      "sha256": "b0231caa9a50247b22ab2a69f6154d5c88e8d88f366baacb45a58c4c02b14d52",
+      "view": "top view"
+    },
+    "assembly-top.png": {
+      "sha256": "75e03879cdff80d6863da1994d994d33bfd0f3ff16986c2f4a1e88b8acba1127",
+      "view": "top view"
+    },
+    "assembly-bottom.svg": {
+      "sha256": "4d5513c3f69a7cbcc2690736fd193d86295b1ecadbbe7d5d1bac4436e0be9872",
+      "view": "bottom view, mirrored"
+    },
+    "assembly-bottom.png": {
+      "sha256": "c12fe4309d88b54385586a73d06b35a9f929179dafdc134e707bf521a53b289d",
+      "view": "bottom view, mirrored"
+    }
+  }
+}
