@@ -1,5 +1,5 @@
 {
-  "status": "UNROUTED_DRAFT",
+  "status": "ROUTED_CAD_CHECKS_PASS",
   "fabrication_ready": false,
   "scope": "DRC and schematic parity only; component ratings, thermals, cable clearances, load behavior and chassis remain unqualified.",
   "mode": "strict",
@@ -7,15 +7,15 @@
   "counts": {
     "violations": 0,
     "schematic_parity": 0,
-    "unconnected_items": 181
+    "unconnected_items": 0
   },
-  "rule_counts": {
-    "unconnected_items": 181
-  },
+  "rule_counts": {},
   "source_sha256": {
-    "pickup_power_draft.kicad_pcb": "e9598e9f6bbeef6cbfe6ee229f7cc8d4c483a2dc8cb3587c5e8020279b9a8e4b",
-    "pickup_power_draft.kicad_sch": "e00fcf386f111f9b1bc637315e964f00f0d7f43385f0d9e02a375c34f7a40281",
-    "pickup_power_draft.xml": "bdeb0472d8d84007474cf991508bb36310bcbeffd348787367627f5dd90a6d99"
+    "pickup_power_draft.kicad_pcb": "430591040aa7fa169689ee8b414d071eae4806992f2a795f381767120840eeb8",
+    "pickup_power_draft.kicad_pro": "31e24a4ab8523d9ab99f52904db0680227fc798ea302f725ca647334906d838a",
+    "pickup_power_draft.kicad_dru": "c46f5eecc6cb9c2cf47c5585dd298f6db24bad904ce0c916074184ddc815451c",
+    "pickup_power_draft.kicad_sch": "a1b3e0cbac1ba326afae9c11556ec3de00660e706ff53ea9b63b0e4c49b2ef9c",
+    "pickup_power_draft.xml": "bf37339beb26ec3722314c2b08c337d6608f7b7e6f990035768fe475b7c0eada"
   },
-  "remaining_work": "Complete and review routing, return paths, Kelvin sensing, mechanical fit, power/thermal and functional qualification before any manufacturing release."
+  "remaining_work": "Confirm chassis and harness fit, exact load and component ratings, RA8 supply entry, motor regeneration, fuse coordination, power/thermal and fault behavior before manufacturing release."
 }

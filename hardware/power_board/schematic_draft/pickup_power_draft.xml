@@ -2,13 +2,13 @@
 <export version="E">
   <design>
     <source>/home/unt/Documents/Codex/2026-12-29/imagehttps-pickup-console-apps-grok-bot/work/smart-pickup-cart-power-review/hardware/power_board/schematic_draft/pickup_power_draft.kicad_sch</source>
-    <date>2026-12-29T18:53:05+0800</date>
+    <date>2026-12-29T20:07:51+0800</date>
     <tool>Eeschema 9.0.9-9.0.9~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>pickup_power_draft.kicad_sch</source>
         <comment number="1" value=""/>
@@ -24,9 +24,9 @@
     </sheet>
     <sheet number="2" name="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>input_protection.kicad_sch</source>
         <comment number="1" value=""/>
@@ -42,9 +42,9 @@
     </sheet>
     <sheet number="3" name="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>buck_5V.kicad_sch</source>
         <comment number="1" value=""/>
@@ -60,9 +60,9 @@
     </sheet>
     <sheet number="4" name="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>buck_6V.kicad_sch</source>
         <comment number="1" value=""/>
@@ -78,9 +78,9 @@
     </sheet>
     <sheet number="5" name="/estop_and_actuator_bus/" tstamps="/acd4c07f-1682-5fcf-84c2-3850702355e6/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>estop_and_actuator_bus.kicad_sch</source>
         <comment number="1" value=""/>
@@ -96,9 +96,9 @@
     </sheet>
     <sheet number="6" name="/battery_voltage_branches/" tstamps="/f8eb337e-efa3-5693-b770-a22a53790228/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>battery_voltage_branches.kicad_sch</source>
         <comment number="1" value=""/>
@@ -114,9 +114,9 @@
     </sheet>
     <sheet number="7" name="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>protection_ra8.kicad_sch</source>
         <comment number="1" value=""/>
@@ -132,9 +132,9 @@
     </sheet>
     <sheet number="8" name="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/">
       <title_block>
-        <title>DRAFT - SCHEMATIC ONLY - NOT FOR FABRICATION</title>
+        <title>POWER BOARD R2 - ENGINEERING REVIEW</title>
         <company/>
-        <rev>draft</rev>
+        <rev>R2</rev>
         <date>2026-12-29</date>
         <source>protection_servo.kicad_sch</source>
         <comment number="1" value=""/>

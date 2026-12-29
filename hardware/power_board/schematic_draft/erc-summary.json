@@ -3,5 +3,15 @@
   "errors": 0,
   "warnings": 0,
   "violations": 0,
-  "scope": "Electrical-rule connectivity only. Does not validate PCB routing, manufacturing, thermals, transients or safety behavior."
+  "source_sha256": {
+    "battery_voltage_branches.kicad_sch": "c4904e7616db472307c75a5379d4cc973392322ed1cd1c8617d18d8e6ec4adf6",
+    "buck_5V.kicad_sch": "af22310665d74f6ba67f161af4f217fa7e43fd7e7f4f4c54717097bdd311c7fe",
+    "buck_6V.kicad_sch": "3b82e5063871d32900a97900dcdc1db5635a8a534992146a7e26a38eaeaa631b",
+    "estop_and_actuator_bus.kicad_sch": "a416ce834d0b4dbf34a8314393169d1cc1f27cb9754594c093c18bfeae8651ff",
+    "input_protection.kicad_sch": "b8705b766d86c1d165a1cb390e599b013d8f8b89f9382ce6fab324275436187e",
+    "pickup_power_draft.kicad_sch": "a1b3e0cbac1ba326afae9c11556ec3de00660e706ff53ea9b63b0e4c49b2ef9c",
+    "protection_ra8.kicad_sch": "611b78b1c96d6538f0834b8a56c754b69dbdea8c64300188792f1cdbdfa8a00d",
+    "protection_servo.kicad_sch": "4365b5883ad2aadef0053e59b57c813342be9e13cc244ed41c57f9b4d9035ea8"
+  },
+  "scope": "Electrical-rule connectivity only; not load, thermal or fault qualification."
 }

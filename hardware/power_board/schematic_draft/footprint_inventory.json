@@ -1,6 +1,6 @@
 {
   "source_xml": "pickup_power_draft.xml",
-  "source_sha256": "bdeb0472d8d84007474cf991508bb36310bcbeffd348787367627f5dd90a6d99",
+  "source_sha256": "bf37339beb26ec3722314c2b08c337d6608f7b7e6f990035768fe475b7c0eada",
   "components": 82,
   "nets": 46,
   "assigned_footprints": 82,

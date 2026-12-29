@@ -1,0 +1,218 @@
+{
+  "scope": "Ohmic estimates only; excludes contacts, fuses, MOSFETs, current crowding, actual via sharing and thermal environment. Not a validated current rating.",
+  "assumptions": {
+    "rho20_ohm_m": 1.724e-08,
+    "alpha_per_C": 0.00393,
+    "copper_temperature_C": 80,
+    "rhoT_ohm_m": 2.1305192000000003e-08,
+    "minimum_finished_outer_copper_um": 70
+  },
+  "strips": [
+    {
+      "name": "main_20A_single",
+      "length_mm": 100,
+      "width_mm_per_layer": 10,
+      "current_A": 20,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 3.043598857142858,
+      "drop_mV": 60.871977142857155,
+      "loss_W": 1.2174395428571432
+    },
+    {
+      "name": "main_20A_dual_ideal",
+      "length_mm": 100,
+      "width_mm_per_layer": 10,
+      "current_A": 20,
+      "parallel_layers_ideal": 2,
+      "R_mohm": 1.521799428571429,
+      "drop_mV": 30.435988571428577,
+      "loss_W": 0.6087197714285716
+    },
+    {
+      "name": "motor_15A_single",
+      "length_mm": 100,
+      "width_mm_per_layer": 8,
+      "current_A": 15,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 3.804498571428572,
+      "drop_mV": 57.06747857142858,
+      "loss_W": 0.8560121785714288
+    },
+    {
+      "name": "pi_10A_single",
+      "length_mm": 100,
+      "width_mm_per_layer": 6,
+      "current_A": 10,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 5.072664761904764,
+      "drop_mV": 50.72664761904763,
+      "loss_W": 0.5072664761904764
+    },
+    {
+      "name": "return_20A_single",
+      "length_mm": 100,
+      "width_mm_per_layer": 20,
+      "current_A": 20,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 1.521799428571429,
+      "drop_mV": 30.435988571428577,
+      "loss_W": 0.6087197714285716
+    },
+    {
+      "name": "output_3A_single_2mm",
+      "length_mm": 100,
+      "width_mm_per_layer": 2,
+      "current_A": 3,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 15.217994285714289,
+      "drop_mV": 45.653982857142864,
+      "loss_W": 0.1369619485714286
+    },
+    {
+      "name": "output_3A_single_4mm",
+      "length_mm": 100,
+      "width_mm_per_layer": 4,
+      "current_A": 3,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 7.608997142857144,
+      "drop_mV": 22.826991428571432,
+      "loss_W": 0.0684809742857143
+    },
+    {
+      "name": "aux_3p5A_single_3mm",
+      "length_mm": 100,
+      "width_mm_per_layer": 3,
+      "current_A": 3.5,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 10.145329523809528,
+      "drop_mV": 35.50865333333334,
+      "loss_W": 0.1242802866666667
+    },
+    {
+      "name": "q1_short_neck_single",
+      "length_mm": 2,
+      "width_mm_per_layer": 1.9,
+      "current_A": 20,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 0.32037882706766924,
+      "drop_mV": 6.407576541353385,
+      "loss_W": 0.1281515308270677
+    },
+    {
+      "name": "q1_bad_narrow_neck",
+      "length_mm": 5,
+      "width_mm_per_layer": 0.5,
+      "current_A": 20,
+      "parallel_layers_ideal": 1,
+      "R_mohm": 3.043598857142858,
+      "drop_mV": 60.871977142857155,
+      "loss_W": 1.2174395428571432
+    }
+  ],
+  "vias": [
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 20,
+      "count": 1,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 20.0,
+      "ideal_R_mohm": 1.356330648128762,
+      "ideal_drop_mV": 27.12661296257524,
+      "ideal_loss_W": 0.5425322592515048
+    },
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 20,
+      "count": 16,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 1.25,
+      "ideal_R_mohm": 0.08477066550804763,
+      "ideal_drop_mV": 1.6954133101609525,
+      "ideal_loss_W": 0.03390826620321905
+    },
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 20,
+      "count": 20,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 1.0,
+      "ideal_R_mohm": 0.0678165324064381,
+      "ideal_drop_mV": 1.356330648128762,
+      "ideal_loss_W": 0.02712661296257524
+    },
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 20,
+      "count": 24,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 0.8333333333333334,
+      "ideal_R_mohm": 0.056513777005365085,
+      "ideal_drop_mV": 1.1302755401073017,
+      "ideal_loss_W": 0.022605510802146032
+    },
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 25,
+      "count": 1,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 20.0,
+      "ideal_R_mohm": 1.0850645185030097,
+      "ideal_drop_mV": 21.701290370060192,
+      "ideal_loss_W": 0.43402580740120383
+    },
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 25,
+      "count": 16,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 1.25,
+      "ideal_R_mohm": 0.0678165324064381,
+      "ideal_drop_mV": 1.356330648128762,
+      "ideal_loss_W": 0.02712661296257524
+    },
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 25,
+      "count": 20,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 1.0,
+      "ideal_R_mohm": 0.05425322592515048,
+      "ideal_drop_mV": 1.0850645185030097,
+      "ideal_loss_W": 0.021701290370060192
+    },
+    {
+      "hole_finished_mm": 0.4,
+      "pad_mm": 0.8,
+      "barrel_length_mm": 1.6,
+      "assumed_min_plating_um": 25,
+      "count": 24,
+      "total_current_A": 20,
+      "ideal_current_per_via_A": 0.8333333333333334,
+      "ideal_R_mohm": 0.045211021604292065,
+      "ideal_drop_mV": 0.9042204320858412,
+      "ideal_loss_W": 0.018084408641716825
+    }
+  ],
+  "load_budget": {
+    "Vin_V": 9,
+    "assumed_efficiency": 0.85,
+    "aux_W": 17.5,
+    "servo_W": 18,
+    "buck_input_A": 4.640522875816994,
+    "pi_remaining_A_at_motor15_total20": 0.35947712418300615
+  }
+}

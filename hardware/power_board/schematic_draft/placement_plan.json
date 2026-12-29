@@ -47,9 +47,9 @@
       0
     ],
     "F403": [
-      119,
-      81,
-      0
+      141,
+      68,
+      90
     ],
     "J4": [
       158,
@@ -57,9 +57,9 @@
       0
     ],
     "F402": [
-      153,
-      81,
-      0
+      176,
+      68,
+      90
     ],
     "J303": [
       196,
@@ -67,38 +67,38 @@
       0
     ],
     "J301": [
-      106,
-      80,
+      214.5,
+      62,
       0
     ],
     "J302": [
-      121,
-      94,
+      214.5,
+      72.5,
       0
     ],
     "J304": [
-      132,
-      94,
+      214.5,
+      83,
       0
     ],
     "J305": [
-      146,
-      94,
+      214.5,
+      93.5,
       0
     ],
     "J306": [
-      160,
-      94,
-      0
-    ],
-    "D301": [
-      126,
+      214.5,
       104,
       0
     ],
+    "D301": [
+      200,
+      89,
+      0
+    ],
     "D302": [
-      166,
-      103,
+      200,
+      102,
       0
     ],
     "F301": [
@@ -312,9 +312,9 @@
       0
     ],
     "F501": [
-      143,
-      158,
-      90
+      145.5,
+      145.2,
+      270
     ],
     "SW501": [
       124,
@@ -392,13 +392,13 @@
       0
     ],
     "F601": [
-      225,
-      157,
-      90
+      227.5,
+      144.2,
+      270
     ],
     "SW601": [
-      209,
-      103,
+      197.5,
+      161.5,
       0
     ],
     "J7": [
@@ -482,7 +482,7 @@
       ]
     }
   ],
-  "note": "Working mechanical reservations only. Actual sink, case insulation, mounting and thermal rating remain unqualified.",
+  "note": "R2 actual placement; heatsink rectangles remain unqualified mechanical reservations. Native PCB is canonical.",
   "bottom_side_references": [
     "C103",
     "C104",
@@ -492,85 +492,5 @@
     "R102",
     "R201",
     "R202"
-  ],
-  "low_current_connections": [
-    {
-      "from": [
-        "U101",
-        "6"
-      ],
-      "to": [
-        "R101",
-        "2"
-      ],
-      "layer": "B.Cu",
-      "width_mm": 0.25,
-      "purpose": "feedback sense only"
-    },
-    {
-      "from": [
-        "U201",
-        "6"
-      ],
-      "to": [
-        "R201",
-        "2"
-      ],
-      "layer": "B.Cu",
-      "width_mm": 0.25,
-      "purpose": "feedback sense only"
-    },
-    {
-      "from": [
-        "R101",
-        "2"
-      ],
-      "to": [
-        "R102",
-        "1"
-      ],
-      "layer": "B.Cu",
-      "width_mm": 0.25,
-      "purpose": "feedback divider midpoint only"
-    },
-    {
-      "from": [
-        "R201",
-        "2"
-      ],
-      "to": [
-        "R202",
-        "1"
-      ],
-      "layer": "B.Cu",
-      "width_mm": 0.25,
-      "purpose": "feedback divider midpoint only"
-    },
-    {
-      "from": [
-        "R503",
-        "2"
-      ],
-      "to": [
-        "C503",
-        "1"
-      ],
-      "layer": "F.Cu",
-      "width_mm": 0.25,
-      "purpose": "LTC4210 compensation branch only"
-    },
-    {
-      "from": [
-        "R603",
-        "2"
-      ],
-      "to": [
-        "C603",
-        "1"
-      ],
-      "layer": "F.Cu",
-      "width_mm": 0.25,
-      "purpose": "LTC4210 compensation branch only"
-    }
   ]
 }

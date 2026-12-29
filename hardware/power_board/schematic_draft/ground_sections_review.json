@@ -1,0 +1,358 @@
+{
+  "scope": "Native B.GND polygon subtraction for selected complete rectangular corridors; selected cross-sections; solid power-GND pads. Not a global minimum-width, current sharing, field, thermal or safety validation. Via/drill holes and pad copper are not subtracted from the selected zone corridor areas; high-current pad fanouts are reviewed separately.",
+  "board_path": "/home/unt/Documents/Codex/2026-12-29/imagehttps-pickup-console-apps-grok-bot/work/smart-pickup-cart-power-review/hardware/power_board/schematic_draft/pickup_power_draft.kicad_pcb",
+  "board_sha256": "430591040aa7fa169689ee8b414d071eae4806992f2a795f381767120840eeb8",
+  "copper_geometry_sha256": "e1fbc0cbc3b42f6aece4553044171948f2c3e8efd8ad5e4011e585e35a07f235",
+  "read_unchanged": true,
+  "rectangle_checks": [
+    {
+      "name": "upper_load_return",
+      "rectangle_xyxy_mm": [
+        115,
+        70,
+        169,
+        89
+      ],
+      "uncovered_area_mm2": 0.0,
+      "fully_in_native_B_GND_zone": true
+    },
+    {
+      "name": "input_return_below_fuse",
+      "rectangle_xyxy_mm": [
+        52,
+        86.7,
+        139,
+        104.6
+      ],
+      "uncovered_area_mm2": 0.0,
+      "fully_in_native_B_GND_zone": true
+    },
+    {
+      "name": "input_left_return",
+      "rectangle_xyxy_mm": [
+        52,
+        80,
+        74,
+        104
+      ],
+      "uncovered_area_mm2": 0.0,
+      "fully_in_native_B_GND_zone": true
+    },
+    {
+      "name": "ra8_output_return_band",
+      "rectangle_xyxy_mm": [
+        132,
+        150,
+        140,
+        175
+      ],
+      "uncovered_area_mm2": 0.0,
+      "fully_in_native_B_GND_zone": true
+    },
+    {
+      "name": "servo_output_return_band",
+      "rectangle_xyxy_mm": [
+        211.5,
+        153,
+        220,
+        169
+      ],
+      "uncovered_area_mm2": 0.0,
+      "fully_in_native_B_GND_zone": true
+    },
+    {
+      "name": "ra8_lower_return",
+      "rectangle_xyxy_mm": [
+        115,
+        158,
+        139,
+        163
+      ],
+      "uncovered_area_mm2": 0.0,
+      "fully_in_native_B_GND_zone": true
+    }
+  ],
+  "selected_B_GND_sections": [
+    {
+      "axis": "x",
+      "position_mm": 142.25,
+      "filled_intervals": [
+        {
+          "start_mm": 50.5005,
+          "end_mm": 54.4463,
+          "span_mm": 3.9458
+        },
+        {
+          "start_mm": 59.4537,
+          "end_mm": 60.1495,
+          "span_mm": 0.6958
+        },
+        {
+          "start_mm": 63.0505,
+          "end_mm": 63.7463,
+          "span_mm": 0.6958
+        },
+        {
+          "start_mm": 68.7537,
+          "end_mm": 89.4495,
+          "span_mm": 20.6958
+        },
+        {
+          "start_mm": 111.5505,
+          "end_mm": 124.2995,
+          "span_mm": 12.749
+        },
+        {
+          "start_mm": 125.7005,
+          "end_mm": 144.0138,
+          "span_mm": 18.3133
+        },
+        {
+          "start_mm": 146.3862,
+          "end_mm": 147.5138,
+          "span_mm": 1.1276
+        },
+        {
+          "start_mm": 149.8862,
+          "end_mm": 153.3138,
+          "span_mm": 3.4276
+        },
+        {
+          "start_mm": 155.6862,
+          "end_mm": 156.8138,
+          "span_mm": 1.1276
+        },
+        {
+          "start_mm": 159.1862,
+          "end_mm": 170.3495,
+          "span_mm": 11.1633
+        },
+        {
+          "start_mm": 173.6505,
+          "end_mm": 179.4995,
+          "span_mm": 5.849
+        }
+      ]
+    },
+    {
+      "axis": "y",
+      "position_mm": 73,
+      "filled_intervals": [
+        {
+          "start_mm": 50.5005,
+          "end_mm": 74.7941,
+          "span_mm": 24.2936
+        },
+        {
+          "start_mm": 85.2059,
+          "end_mm": 170.6995,
+          "span_mm": 85.4936
+        },
+        {
+          "start_mm": 181.3005,
+          "end_mm": 212.8495,
+          "span_mm": 31.549
+        },
+        {
+          "start_mm": 216.1505,
+          "end_mm": 216.887,
+          "span_mm": 0.7365
+        },
+        {
+          "start_mm": 220.033,
+          "end_mm": 222.8495,
+          "span_mm": 2.8165
+        },
+        {
+          "start_mm": 224.1505,
+          "end_mm": 229.4995,
+          "span_mm": 5.349
+        }
+      ]
+    },
+    {
+      "axis": "y",
+      "position_mm": 76.15,
+      "filled_intervals": [
+        {
+          "start_mm": 50.5005,
+          "end_mm": 60.6995,
+          "span_mm": 10.199
+        },
+        {
+          "start_mm": 63.3005,
+          "end_mm": 76.683,
+          "span_mm": 13.3825
+        },
+        {
+          "start_mm": 86.9526,
+          "end_mm": 170.6995,
+          "span_mm": 83.7469
+        },
+        {
+          "start_mm": 181.3005,
+          "end_mm": 222.8495,
+          "span_mm": 41.549
+        },
+        {
+          "start_mm": 224.1505,
+          "end_mm": 229.4995,
+          "span_mm": 5.349
+        }
+      ]
+    },
+    {
+      "axis": "y",
+      "position_mm": 90,
+      "filled_intervals": [
+        {
+          "start_mm": 50.5005,
+          "end_mm": 141.06,
+          "span_mm": 90.5595
+        },
+        {
+          "start_mm": 143.44,
+          "end_mm": 172.5209,
+          "span_mm": 29.0809
+        },
+        {
+          "start_mm": 179.4791,
+          "end_mm": 198.6174,
+          "span_mm": 19.1383
+        },
+        {
+          "start_mm": 201.3826,
+          "end_mm": 204.3495,
+          "span_mm": 2.9669
+        },
+        {
+          "start_mm": 205.6505,
+          "end_mm": 209.5843,
+          "span_mm": 3.9338
+        },
+        {
+          "start_mm": 210.7357,
+          "end_mm": 213.8495,
+          "span_mm": 3.1138
+        },
+        {
+          "start_mm": 224.1505,
+          "end_mm": 229.4995,
+          "span_mm": 5.349
+        }
+      ]
+    },
+    {
+      "axis": "y",
+      "position_mm": 160,
+      "filled_intervals": [
+        {
+          "start_mm": 50.5005,
+          "end_mm": 229.4995,
+          "span_mm": 178.999
+        }
+      ]
+    }
+  ],
+  "power_GND_pad_connections": [
+    {
+      "reference": "D201",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "U101",
+      "pad": "4",
+      "solid": true
+    },
+    {
+      "reference": "C105",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "J4",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C205",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "J3",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "D101",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C504",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C101",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C102",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "J1",
+      "pad": "1",
+      "solid": true
+    },
+    {
+      "reference": "C202",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C201",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "J7",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C604",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "U201",
+      "pad": "4",
+      "solid": true
+    },
+    {
+      "reference": "J11",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C103",
+      "pad": "2",
+      "solid": true
+    },
+    {
+      "reference": "C203",
+      "pad": "2",
+      "solid": true
+    }
+  ],
+  "GND_via_count": 182,
+  "selected_corridors_present": true,
+  "missing_power_GND_refs": [],
+  "all_checked_power_GND_pads_solid": true
+}

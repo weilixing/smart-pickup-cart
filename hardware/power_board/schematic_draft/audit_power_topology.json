@@ -1,6 +1,6 @@
 {
   "audit": "power-board input/buck/relay/direct-feed connectivity",
-  "checked_at_utc": "2026-12-29T10:53:07.488023+00:00",
+  "checked_at_utc": "2026-12-29T12:07:52.095176+00:00",
   "source_xml": "/home/unt/Documents/Codex/2026-12-29/imagehttps-pickup-console-apps-grok-bot/work/smart-pickup-cart-power-review/hardware/power_board/schematic_draft/pickup_power_draft.xml",
   "scope": [
     "input_protection",
@@ -14,8 +14,8 @@
     "Does not verify footprints, external relay wiring, ratings, thermal performance or transients.",
     "Passing connectivity checks is not fabrication approval."
   ],
-  "source_sha256": "bdeb0472d8d84007474cf991508bb36310bcbeffd348787367627f5dd90a6d99",
-  "export_date": "2026-12-29T18:53:05+0800",
+  "source_sha256": "bf37339beb26ec3722314c2b08c337d6608f7b7e6f990035768fe475b7c0eada",
+  "export_date": "2026-12-29T20:07:51+0800",
   "component_count": 82,
   "net_count": 46,
   "output_fuses": {

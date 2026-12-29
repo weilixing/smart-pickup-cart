@@ -5,6 +5,7 @@ POWER_REVIEW_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 POWER_REVIEW_CLI="${KICAD_CLI:-kicad-cli}"
 "$POWER_REVIEW_CLI" sch erc --format json --exit-code-violations \
   -o "$POWER_REVIEW_DIR/erc.json" "$POWER_REVIEW_DIR/pickup_power_draft.kicad_sch"
+python3 "$POWER_REVIEW_DIR/summarize_erc.py"
 "$POWER_REVIEW_CLI" sch export netlist --format kicadxml \
   -o "$POWER_REVIEW_DIR/pickup_power_draft.xml" "$POWER_REVIEW_DIR/pickup_power_draft.kicad_sch"
 "$POWER_REVIEW_CLI" sch export svg \

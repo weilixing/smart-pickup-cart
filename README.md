@@ -76,4 +76,4 @@ RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）�
 
 ## 电源板重新设计
 
-3S 四路共地电源板的需求、八页可编辑原理图、PCB 器件放置草稿及检查记录见 [电源板目录](hardware/power_board/README.md)。当前主功率布线和制造验证未完成，不能投板。
+3S 四路共地电源板已完成 R2 完整布线工程审查：424 段走线、263 个过孔、2 个 GND 铜区，KiCad DRC 0 违规、0 未连接。八页可编辑原理图、PCB、预览及检查记录见 [电源板目录](hardware/power_board/README.md)。实物温升、连续载流、电机回灌及 RA8 供电入口仍待确认；这不是已实测 20 A 的成品或可无条件投板的生产包。

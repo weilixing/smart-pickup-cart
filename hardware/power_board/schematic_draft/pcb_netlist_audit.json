@@ -3,12 +3,12 @@
   "release_status": "NOT_FOR_FABRICATION",
   "scope": "XML component/pad/net parity, reviewed polarity and custom-hole geometry only",
   "board_file": "pickup_power_draft.kicad_pcb",
-  "board_sha256": "e9598e9f6bbeef6cbfe6ee229f7cc8d4c483a2dc8cb3587c5e8020279b9a8e4b",
+  "board_sha256": "430591040aa7fa169689ee8b414d071eae4806992f2a795f381767120840eeb8",
   "xml_file": "pickup_power_draft.xml",
-  "xml_sha256": "bdeb0472d8d84007474cf991508bb36310bcbeffd348787367627f5dd90a6d99",
+  "xml_sha256": "bf37339beb26ec3722314c2b08c337d6608f7b7e6f990035768fe475b7c0eada",
   "schematic_file": "pickup_power_draft.kicad_sch",
-  "schematic_sha256": "e00fcf386f111f9b1bc637315e964f00f0d7f43385f0d9e02a375c34f7a40281",
-  "xml_export_date": "2026-12-29T18:53:05+0800",
+  "schematic_sha256": "a1b3e0cbac1ba326afae9c11556ec3de00660e706ff53ea9b63b0e4c49b2ef9c",
+  "xml_export_date": "2026-12-29T20:07:51+0800",
   "kicad_version": "9.0.9-9.0.9~ubuntu24.04.1",
   "counts": {
     "xml_components": 82,
@@ -1274,11 +1274,11 @@
     "Root schematic remained unchanged while audited"
   ],
   "routing": {
-    "track_segment_count": 6,
-    "via_count": 0,
-    "zone_count": 0,
-    "unconnected_airwire_count": 181,
-    "status": "INCOMPLETE_ROUTING",
+    "track_segment_count": 424,
+    "via_count": 263,
+    "zone_count": 2,
+    "unconnected_airwire_count": 0,
+    "status": "ROUTING_NOT_VALIDATED",
     "interpretation": "Matching net labels on pads do not connect those pads. This audit does not validate copper paths, shorts, clearances, current capacity or thermals."
   },
   "buck_pad_straight_line_distances_mm": {
@@ -2351,8 +2351,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        126.0,
-        104.0
+        200.0,
+        89.0
       ],
       "drill_mm": [
         1.1,
@@ -2364,8 +2364,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        136.16,
-        104.0
+        210.16,
+        89.0
       ],
       "drill_mm": [
         1.1,
@@ -2377,8 +2377,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        166.0,
-        103.0
+        200.0,
+        102.0
       ],
       "drill_mm": [
         1.1,
@@ -2390,8 +2390,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        176.16,
-        103.0
+        210.16,
+        102.0
       ],
       "drill_mm": [
         1.1,
@@ -2819,8 +2819,8 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        153.0,
-        81.0
+        176.0,
+        68.0
       ],
       "drill_mm": [
         1.4,
@@ -2832,8 +2832,8 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        153.0,
-        83.5
+        178.5,
+        68.0
       ],
       "drill_mm": [
         1.4,
@@ -2845,8 +2845,8 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        156.5,
-        81.0
+        176.0,
+        64.5
       ],
       "drill_mm": [
         1.4,
@@ -2858,8 +2858,8 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        156.5,
-        83.5
+        178.5,
+        64.5
       ],
       "drill_mm": [
         1.4,
@@ -2871,8 +2871,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        162.3,
-        81.0
+        176.0,
+        58.7
       ],
       "drill_mm": [
         1.4,
@@ -2884,8 +2884,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        162.3,
-        83.5
+        178.5,
+        58.7
       ],
       "drill_mm": [
         1.4,
@@ -2897,8 +2897,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        165.8,
-        81.0
+        176.0,
+        55.2
       ],
       "drill_mm": [
         1.4,
@@ -2910,8 +2910,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        165.8,
-        83.5
+        178.5,
+        55.2
       ],
       "drill_mm": [
         1.4,
@@ -2923,8 +2923,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        119.0,
-        81.0
+        141.0,
+        68.0
       ],
       "drill_mm": [
         1.4,
@@ -2936,8 +2936,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        119.0,
-        83.5
+        143.5,
+        68.0
       ],
       "drill_mm": [
         1.4,
@@ -2949,8 +2949,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        122.5,
-        81.0
+        141.0,
+        64.5
       ],
       "drill_mm": [
         1.4,
@@ -2962,8 +2962,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        122.5,
-        83.5
+        143.5,
+        64.5
       ],
       "drill_mm": [
         1.4,
@@ -2975,8 +2975,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        128.3,
-        81.0
+        141.0,
+        58.7
       ],
       "drill_mm": [
         1.4,
@@ -2988,8 +2988,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        128.3,
-        83.5
+        143.5,
+        58.7
       ],
       "drill_mm": [
         1.4,
@@ -3001,8 +3001,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        131.8,
-        81.0
+        141.0,
+        55.2
       ],
       "drill_mm": [
         1.4,
@@ -3014,21 +3014,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        131.8,
-        83.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F501",
-      "pad": "1",
-      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
-      "position_mm": [
-        143.0,
-        158.0
+        143.5,
+        55.2
       ],
       "drill_mm": [
         1.4,
@@ -3041,7 +3028,7 @@
       "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
       "position_mm": [
         145.5,
-        158.0
+        145.2
       ],
       "drill_mm": [
         1.4,
@@ -3054,7 +3041,7 @@
       "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
       "position_mm": [
         143.0,
-        154.5
+        145.2
       ],
       "drill_mm": [
         1.4,
@@ -3067,7 +3054,7 @@
       "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
       "position_mm": [
         145.5,
-        154.5
+        148.7
       ],
       "drill_mm": [
         1.4,
@@ -3076,8 +3063,8 @@
     },
     {
       "reference": "F501",
-      "pad": "2",
-      "net": "/+5V_RA8",
+      "pad": "1",
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
       "position_mm": [
         143.0,
         148.7
@@ -3093,7 +3080,7 @@
       "net": "/+5V_RA8",
       "position_mm": [
         145.5,
-        148.7
+        154.5
       ],
       "drill_mm": [
         1.4,
@@ -3106,7 +3093,7 @@
       "net": "/+5V_RA8",
       "position_mm": [
         143.0,
-        145.2
+        154.5
       ],
       "drill_mm": [
         1.4,
@@ -3119,7 +3106,7 @@
       "net": "/+5V_RA8",
       "position_mm": [
         145.5,
-        145.2
+        158.0
       ],
       "drill_mm": [
         1.4,
@@ -3127,61 +3114,61 @@
       ]
     },
     {
-      "reference": "F601",
-      "pad": "1",
-      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
-      "position_mm": [
-        225.0,
-        157.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "1",
-      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
-      "position_mm": [
-        227.5,
-        157.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "1",
-      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
-      "position_mm": [
-        225.0,
-        153.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "1",
-      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
-      "position_mm": [
-        227.5,
-        153.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
+      "reference": "F501",
       "pad": "2",
-      "net": "/+6V_SERVO",
+      "net": "/+5V_RA8",
+      "position_mm": [
+        143.0,
+        158.0
+      ],
+      "drill_mm": [
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "reference": "F601",
+      "pad": "1",
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "position_mm": [
+        227.5,
+        144.2
+      ],
+      "drill_mm": [
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "reference": "F601",
+      "pad": "1",
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "position_mm": [
+        225.0,
+        144.2
+      ],
+      "drill_mm": [
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "reference": "F601",
+      "pad": "1",
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "position_mm": [
+        227.5,
+        147.7
+      ],
+      "drill_mm": [
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "reference": "F601",
+      "pad": "1",
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
       "position_mm": [
         225.0,
         147.7
@@ -3197,7 +3184,7 @@
       "net": "/+6V_SERVO",
       "position_mm": [
         227.5,
-        147.7
+        153.5
       ],
       "drill_mm": [
         1.4,
@@ -3210,7 +3197,7 @@
       "net": "/+6V_SERVO",
       "position_mm": [
         225.0,
-        144.2
+        153.5
       ],
       "drill_mm": [
         1.4,
@@ -3223,7 +3210,20 @@
       "net": "/+6V_SERVO",
       "position_mm": [
         227.5,
-        144.2
+        157.0
+      ],
+      "drill_mm": [
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "reference": "F601",
+      "pad": "2",
+      "net": "/+6V_SERVO",
+      "position_mm": [
+        225.0,
+        157.0
       ],
       "drill_mm": [
         1.4,
@@ -3339,8 +3339,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/CTRL_FUSED",
       "position_mm": [
-        106.0,
-        80.0
+        214.5,
+        62.0
       ],
       "drill_mm": [
         1.7,
@@ -3352,8 +3352,8 @@
       "pad": "2",
       "net": "/estop_and_actuator_bus/E_STOP_OK",
       "position_mm": [
-        109.96,
-        80.0
+        218.46,
+        62.0
       ],
       "drill_mm": [
         1.7,
@@ -3365,8 +3365,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/E_STOP_OK",
       "position_mm": [
-        121.0,
-        94.0
+        214.5,
+        72.5
       ],
       "drill_mm": [
         1.7,
@@ -3378,8 +3378,8 @@
       "pad": "2",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        124.96,
-        94.0
+        218.46,
+        72.5
       ],
       "drill_mm": [
         1.7,
@@ -3417,8 +3417,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        132.0,
-        94.0
+        214.5,
+        83.0
       ],
       "drill_mm": [
         1.7,
@@ -3430,8 +3430,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        135.96,
-        94.0
+        218.46,
+        83.0
       ],
       "drill_mm": [
         1.7,
@@ -3443,8 +3443,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/E_STOP_OK",
       "position_mm": [
-        146.0,
-        94.0
+        214.5,
+        93.5
       ],
       "drill_mm": [
         1.7,
@@ -3456,8 +3456,8 @@
       "pad": "2",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        149.96,
-        94.0
+        218.46,
+        93.5
       ],
       "drill_mm": [
         1.7,
@@ -3469,8 +3469,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        160.0,
-        94.0
+        214.5,
+        104.0
       ],
       "drill_mm": [
         1.7,
@@ -3482,8 +3482,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        163.96,
-        94.0
+        218.46,
+        104.0
       ],
       "drill_mm": [
         1.7,
@@ -4132,8 +4132,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_ON",
       "position_mm": [
-        209.0,
-        103.0
+        197.5,
+        161.5
       ],
       "drill_mm": [
         1.0,
@@ -4145,8 +4145,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_ON",
       "position_mm": [
-        215.5,
-        103.0
+        204.0,
+        161.5
       ],
       "drill_mm": [
         1.0,
@@ -4158,8 +4158,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        209.0,
-        107.5
+        197.5,
+        166.0
       ],
       "drill_mm": [
         1.0,
@@ -4171,8 +4171,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        215.5,
-        107.5
+        204.0,
+        166.0
       ],
       "drill_mm": [
         1.0,
