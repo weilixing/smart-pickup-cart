@@ -1,0 +1,111 @@
+{
+  "audit": "power-board input/buck/relay/direct-feed connectivity",
+  "checked_at_utc": "2026-12-29T10:15:01.942150+00:00",
+  "source_xml": "/home/unt/Documents/Codex/2026-12-29/imagehttps-pickup-console-apps-grok-bot/work/smart-pickup-cart/hardware/power_board/schematic_draft/pickup_power_draft.xml",
+  "scope": [
+    "input_protection",
+    "buck_5V",
+    "buck_6V",
+    "estop_and_actuator_bus",
+    "battery_voltage_branches"
+  ],
+  "limitations": [
+    "Does not verify OCP internal circuitry or behavior.",
+    "Does not verify footprints, external relay wiring, ratings, thermal performance or transients.",
+    "Passing connectivity checks is not fabrication approval."
+  ],
+  "source_sha256": "1e690a9a26ec512531679c0df292ac1ed357ef7c5c2e023514315db233e46aed",
+  "export_date": "2026-12-29T18:15:00+0800",
+  "component_count": 82,
+  "net_count": 46,
+  "output_fuses": {
+    "F501": "3 A PROVISIONAL",
+    "F601": "5 A PROVISIONAL"
+  },
+  "status": "pass",
+  "check_count": 16,
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "input_source_enable",
+      "description": "Input MOS source and LM74500 EN/SOURCE share VIN",
+      "status": "pass"
+    },
+    {
+      "id": "input_gate",
+      "description": "LM74500 GATE drives input MOS gate",
+      "status": "pass"
+    },
+    {
+      "id": "input_vcap",
+      "description": "Charge-pump capacitor connects to VCAP; its return is VIN",
+      "status": "pass"
+    },
+    {
+      "id": "input_series_fuse_switch",
+      "description": "BMS positive passes through F1 and external J2 switch",
+      "status": "pass"
+    },
+    {
+      "id": "controllers_before_estop",
+      "description": "5V and OrangePi branches receive pre-estop VSAFE",
+      "status": "pass"
+    },
+    {
+      "id": "actuators_after_estop",
+      "description": "Motor and servo input branches receive post-relay ACT_BUS",
+      "status": "pass"
+    },
+    {
+      "id": "buck_5V_bootstrap_diode",
+      "description": "5V bootstrap spans CB-SW; catch diode cathode is SW and anode is GND",
+      "status": "pass"
+    },
+    {
+      "id": "buck_5V_feedback",
+      "description": "5V feedback divider and output capacitor connect after the inductor",
+      "status": "pass"
+    },
+    {
+      "id": "buck_6V_bootstrap_diode",
+      "description": "6V bootstrap spans CB-SW; catch diode cathode is SW and anode is GND",
+      "status": "pass"
+    },
+    {
+      "id": "buck_6V_feedback",
+      "description": "6V feedback divider and output capacitor connect after the inductor",
+      "status": "pass"
+    },
+    {
+      "id": "estop_upstream_of_start_hold",
+      "description": "NC estop port precedes both START and HOLD branches",
+      "status": "pass"
+    },
+    {
+      "id": "parallel_start_hold",
+      "description": "START and HOLD outputs supply both relay coils",
+      "status": "pass"
+    },
+    {
+      "id": "coil_ground_and_diodes",
+      "description": "Both coil returns and flyback diode anodes are grounded",
+      "status": "pass"
+    },
+    {
+      "id": "direct_feed_branch_fuses",
+      "description": "Motor and OrangePi connectors follow their branch fuses",
+      "status": "pass"
+    },
+    {
+      "id": "all_output_ground_returns",
+      "description": "All four output returns share the BMS P-minus net",
+      "status": "pass"
+    },
+    {
+      "id": "distinct_supply_rails",
+      "description": "Protected, actuator, raw and delivered rails remain separate",
+      "status": "pass"
+    }
+  ]
+}

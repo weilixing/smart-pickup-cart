@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "PickupPowerDraft") (type "KiCad") (uri "${KIPRJMOD}/PickupPowerDraft.kicad_sym") (options "") (descr "Reviewed custom symbols for schematic draft")))

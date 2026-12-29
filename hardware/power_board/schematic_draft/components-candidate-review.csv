@@ -1,0 +1,83 @@
+Reference,Value (DRAFT candidate),Footprint (unverified unless stated),Datasheet
+C1,100 nF / 50 V X7R,Capacitor_SMD:C_1206_3216Metric,~
+C2,220 nF / 50 V X7R,Capacitor_SMD:C_1206_3216Metric,~
+F1,20 A PROVISIONAL,,~
+J1,BMS P+ / P- | XT60 DRAFT,,~
+J2,EXTERNAL MAIN SWITCH >=20 A DC,,~
+Q1,CSD18536KCS CANDIDATE,Package_TO_SOT_THT:TO-220-3_Vertical,https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf
+U1,LM74500-Q1,Package_TO_SOT_SMD:SOT-23-8_Handsoldering,https://www.ti.com/lit/ds/symlink/lm74500-q1.pdf
+C101,470 uF / 35 V CANDIDATE,,~
+C102,470 uF / 35 V CANDIDATE,,~
+C103,470 nF / 50 V X7R,,~
+C104,10 nF / 50 V CANDIDATE,Capacitor_SMD:C_1206_3216Metric,~
+C105,560 uF / 35 V EEUFR1V561 CANDIDATE,,~
+C106,100 nF / 50 V X7R,,~
+D101,STPS10L60D | TO-220AC,,~
+F101,5 A PROVISIONAL,,~
+L101,33 uH CANDIDATE,,~
+R101,3.13 k / 0.1%,Resistor_SMD:R_0805_2012Metric,~
+R102,1.00 k / 0.1%,Resistor_SMD:R_0805_2012Metric,~
+TP101,TP 5V_VIN_FUSED,,~
+TP102,TP +5V_AUX_RAW,,~
+TP103,TP GND,,~
+U101,LM2678T-ADJ | TO-220-7,,https://www.ti.com/lit/ds/symlink/lm2678.pdf
+C201,470 uF / 35 V CANDIDATE,,~
+C202,470 uF / 35 V CANDIDATE,,~
+C203,470 nF / 50 V X7R,,~
+C204,10 nF / 50 V CANDIDATE,Capacitor_SMD:C_1206_3216Metric,~
+C205,560 uF / 35 V EEUFR1V561 CANDIDATE,,~
+C206,100 nF / 50 V X7R,,~
+D201,STPS10L60D | TO-220AC,,~
+F201,5 A PROVISIONAL,,~
+L201,33 uH CANDIDATE,,~
+R201,3.96 k / 0.1%,Resistor_SMD:R_0805_2012Metric,~
+R202,1.00 k / 0.1%,Resistor_SMD:R_0805_2012Metric,~
+TP201,TP 6V_VIN_FUSED,,~
+TP202,TP +6V_SERVO_RAW,,~
+TP203,TP GND,,~
+U201,LM2678T-ADJ | TO-220-7,,https://www.ti.com/lit/ds/symlink/lm2678.pdf
+D301,1N4007 | SLOW RELEASE,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,http://www.vishay.com/docs/88503/1n4001.pdf
+D302,1N4007 | SLOW RELEASE,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,http://www.vishay.com/docs/88503/1n4001.pdf
+F301,1 A PROVISIONAL,,~
+J301,EXTERNAL NC E-STOP,,~
+J302,EXTERNAL NO START,,~
+J303,K301 POWER NO CONTACT,,~
+J304,K301 COIL PORT,,~
+J305,K302 NO HOLD CONTACT,,~
+J306,K302 COIL PORT,,~
+F402,10 A PROVISIONAL,,~
+F403,15 A PROVISIONAL,,~
+J3,MOTOR DRIVER SUPPLY | PINOUT DRAFT,,~
+J4,ORANGEPI AIPRO 20T BATTERY INPUT | PINOUT DRAFT,,~
+C501,100 nF / 50 V X7R,Capacitor_SMD:C_1206_3216Metric,~
+C502,47 nF / 5% / 50 V C0G,Capacitor_SMD:C_1206_3216Metric,~
+C503,10 nF / 50 V C0G CANDIDATE,Capacitor_SMD:C_1206_3216Metric,~
+C504,22 uF / 25 V CANDIDATE,Capacitor_SMD:C_1206_3216Metric,~
+F501,3 A PROVISIONAL,,~
+J11,RA8 POWER OUTPUT | PINOUT DRAFT,,~
+Q501,CSD18536KCS CANDIDATE,Package_TO_SOT_THT:TO-220-3_Vertical,https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf
+R501,14 mOhm / 1% / >=1 W CANDIDATE,Resistor_SMD:R_2512_6332Metric,~
+R502,100 Ohm GATE,Resistor_SMD:R_0805_2012Metric,~
+R503,100 Ohm COMP,Resistor_SMD:R_0805_2012Metric,~
+R504,20.0 k / 1%,Resistor_SMD:R_0805_2012Metric,~
+R505,10.0 k / 1%,Resistor_SMD:R_0805_2012Metric,~
+SW501,MANUAL RESET (NO),,~
+TP501,TP +5V_RA8,,~
+TP502,TP GND,,~
+U501,LTC4210-2IS6#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6_HandSoldering,https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf
+C601,100 nF / 50 V X7R,Capacitor_SMD:C_1206_3216Metric,~
+C602,47 nF / 5% / 50 V C0G,Capacitor_SMD:C_1206_3216Metric,~
+C603,10 nF / 50 V C0G CANDIDATE,Capacitor_SMD:C_1206_3216Metric,~
+C604,22 uF / 25 V CANDIDATE,Capacitor_SMD:C_1206_3216Metric,~
+F601,5 A PROVISIONAL,,~
+J7,SERVO POWER OUTPUT | PINOUT DRAFT,,~
+Q601,CSD18536KCS CANDIDATE,Package_TO_SOT_THT:TO-220-3_Vertical,https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf
+R601,14 mOhm / 1% / >=1 W CANDIDATE,Resistor_SMD:R_2512_6332Metric,~
+R602,100 Ohm GATE,Resistor_SMD:R_0805_2012Metric,~
+R603,100 Ohm COMP,Resistor_SMD:R_0805_2012Metric,~
+R604,20.0 k / 1%,Resistor_SMD:R_0805_2012Metric,~
+R605,10.0 k / 1%,Resistor_SMD:R_0805_2012Metric,~
+SW601,MANUAL RESET (NO),,~
+TP601,TP +6V_SERVO,,~
+TP602,TP GND,,~
+U601,LTC4210-2IS6#TRMPBF,Package_TO_SOT_SMD:TSOT-23-6_HandSoldering,https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf

@@ -48,6 +48,6 @@ sudo apt install -y ros-humble-slam-toolbox ros-humble-nav2-bringup
 ## 和 NPU 的关系
 
 - **建图 / Nav2**：主要用 CPU + RAM  
-- **8T NPU**：以后做视觉识别再启用，本次体检不强制  
+- **20T NPU**：以后做视觉识别再启用，本次体检不强制
 
 取货机构（臂/吸盘/顶升）都不吃香橙派算力，可后定。

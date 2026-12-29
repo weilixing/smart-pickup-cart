@@ -7,7 +7,7 @@
 
 | 角色 | 硬件 | 职责 |
 | --- | --- | --- |
-| 上层决策 | OrangePi AIpro（8T） | Ubuntu 22.04 + ROS2 Humble：任务状态机、语音播报调度 |
+| 上层决策 | OrangePi AIpro（20T，用户已确认） | Ubuntu 22.04 + ROS2 Humble：任务状态机、语音播报调度 |
 | 下层实时 | 瑞萨 RA8（Cortex-M85） | 循迹、避障、电机 PID、机械臂舵机、SYN6288 语音驱动 |
 
 ## 功能清单
@@ -73,3 +73,7 @@ RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）�
 
 导航软件（无雷达可先装）：**[docs/orangepi_nav_install.md](docs/orangepi_nav_install.md)**  
 `bash scripts/install_nav_pkgs.sh`
+
+## 电源板重新设计
+
+3S 四路共地电源板的需求、八页可编辑原理图审查稿及检查记录见 [电源板目录](hardware/power_board/README.md)。当前尚未完成 PCB 和制造验证，不能投板。

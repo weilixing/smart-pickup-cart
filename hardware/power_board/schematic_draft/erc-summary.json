@@ -1,0 +1,7 @@
+{
+  "tool": "KiCad CLI 9.0.9 sch erc",
+  "errors": 0,
+  "warnings": 0,
+  "violations": 0,
+  "scope": "Electrical-rule connectivity only. No PCB, manufacturing, thermal, transient or safety validation."
+}
