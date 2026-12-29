@@ -71,10 +71,19 @@ void board_servo_set_deg(uint8_t joint, float angle_deg)
     /* 1.5ms 中位，约 0.5~2.5ms 对应 0~180° */
 }
 
-void board_host_uart_write(const uint8_t *data, uint16_t len)
+bool board_host_uart_write(const uint8_t *data, uint16_t len)
 {
     (void)data;
     (void)len;
+    /* 未接驱动：报告拒绝。异步发送请复用 board_hal_fsp.c 的有界队列，
+     * 不可将调用者的临时缓冲直接传给 FSP 后立即返回。 */
+    return false;
+}
+
+void board_host_uart_poll(void) {}
+board_uart_tx_stats_t board_host_uart_tx_stats(void)
+{
+    return (board_uart_tx_stats_t){0};
 }
 
 int board_host_uart_read(uint8_t *data, uint16_t max_len)
