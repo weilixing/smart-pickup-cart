@@ -83,22 +83,25 @@ class FrameParser:
             frames.append(frame)
 
     def _next_frame(self):
-        start = self._buf.find(HEADER)
-        if start < 0:
-            keep = 1 if self._buf.endswith(b"\xaa") else 0
-            del self._buf[: len(self._buf) - keep]
-            return None
-        if start > 0:
-            del self._buf[:start]
-        if len(self._buf) < 4:
-            return None
-        length = self._buf[3]
-        total = 4 + length + 1
-        if len(self._buf) < total:
-            return None
-        body = bytes(self._buf[2 : 2 + 2 + length])
-        crc = self._buf[total - 1]
-        del self._buf[:total]
-        if _crc8(body) != crc:
-            return None
-        return body[0], body[2:]
+        while True:
+            start = self._buf.find(HEADER)
+            if start < 0:
+                keep = 1 if self._buf.endswith(b"\xaa") else 0
+                del self._buf[: len(self._buf) - keep]
+                return None
+            if start > 0:
+                del self._buf[:start]
+            if len(self._buf) < 4:
+                return None
+            length = self._buf[3]
+            total = 4 + length + 1
+            if len(self._buf) < total:
+                return None
+            body = bytes(self._buf[2 : 2 + 2 + length])
+            crc = self._buf[total - 1]
+            if _crc8(body) != crc:
+                # 坏帧不是“数据尚未到齐”：继续找头，保留同批合法帧。
+                del self._buf[0]
+                continue
+            del self._buf[:total]
+            return body[0], body[2:]

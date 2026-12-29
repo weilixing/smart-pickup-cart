@@ -33,8 +33,16 @@ uint16_t board_ultrasonic_right_mm(void);
 /* 舵机：angle_deg 0~180（或按舵机手册映射到脉宽） */
 void board_servo_set_deg(uint8_t joint, float angle_deg);
 
-/* 与 OrangePi 通信的 UART */
-void board_host_uart_write(const uint8_t *data, uint16_t len);
+/* 与 OrangePi 通信的 UART。write/poll 只由同一个主循环调用，不能从 ISR 调用。
+ * write 在返回前复制整帧；true=已入队，false=无效长度或队列已满。
+ * poll 非阻塞地回收已完成的发送并重试驱动暂时忙的帧。 */
+bool board_host_uart_write(const uint8_t *data, uint16_t len);
+void board_host_uart_poll(void);
+typedef struct {
+    uint32_t rejected_frames;
+    uint32_t write_errors;
+} board_uart_tx_stats_t;
+board_uart_tx_stats_t board_host_uart_tx_stats(void);
 int  board_host_uart_read(uint8_t *data, uint16_t max_len); /* 返回读到的字节数 */
 
 /* SYN6288 所在 UART（可与 host 分开） */

@@ -17,6 +17,7 @@ static uint32_t g_last_odom_tx;
 static uint32_t g_last_line_tx;
 static uint32_t g_last_obs_tx;
 static uint32_t g_last_arm_tx;
+static uint8_t g_pending_voice_done;
 
 void app_init(void)
 {
@@ -27,6 +28,7 @@ void app_init(void)
     arm_init();
     voice_init();
     comm_init();
+    g_pending_voice_done = 0xFF;
 
     uint32_t now = board_millis();
     g_last_1khz = now;
@@ -40,6 +42,7 @@ void app_init(void)
 
 void app_loop(void)
 {
+    board_host_uart_poll();
     comm_poll_rx();
     const host_cmd_t *cmd = comm_cmd();
     uint32_t now = board_millis();
@@ -98,6 +101,14 @@ void app_loop(void)
     arm_update();
     voice_update();
 
+    /* 一次性完成事件优先于可被下一周期替代的遥测；队列满时保留重试。 */
+    if (g_pending_voice_done == 0xFF) {
+        g_pending_voice_done = voice_last_done_index();
+    }
+    if (g_pending_voice_done != 0xFF && comm_send_voice_done(g_pending_voice_done)) {
+        g_pending_voice_done = 0xFF;
+    }
+
     if ((now - g_last_odom_tx) >= (1000u / TELEMETRY_ODOM_HZ)) {
         g_last_odom_tx = now;
         proto_odom_t o;
@@ -123,8 +134,4 @@ void app_loop(void)
         comm_send_arm_state(&a);
     }
 
-    uint8_t done = voice_last_done_index();
-    if (done != 0xFF) {
-        comm_send_voice_done(done);
-    }
 }
