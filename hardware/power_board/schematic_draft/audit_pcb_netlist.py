@@ -28,21 +28,47 @@ NON_PURCHASING_TESTPOINT_REFS = {
     "TP101", "TP102", "TP103", "TP201", "TP202", "TP203",
     "TP501", "TP502", "TP601", "TP602",
 }
+WIRE_PORTS = {"J2", "J303", "J101", "J201"}
+PCB_ONLY_PADS = NON_PURCHASING_TESTPOINT_REFS | WIRE_PORTS
+CONNECTOR_PACKAGES = {
+    "J3": "Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+    "J4": "PickupPowerDraft:XT30UPB-F_Pin1Positive",
+    "J7": "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "J11": "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical",
+    "J301": "Connector_Molex:Molex_Micro-Fit_3.0_43045-1012_2x05_P3.00mm_Vertical",
+}
+CTRL_PATH = "/estop_and_actuator_bus/"
+CONNECTOR_NETS = {
+    "J2": ["/input_protection/FUSED_BAT", "/input_protection/VIN"],
+    "J3": ["/battery_voltage_branches/MOTOR_3S", "/GND"],
+    "J4": ["/battery_voltage_branches/PI_3S", "/GND"],
+    "J7": ["/+6V_SERVO", "/GND"],
+    "J11": ["/+5V_RA8", "/GND"],
+    "J101": ["/buck_5V/5V_VIN_FUSED", "/GND", "/+5V_AUX_RAW", "/GND"],
+    "J201": ["/buck_6V/6V_VIN_FUSED", "/GND", "/+6V_SERVO_RAW", "/GND"],
+    "J301": [CTRL_PATH + n for n in ("CTRL_FUSED", "E_STOP_OK", "E_STOP_OK", "RUN_COIL",
+                                      "RUN_COIL", "E_STOP_OK", "RUN_COIL", "RUN_COIL")] + ["/GND", "/GND"],
+    "J303": ["/VSAFE", "/ACT_BUS"],
+}
 CAPACITOR_POSITIVE_NETS = {
-    "C101": "/buck_5V/5V_VIN_FUSED", "C102": "/buck_5V/5V_VIN_FUSED",
-    "C201": "/buck_6V/6V_VIN_FUSED", "C202": "/buck_6V/6V_VIN_FUSED",
+    "C101": "/buck_5V/5V_VIN_FUSED",
+    "C201": "/buck_6V/6V_VIN_FUSED",
     "C105": "/+5V_AUX_RAW", "C205": "/+6V_SERVO_RAW",
     "C504": "/protection_ra8/+5V_RA8_PRE_FUSE",
     "C604": "/protection_servo/+6V_SERVO_PRE_FUSE",
 }
 CUSTOM_PACKAGES = {
-    "PickupPowerDraft:LM2678_NDZ_TO2207_Drill1p2": {
-        "refs": {"U101", "U201"}, "drill_mm": 1.2, "size_mm": [1.8, 1.8],
-        "positions_mm": {str(i + 1): [1.27 * i, 0 if i % 2 == 0 else -5.08] for i in range(7)},
+    "PickupPowerDraft:WirePair_2p5mm2_P7p2_CableTie": {
+        "refs": {"J2", "J303"}, "drill_mm": 3.0, "size_mm": [5.0, 5.0],
+        "positions_mm": {"1": [0, 0], "2": [7.2, 0]},
     },
-    "PickupPowerDraft:STPS10L60D_TO220AC_Drill1p3": {
-        "refs": {"D101", "D201"}, "drill_mm": 1.3, "size_mm": [2.0, 2.0],
-        "positions_mm": {"1": [0, 0], "2": [5.08, 0]},
+    "PickupPowerDraft:UBEC_Wire_4": {
+        "refs": {"J101", "J201"}, "drill_mm": 1.8, "size_mm": [3.3, 3.3],
+        "positions_mm": {"1": [0, 0], "2": [-5, 0], "3": [0, 6], "4": [-5, 6]},
+    },
+    "PickupPowerDraft:XT30UPB-F_Pin1Positive": {
+        "refs": {"J4"}, "drill_mm": 1.8, "size_mm": [3.0, 3.0],
+        "positions_mm": {"1": [0, 0], "2": [-5, 0]},
     },
     "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2": {
         "refs": {"Q1", "Q501", "Q601"}, "drill_mm": 1.2, "size_mm": [1.905, 2.0],
@@ -59,65 +85,7 @@ def close_pair(actual, expected, tolerance=0.00001):
     return all(abs(a - b) <= tolerance for a, b in zip(actual, expected))
 
 
-def shape_gap_bounds_mm(shape_a, shape_b):
-    """Bound actual copper-shape edge distance to 0.001 mm using KiCad geometry."""
-    if shape_a.Collide(shape_b, 0):
-        return [0.0, 0.0]
-    lo, hi = 0, pcbnew.FromMM(1)
-    while not shape_a.Collide(shape_b, hi):
-        hi *= 2
-        if hi > pcbnew.FromMM(1000):
-            raise ValueError("Shape separation exceeds the supported audit extent")
-    while hi - lo > pcbnew.FromMM(0.001):
-        mid = (lo + hi) // 2
-        if shape_a.Collide(shape_b, mid):
-            hi = mid
-        else:
-            lo = mid
-    return [round(pcbnew.ToMM(lo), 6), round(pcbnew.ToMM(hi), 6)]
-
-
-def backside_capacitor_clearances(board, footprints):
-    pth_pads = [(fp, pad) for fp in board.GetFootprints() for pad in fp.Pads()
-                if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH and pad.IsOnLayer(pcbnew.B_Cu)]
-    drilled_pads = [(fp, pad) for fp in board.GetFootprints() for pad in fp.Pads()
-                    if pad.GetDrillSize().x > 0 and pad.GetDrillSize().y > 0]
-
-    def closest_record(source_pad, candidates, hole=False, different_net=False):
-        source_shape = source_pad.GetEffectiveShape(pcbnew.B_Cu)
-        records = []
-        for fp, pad in candidates:
-            if different_net and pad.GetNetname() == source_pad.GetNetname():
-                continue
-            shape = pad.GetEffectiveHoleShape() if hole else pad.GetEffectiveShape(pcbnew.B_Cu)
-            bounds = shape_gap_bounds_mm(source_shape, shape)
-            records.append({"reference": fp.GetReference(), "pad": pad.GetNumber() or "unnumbered mechanical",
-                            "net": pad.GetNetname(), "edge_gap_bounds_mm": bounds,
-                            "overlapping_or_touching": bounds == [0.0, 0.0]})
-        return min(records, key=lambda record: record["edge_gap_bounds_mm"][1]) if records else None
-
-    result = {"method": "KiCad effective B.Cu pad shapes (including rounded corners) against PTH copper and actual drill shapes; collision-clearance binary search bounds to 0.001 mm. This is not a centre-distance estimate.",
-              "scope": "Geometric distance only; no fabrication clearance, soldering-access or assembly-process approval is implied.",
-              "capacitors": {}}
-    for ref in ["C103", "C104", "C203", "C204"]:
-        fp = footprints.get(ref)
-        if fp is None:
-            result["capacitors"][ref] = {"status": "MISSING"}
-            continue
-        if fp.GetLayer() != pcbnew.B_Cu:
-            result["capacitors"][ref] = {"status": "NOT_ON_BACK", "layer": fp.GetLayerName()}
-            continue
-        pads = {}
-        for pad in fp.Pads():
-            pads[pad.GetNumber()] = {"net": pad.GetNetname(),
-                                    "closest_pth_copper": closest_record(pad, pth_pads),
-                                    "closest_different_net_pth_copper": closest_record(pad, pth_pads, different_net=True),
-                                    "closest_drill_edge": closest_record(pad, drilled_pads, hole=True)}
-        result["capacitors"][ref] = {"status": "GEOMETRY_MEASURED", "layer": fp.GetLayerName(), "pads": pads}
-    return result
-
-
-def audit(board_path, xml_path, expected_components=82, schematic_path=None):
+def audit(board_path, xml_path, expected_components=62, schematic_path=None):
     xml_bytes = xml_path.read_bytes()
     board_bytes = board_path.read_bytes()
     root = ET.fromstring(xml_bytes)
@@ -146,7 +114,23 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
         for node in net.findall("node"):
             xml_pin_nets[(node.get("ref"), node.get("pin"))].add(net.get("name"))
 
+    require(len(root.findall("./nets/net")) == 36 and len({n.attrib["name"] for n in root.findall("./nets/net")}) == 36,
+            "R3 XML contains 36 distinct named nets, including intentionally unconnected device pins")
+    require({c.get("ref") for c in xml_components if c.find("property[@name='exclude_from_bom']") is not None} == PCB_ONLY_PADS,
+            "XML excludes precisely ten test pads and four wire termination groups from purchasing")
+    require({ref for ref in components if ref.startswith("J")} == set(CONNECTOR_NETS) | {"J1"},
+            "Only R3 connector references exist; five separate stop-control headers are not present")
+    outline = pcbnew.SHAPE_POLY_SET()
+    require(board.GetBoardPolygonOutlines(outline) and outline.OutlineCount() == 1,
+            "Board has one closed exterior profile")
+    if outline.OutlineCount() == 1:
+        bounds = outline.BBox()
+        require(close_pair(mm_xy(bounds.GetPosition()), [50, 50]) and close_pair(mm_xy(bounds.GetSize()), [99, 99]),
+                "External profile occupies 99 x 99 mm from (50, 50)")
+    require(board.GetCopperLayerCount() == 2, "Two-layer layout")
     board_footprints = list(board.GetFootprints())
+    require(all(fp.GetLayer() == pcbnew.F_Cu and not fp.IsFlipped() for fp in board_footprints),
+            "All R3 parts are on the front side")
     ref_counts = Counter(fp.GetReference() for fp in board_footprints)
     duplicates = sorted(ref for ref, count in ref_counts.items() if count != 1)
     require(not duplicates, "PCB references are unique: " + (", ".join(duplicates) or "no duplicates"))
@@ -178,8 +162,8 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
         xml_excluded_from_bom = any(prop.get("name") == "exclude_from_bom" for prop in comp.findall("property"))
         pcb_excluded_from_bom = bool(fp.IsExcludedFromBOM())
         require(xml_excluded_from_bom == pcb_excluded_from_bom, f"{ref}: XML and PCB exclude_from_bom attributes agree")
-        require(xml_excluded_from_bom == (ref in NON_PURCHASING_TESTPOINT_REFS),
-                f"{ref}: only the ten bare test pads are excluded from the circuit purchasing BOM")
+        require(xml_excluded_from_bom == (ref in PCB_ONLY_PADS),
+                f"{ref}: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM")
         bom_records.append({"reference": ref, "xml_excluded_from_bom": xml_excluded_from_bom,
                             "pcb_excluded_from_bom": pcb_excluded_from_bom,
                             "included_in_purchasing_bom": not xml_excluded_from_bom})
@@ -187,6 +171,7 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
             expected_path = "/" + root_uuid + comp.find("sheetpath").get("tstamps") + comp.findtext("tstamps")
             require(fp.GetPath().AsString() == expected_path, f"{ref}: hierarchical UUID path matches native schematic and XML")
         anchor_positions = []
+        slot_positions = []
         for pad in pads:
             num = pad.GetNumber()
             if not num:
@@ -201,6 +186,11 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
                 else:
                     require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and pad.GetNetCode() == 0,
                             f"{ref}: unnumbered pad is a non-electrical NPTH mounting feature")
+                    if ref in {"J2", "J303"}:
+                        slot_positions.append(mm_xy(pad.GetFPRelativePosition()))
+                        require(close_pair(mm_xy(pad.GetDrillSize()), [1.6, 3.6]) and
+                                pad.GetDrillShape() == pcbnew.PAD_DRILL_SHAPE_OBLONG,
+                                f"{ref}: oblong 1.6 x 3.6 mm NPTH lacing slot")
                 continue
             electrical_pads[(ref, num)].append(pad)
             expected_nets = xml_pin_nets.get((ref, num), set())
@@ -208,6 +198,10 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
             require(expected_nets == {pad.GetNetname()}, f"{ref}.{num}: PCB net equals XML net ({sorted(expected_nets)})")
             pad_records.append({"reference": ref, "pad": num, "net": pad.GetNetname(),
                                 "position_mm": mm_xy(pad.GetPosition()), "drill_mm": mm_xy(pad.GetDrillSize())})
+        if ref in {"J2", "J303"}:
+            require(len(slot_positions) == 2 and all(close_pair(a, b) for a, b in
+                    zip(sorted(slot_positions), [[-2.8, -6.5], [10.0, -6.5]])),
+                    f"{ref}: correct pair of unplated wire-retention slots")
         if ref == "J1":
             require(len(anchor_positions) == 2 and all(close_pair(a, b) for a, b in zip(sorted(anchor_positions), [[-3.15, -6.0], [10.35, -6.0]])),
                     "J1: exactly two official retaining slots at reviewed local coordinates")
@@ -221,6 +215,11 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
             require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH and pad.GetNetCode() == 0,
                     f"{ref}: mounting hole is NPTH with no electrical net")
             require(close_pair(mm_xy(pad.GetDrillSize()), [3.2, 3.2]), f"{ref}: mounting-hole diameter is 3.2 mm")
+
+    centers = sorted(mm_xy(footprints[ref].GetPosition()) for ref in MECHANICAL_REFS & pcb_refs)
+    expected_centers = [[x, y] for x in (54.5, 144.5) for y in (54.5, 144.5)]
+    require(len(centers) == 4 and all(close_pair(a, b) for a, b in zip(centers, expected_centers)),
+            "Four M3 holes are 4.5 mm from adjacent board edges on the 90 mm square pattern")
 
     def require_pin_net(ref, pin, expected):
         require(xml_pin_nets.get((ref, pin)) == {expected}, f"{ref}.{pin}: independent expected XML polarity net {expected}")
@@ -237,18 +236,29 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
     require("J1" in footprints and footprints["J1"].GetFPIDAsString() == "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal",
             "J1: reviewed XT60PW-M footprint, pin 1 negative / pin 2 positive")
 
+    for ref, expected_nets in CONNECTOR_NETS.items():
+        for pin, expected in enumerate(expected_nets, start=1):
+            require_pin_net(ref, str(pin), expected)
+    for ref, expected in CONNECTOR_PACKAGES.items():
+        require(ref in footprints and footprints[ref].GetFPIDAsString() == expected,
+                f"{ref}: distinct reviewed connector footprint {expected}")
+    for ref in ("F101", "F201", "F301", "F501", "F601"):
+        require(ref in footprints and footprints[ref].GetFPIDAsString() == "Fuse:Fuse_Littelfuse-NANO2-451_453",
+                f"{ref}: reviewed NANO2 package")
     for fpid, expected in CUSTOM_PACKAGES.items():
         for ref in sorted(expected["refs"]):
             fp = footprints.get(ref)
             require(fp is not None and fp.GetFPIDAsString() == fpid, f"{ref}: reviewed project-specific footprint ID")
             if fp is None:
                 continue
+            require(Counter(p.GetNumber() for p in fp.Pads() if p.GetNumber()) == Counter(expected["positions_mm"].keys()),
+                    f"{ref}: one plated hole per numbered location")
             for pad in fp.Pads():
                 num = pad.GetNumber()
                 if not num:
                     continue
                 require(pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH, f"{ref}.{num}: plated through-hole pad")
-                require(close_pair(mm_xy(pad.GetDrillSize()), [expected["drill_mm"]] * 2), f"{ref}.{num}: approved nominal drill {expected['drill_mm']} mm")
+                require(close_pair(mm_xy(pad.GetDrillSize()), [expected["drill_mm"]] * 2), f"{ref}.{num}: reviewed nominal drill {expected['drill_mm']} mm")
                 require(close_pair(mm_xy(pad.GetSize()), expected["size_mm"]), f"{ref}.{num}: original copper pad size retained")
                 require(num in expected["positions_mm"] and close_pair(mm_xy(pad.GetFPRelativePosition()), expected["positions_mm"][num]),
                         f"{ref}.{num}: original local pad position retained")
@@ -261,24 +271,19 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
         x, y = mm_xy(pa[0].GetPosition()), mm_xy(pb[0].GetPosition())
         return round(math.dist(x, y), 4)
 
-    buck_distances = {}
-    for base in [100, 200]:
-        u, diode = f"U{base + 1}", f"D{base + 1}"
-        hf, boot, output = f"C{base + 3}", f"C{base + 4}", f"C{base + 5}"
-        ind, top, bottom = f"L{base + 1}", f"R{base + 1}", f"R{base + 2}"
-        pairs = {"VIN_to_HF_CIN_positive": ((u, "2"), (hf, "1")),
-                 "IC_GND_to_HF_CIN_negative": ((u, "4"), (hf, "2")),
-                 "SW_to_diode_cathode": ((u, "1"), (diode, "1")),
-                 "diode_anode_to_HF_CIN_negative": ((diode, "2"), (hf, "2")),
-                 "CB_to_boot_cap": ((u, "3"), (boot, "1")),
-                 "SW_to_boot_cap": ((u, "1"), (boot, "2")),
-                 "SW_to_inductor_input": ((u, "1"), (ind, "1")),
-                 "inductor_output_to_COUT_positive": ((ind, "2"), (output, "1")),
-                 "FB_to_upper_divider": ((u, "6"), (top, "2")),
-                 "FB_to_lower_divider": ((u, "6"), (bottom, "1"))}
-        buck_distances[u] = {name: {"pads": [".".join(a), ".".join(b)], "straight_line_mm": pad_distance(a, b)} for name, (a, b) in pairs.items()}
+    ubec_distances = {}
+    for base in (100, 200):
+        j = f"J{base+1}"
+        cin, cout = f"C{base+1}", f"C{base+5}"
+        pairs = {"fuse_to_module_input": ((f"F{base+1}", "2"), (j, "1")),
+                 "input_to_CIN_positive": ((j, "1"), (cin, "1")),
+                 "input_GND_to_CIN_negative": ((j, "2"), (cin, "2")),
+                 "raw_to_COUT_positive": ((j, "3"), (cout, "1")),
+                 "output_GND_to_COUT_negative": ((j, "4"), (cout, "2")),
+                 "raw_to_OCP_shunt": ((j, "3"), (f"R{base+401}", "1"))}
+        ubec_distances[j] = {name: {"pads": [".".join(a), ".".join(b)], "straight_line_mm": pad_distance(a, b)}
+                             for name, (a, b) in pairs.items()}
 
-    backside_clearances = backside_capacitor_clearances(board, footprints)
     tracks = list(board.GetTracks())
     vias = sum(isinstance(track, pcbnew.PCB_VIA) for track in tracks)
     board.BuildConnectivity()
@@ -299,7 +304,7 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
     return {
         "status": "PAD_NET_ASSIGNMENTS_MATCH" if not errors else "FAIL",
         "release_status": "NOT_FOR_FABRICATION",
-        "scope": "XML component/pad/net parity, reviewed polarity and custom-hole geometry only",
+        "scope": "XML component/pad/net parity, pad polarity, connector and custom-hole geometry, board extents and assembly side",
         "board_file": board_path.name, "board_sha256": hashlib.sha256(board_bytes).hexdigest(),
         "xml_file": xml_path.name, "xml_sha256": hashlib.sha256(xml_bytes).hexdigest(),
         "schematic_file": schematic_path.name,
@@ -310,11 +315,11 @@ def audit(board_path, xml_path, expected_components=82, schematic_path=None):
                    "electrical_pad_instances": len(pad_records), "passed_checks": len(passed), "failed_checks": len(errors)},
         "missing_components": missing, "unexpected_components": extra, "duplicate_references": duplicates,
         "errors": errors, "passed_checks": passed, "routing": routing,
-        "buck_pad_straight_line_distances_mm": buck_distances,
-        "backside_capacitor_through_hole_clearances": backside_clearances,
+        "ubec_pad_straight_line_distances_mm": ubec_distances,
+        "backside_components": sorted(fp.GetReference() for fp in board_footprints if fp.IsFlipped()),
         "pad_assignments": pad_records,
         "bom_attribute_parity": {
-            "scope": "All 82 circuit components; H1-H4 are separately checked board-only mechanical holes.",
+            "scope": f"All {expected_components} circuit components; H1-H4 are separately checked board-only mechanical holes.",
             "xml_excluded_references": sorted(item["reference"] for item in bom_records if item["xml_excluded_from_bom"]),
             "pcb_excluded_references": sorted(item["reference"] for item in bom_records if item["pcb_excluded_from_bom"]),
             "components": bom_records,
@@ -335,7 +340,7 @@ def main():
     parser.add_argument("--netlist", type=Path, default=base / "pickup_power_draft.xml")
     parser.add_argument("--schematic", type=Path, help="Native root schematic; defaults to the XML basename with .kicad_sch")
     parser.add_argument("--output", type=Path, default=base / "pcb_netlist_audit.json")
-    parser.add_argument("--expected-components", type=int, default=82)
+    parser.add_argument("--expected-components", type=int, default=62)
     args = parser.parse_args()
     report = audit(args.board, args.netlist, args.expected_components, args.schematic)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

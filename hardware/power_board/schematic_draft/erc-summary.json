@@ -4,14 +4,14 @@
   "warnings": 0,
   "violations": 0,
   "source_sha256": {
-    "battery_voltage_branches.kicad_sch": "c4904e7616db472307c75a5379d4cc973392322ed1cd1c8617d18d8e6ec4adf6",
-    "buck_5V.kicad_sch": "af22310665d74f6ba67f161af4f217fa7e43fd7e7f4f4c54717097bdd311c7fe",
-    "buck_6V.kicad_sch": "3b82e5063871d32900a97900dcdc1db5635a8a534992146a7e26a38eaeaa631b",
-    "estop_and_actuator_bus.kicad_sch": "a416ce834d0b4dbf34a8314393169d1cc1f27cb9754594c093c18bfeae8651ff",
-    "input_protection.kicad_sch": "b8705b766d86c1d165a1cb390e599b013d8f8b89f9382ce6fab324275436187e",
-    "pickup_power_draft.kicad_sch": "a1b3e0cbac1ba326afae9c11556ec3de00660e706ff53ea9b63b0e4c49b2ef9c",
-    "protection_ra8.kicad_sch": "611b78b1c96d6538f0834b8a56c754b69dbdea8c64300188792f1cdbdfa8a00d",
-    "protection_servo.kicad_sch": "4365b5883ad2aadef0053e59b57c813342be9e13cc244ed41c57f9b4d9035ea8"
+    "battery_voltage_branches.kicad_sch": "e2bc01d0b8e08d329664d9a42d970cf11823c79adcbcf84ffd6e17acc21da352",
+    "buck_5V.kicad_sch": "3f06fae24d6510c26c29bdae8c08bf0027a900ed8929515f43fafc542b630b93",
+    "buck_6V.kicad_sch": "d8de1137241ff966c53ae1cd524079798992bab12850e125297b49671029bbf6",
+    "estop_and_actuator_bus.kicad_sch": "d13f13660454869f47d268b8842c4e55bc3930e013b6ce36e7af438dc49ba293",
+    "input_protection.kicad_sch": "521f57d15cc8dc2df4cee5d4af912d6a5b5ef149ad63eed8dea5bd7b23318b1d",
+    "pickup_power_draft.kicad_sch": "6814e19566c5e8f2407199ec500009c0e8bd5966a72fce3c085b0d5ff7f66741",
+    "protection_ra8.kicad_sch": "96bf3cb6bad3fa05cf82f5fe93ac174268f8edaa97df4fb88ea014982adb5ffb",
+    "protection_servo.kicad_sch": "84f3b0870bc2f2f6c4066ad47de8b7e03638658691c53bf95532165d47b24346"
   },
   "scope": "Electrical-rule connectivity only; not load, thermal or fault qualification."
 }

@@ -38,6 +38,10 @@ def audit(netlist: Path) -> dict:
         actual = {p.get("num"): p.get("name") for p in libparts.get(part, ET.Element("missing")).findall("./pins/pin")}
         require(actual == expected, f"{part}: physical pin numbering matches reviewed datasheet mapping")
 
+    require(len(nets) == len(root.findall("./nets/net")), "Each XML net name is unique")
+    require(len(components) == len(root.findall("./components/comp")), "Each XML reference is unique")
+    for net in root.findall("./nets/net"):
+        require(len(nets[net.get("name")]) == len(net.findall("node")), f"{net.get('name')}: no duplicate pins")
     for base, load, raw, out, header in [
         (500, "RA8", "/+5V_AUX_RAW", "/+5V_RA8", "J11"),
         (600, "SERVO", "/+6V_SERVO_RAW", "/+6V_SERVO", "J7"),
@@ -69,9 +73,15 @@ def audit(netlist: Path) -> dict:
             require(expected <= actual, f"{load}: required pins connect on {name}")
             if name not in (raw, "/GND"):
                 require(actual == expected, f"{load}: no unexpected pins on {name}")
-            for pin in expected:
+            for pin in sorted(expected):
                 require(pin_nets.get(pin) == {name}, f"{pin[0]}.{pin[1]}: assigned to only the intended net")
 
+        module = 101 if base == 500 else 201
+        expected_raw = expected_nets[raw] | {(f"J{module}", "3"), (f"C{module+4}", "1"), (f"TP{module+1}", "1")}
+        if base == 500:
+            expected_raw.add(("F301", "1"))
+        require(nets.get(raw, set()) == expected_raw, f"{load}: exact UBEC raw supply and protection circuit membership")
+        require(pin_nets.get((f"J{module}", "3")) == {raw}, f"{load}: the correct external module output feeds the shunt")
         values = {
             u: "LTC4210-2IS6#TRMPBF",
             q: "CSD18536KCS CANDIDATE",
@@ -93,6 +103,9 @@ def audit(netlist: Path) -> dict:
             (u, "Package_TO_SOT_SMD:TSOT-23-6_HandSoldering"),
             (q, "PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2"),
             (ref("R", 1), "Resistor_SMD:R_2512_6332Metric"),
+            (ref("F", 1), "Fuse:Fuse_Littelfuse-NANO2-451_453"),
+            (header, "Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical" if base == 500
+             else "Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical"),
         ]:
             require(component in components and components[component].findtext("footprint") == footprint, f"{component}: candidate footprint matches selected package")
 
@@ -101,7 +114,7 @@ def audit(netlist: Path) -> dict:
     return {
         "status": "PASS" if not errors else "FAIL",
         "scope": "Electrical connectivity, symbol pin numbering, declared component values and candidate footprint names only",
-        "netlist": str(netlist.resolve()),
+        "netlist": netlist.name,
         "netlist_sha256": hashlib.sha256(netlist.read_bytes()).hexdigest(),
         "netlist_date": root.findtext("./design/date"),
         "netlist_tool": root.findtext("./design/tool"),

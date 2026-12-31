@@ -18,12 +18,8 @@ with (base/'connector-net-map.csv').open('w',newline='') as stream:
  out=csv.writer(stream,lineterminator="\n");out.writerow(['Board connector','Board pin (NOT mating device pin)','Net','Description'])
  for ref,c in components.items():
   if not ref.startswith('J'):continue
-  for (r,pin),net in sorted(nodes.items()):
+  for (r,pin),net in sorted(nodes.items(), key=lambda item: (item[0][0], int(item[0][1]))):
    if r==ref:out.writerow([ref,pin,net,c.findtext('value','')])
-report=json.load((base/'erc.json').open())
-violations=[v for s in report['sheets'] for v in s.get('violations',[])]
-(base/'erc-summary.json').write_text(json.dumps({'tool':'KiCad CLI 9.0.9 sch erc','errors':sum(v['severity']=='error' for v in violations),'warnings':sum(v['severity']=='warning' for v in violations),'violations':len(violations),'scope':'Electrical-rule connectivity only. Does not validate PCB routing, manufacturing, thermals, transients or safety behavior.'},indent=2)+'\n')
-
 # KiCad SVG whitespace is cosmetic; normalize exports for clean Git diffs.
 for path in (base/"svg").glob("*.svg"):
  path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines())+"\n")

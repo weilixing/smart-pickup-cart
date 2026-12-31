@@ -1,7 +1,7 @@
 {
-  "audit": "power-board input/buck/relay/direct-feed connectivity",
-  "checked_at_utc": "2026-12-29T12:07:52.095176+00:00",
-  "source_xml": "/home/unt/Documents/Codex/2026-12-29/imagehttps-pickup-console-apps-grok-bot/work/smart-pickup-cart-power-review/hardware/power_board/schematic_draft/pickup_power_draft.xml",
+  "audit": "power-board input/external-UBEC/relay/direct-feed connectivity",
+  "checked_at_utc": "2026-12-31T11:57:44.360581+00:00",
+  "source_xml": "pickup_power_draft.xml",
   "scope": [
     "input_protection",
     "buck_5V",
@@ -10,23 +10,78 @@
     "battery_voltage_branches"
   ],
   "limitations": [
-    "Does not verify OCP internal circuitry or behavior.",
+    "Does not verify the external UBECs, jumper settings, wiring, OCP internals or behavior.",
     "Does not verify footprints, external relay wiring, ratings, thermal performance or transients.",
     "Passing connectivity checks is not fabrication approval."
   ],
-  "source_sha256": "bf37339beb26ec3722314c2b08c337d6608f7b7e6f990035768fe475b7c0eada",
-  "export_date": "2026-12-29T20:07:51+0800",
-  "component_count": 82,
-  "net_count": 46,
+  "source_sha256": "a0a65180e8dff5cf8f8608a7be88a6ea7e6f943f37da2efd93fb08eed790342f",
+  "export_date": "2026-12-31T19:57:43+0800",
+  "component_count": 62,
+  "net_count": 36,
   "output_fuses": {
     "F501": "3 A PROVISIONAL",
     "F601": "5 A PROVISIONAL"
   },
   "status": "pass",
-  "check_count": 16,
-  "passed": 16,
+  "check_count": 32,
+  "passed": 32,
   "failed": 0,
   "checks": [
+    {
+      "id": "r3_input_components",
+      "description": "Input protection page contains the intended devices",
+      "status": "pass"
+    },
+    {
+      "id": "r3_direct_components",
+      "description": "Direct battery branches each have a fuse and a dedicated outlet",
+      "status": "pass"
+    },
+    {
+      "id": "r3_estop_components",
+      "description": "J301 replaces the five two-pin control connectors, J303 remains separate",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F1",
+      "description": "F1 has the provisional 20 A value and specified package",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F402",
+      "description": "F402 has the provisional 10 A value and specified package",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F403",
+      "description": "F403 has the provisional 15 A value and specified package",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F101",
+      "description": "F101 has the provisional 5 A value and specified package",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F201",
+      "description": "F201 has the provisional 5 A value and specified package",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F301",
+      "description": "F301 has the provisional 1 A value and specified package",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F501",
+      "description": "F501 has the provisional 3 A value and specified package",
+      "status": "pass"
+    },
+    {
+      "id": "fuse_F601",
+      "description": "F601 has the provisional 5 A value and specified package",
+      "status": "pass"
+    },
     {
       "id": "input_source_enable",
       "description": "Input MOS source and LM74500 EN/SOURCE share VIN",
@@ -58,33 +113,58 @@
       "status": "pass"
     },
     {
-      "id": "buck_5V_bootstrap_diode",
-      "description": "5V bootstrap spans CB-SW; catch diode cathode is SW and anode is GND",
+      "id": "input_common_return",
+      "description": "Controller and decoupling capacitor return to BMS P-minus",
       "status": "pass"
     },
     {
-      "id": "buck_5V_feedback",
-      "description": "5V feedback divider and output capacitor connect after the inductor",
+      "id": "ubec_5V_components",
+      "description": "5V: external module port, fuse, two bulk capacitors and three test pads",
       "status": "pass"
     },
     {
-      "id": "buck_6V_bootstrap_diode",
-      "description": "6V bootstrap spans CB-SW; catch diode cathode is SW and anode is GND",
+      "id": "ubec_5V_input",
+      "description": "J101.1 feeds the external module from its fused 3S rail",
       "status": "pass"
     },
     {
-      "id": "buck_6V_feedback",
-      "description": "6V feedback divider and output capacitor connect after the inductor",
+      "id": "ubec_5V_returns",
+      "description": "J101.2 and .4 return to board GND with both capacitors and ground test pad",
+      "status": "pass"
+    },
+    {
+      "id": "ubec_5V_raw",
+      "description": "J101.3 returns 5V to its own protection circuit. Only 5V feeds F301.",
+      "status": "pass"
+    },
+    {
+      "id": "ubec_6V_components",
+      "description": "6V: external module port, fuse, two bulk capacitors and three test pads",
+      "status": "pass"
+    },
+    {
+      "id": "ubec_6V_input",
+      "description": "J201.1 feeds the external module from its fused 3S rail",
+      "status": "pass"
+    },
+    {
+      "id": "ubec_6V_returns",
+      "description": "J201.2 and .4 return to board GND with both capacitors and ground test pad",
+      "status": "pass"
+    },
+    {
+      "id": "ubec_6V_raw",
+      "description": "J201.3 returns 6V to its own protection circuit. Only 5V feeds F301.",
       "status": "pass"
     },
     {
       "id": "estop_upstream_of_start_hold",
-      "description": "NC estop port precedes both START and HOLD branches",
+      "description": "J301.1/6 is the NC stop before the parallel START and HOLD contacts",
       "status": "pass"
     },
     {
       "id": "parallel_start_hold",
-      "description": "START and HOLD outputs supply both relay coils",
+      "description": "START and HOLD outputs supply both relay coils and clamp cathodes",
       "status": "pass"
     },
     {

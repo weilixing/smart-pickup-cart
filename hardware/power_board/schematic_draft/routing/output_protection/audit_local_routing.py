@@ -3,7 +3,7 @@
 
 Checks pad connectivity using KiCad's physical copper connectivity graph. GND
 plane quality and current/thermal capability remain a separate full-board audit.
-The default board intentionally has no GND zone (owned by the integrator).
+R3 uses both ground zones. The separate ground audit inspects selected sections.
 """
 import argparse
 from collections import defaultdict
@@ -18,11 +18,11 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def uid(item):return item.m_Uuid.AsString()
 def xy(p):return tuple(round(pcbnew.ToMM(v),6) for v in [p.x,p.y])
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--board',type=Path,default=H/'pickup_power_draft.kicad_pcb');ap.add_argument('--output',type=Path,default=H/'routing_audit.json');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--board',type=Path,default=H.parents[1]/'pickup_power_draft.kicad_pcb');ap.add_argument('--output',type=Path,default=H/'routing_audit.json');a=ap.parse_args()
     b=pcbnew.LoadBoard(str(a.board)); b.BuildConnectivity();cn=b.GetConnectivity();cn.RecalculateRatsnest()
     delta=json.loads((H/'routing_delta.json').read_text());checks=[]
     def check(name,ok,detail=None):checks.append({'name':name,'pass':bool(ok),'detail':detail})
-    refs=set(['C105','C205','Q501','Q601','U501','U601','F501','F601','SW501','SW601','J11','J7','TP501','TP502','TP601','TP602'])
+    refs=set(['C105','C205','Q501','Q601','U501','U601','F501','F601','SW501','SW601','J11','J7','J101','J201','TP501','TP502','TP601','TP602'])
     refs.update(f'{p}{n}' for p,nums in [('R',list(range(501,506))+list(range(601,606))),('C',list(range(501,505))+list(range(601,605)))] for n in nums)
     groups=defaultdict(list)
     for ref in sorted(refs):
@@ -45,6 +45,8 @@ def main():
     for i,t in enumerate(delta['tracks']):
         k=(t['net'],t['layer'],tuple(sorted([tuple(t['start']),tuple(t['end'])])),t['width_mm'])
         check(f'delta track {i}',k in board_track_keys)
+        if t['net'].endswith('_COMP'):
+            check(f'COMP width {i}',t['width_mm'] >= .30)
         if t['purpose'].startswith('3A'):
             check(f'power width/layer {i}',t['width_mm']>=2 and t['layer']=='F.Cu')
     board_vias={(t.GetNetname(),xy(t.GetPosition()),round(pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)),6),round(pcbnew.ToMM(t.GetDrill()),6)) for t in b.GetTracks() if t.Type()==pcbnew.PCB_VIA_T}

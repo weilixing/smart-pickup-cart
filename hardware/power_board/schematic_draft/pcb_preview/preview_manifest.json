@@ -1,17 +1,24 @@
 {
-  "board_sha256": "430591040aa7fa169689ee8b414d071eae4806992f2a795f381767120840eeb8",
+  "board_sha256": "d514f36115d3c2bf1b3f986666f513040231665c34c97f88ee53e2539f1d9908",
+  "renders": "KiCad 9 native bare board. Bottom viewed from behind.",
   "assembly_preview_filter": "Only the duplicate ${REFERENCE} texts on Fab layers are removed in the export-only source; the native board is unchanged. Silkscreen reference fields are shown.",
   "assembly_bottom_orientation": "Mirrored bottom-side view.",
   "copper_overlay_orientation": "Unmirrored top-coordinate view, front red, back blue.",
   "preview_files": {
-    "assembly-top.svg": "72d0771c43c57c8d5388011b42b5b6985f018990e069d1e426219a2b9c87eb3d",
-    "assembly-top.png": "9b46752579a657ee4e4ef74aa12fc01e86412a4b9f8e8ec37871cc33f518fe12",
-    "assembly-bottom.svg": "dc3c3b51b333f462ae7c651df4faee879b684db9db31d295b80879448ec6bbbb",
-    "assembly-bottom.png": "ea1ac91b5e2c8a3f9bd0bcf341101dab22a6cac03f2e0eb1061fdea2e75274ab",
-    "copper-two-layer.svg": "9bdd6dfb17162bfc8be5e4258f483e21f993afee456b744eddb2e024e2c3071e",
-    "copper-two-layer.png": "6264bb48af3de236768bc95d6c11d8cebb243df1950306448ee78a473dbcfbc6",
-    "copper-front.svg": "f73b1f61ad7a03deffd1f71f81b080080cbe1d466eee0d96d3d064afc63c1493",
-    "copper-back.svg": "b1709e1c00f5f30cd8c2668bd13103114623b39c7eaa8f98f242347c226f3a7e"
-  },
-  "board_file": "../pickup_power_draft.kicad_pcb"
+    "assembly-1to1.pdf": "6b10986b60f0f8d3ad567fd7285ed6275ccda7d9de03818a39792ca2e09ffaeb",
+    "assembly-bottom.png": "ac05b1cd12ac987c0306f117bd313f71657428331713f3815a6978ef1ec5855a",
+    "assembly-bottom.svg": "e7f79c6531242cc94d0781a1781888d73895551c5382b2970e702364ab6c2b03",
+    "assembly-top.png": "7ea66bb855f50f47498c2027873b6f6bc168e3a0784368f2e644201597d02d5e",
+    "assembly-top.svg": "f68968e7ef510216e45b524e99b6c4275ab499d08a8189c376007417f926e67e",
+    "board-bottom.png": "2bda75c9592c2dd0a8dd2fe63c5441a5d66206cf395fe998e9fda625fbc4cc3f",
+    "board-top.png": "7fe2889a0221d741da92b556b50ff6849bf98ba3880213992ab2182e4207dc7f",
+    "copper-back.svg": "198a783de4964d4835f6f08dfdbad7b91e1f9547f2991a43111cb27b5b20633c",
+    "copper-front.svg": "840066d8ba80b44725f7def0d9896635bd87b6b76de6419a565e2f6851cc92e4",
+    "copper-two-layer.png": "c4ea187e6773e8068586e4727f221c704fe20701a44c250af0b9d3ea170c3246",
+    "copper-two-layer.svg": "5157acc9f118bb1d54b67f258ea8c41ceda2a5cdd3bd97bd691fd856ae9aabdd",
+    "ground-review-back.png": "496b800654edb711da62e346590b8f2260b8a29660751324465390b34503d03f",
+    "ground-review-back.svg": "3aa889446adc6c13efb4b6454916fb2324366e6a7c0dd3132909d425541eef90",
+    "ground-review-front.png": "9d09b9b59470e4dfb0a615fd61d916b787e158556bf879aa454933922ad83ab2",
+    "ground-review-front.svg": "15d345746a34f87ea12cf31794a23c5a1496ea4d4deb1eaf3c94e7b16d72ba38"
+  }
 }

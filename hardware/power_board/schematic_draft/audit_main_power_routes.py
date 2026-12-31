@@ -2,7 +2,7 @@
 """Check explicit coarse-copper main-positive paths, independent of ratsnest.
 
 Run with KiCad's pcbnew Python. No board is written. Tracks narrower than
-1.8 mm, SMD lands smaller than 1.8 mm, signal vias, and all zones are excluded.
+2.0 mm, SMD lands smaller than 1.96 mm, signal vias, and all zones are excluded.
 Edges are exact KiCad copper-shape intersections on a common copper layer.
 This is a connectivity test, not a current, minimum cross-section or thermal
 rating. In particular it does not size annuli, barrel plating or fuse contacts.
@@ -27,17 +27,17 @@ def xy(p):return [mm(p.x),mm(p.y)]
 def uid(x):return x.m_Uuid.AsString()
 def default_board():
     local=H/'pickup_power_draft.kicad_pcb'
-    return local if local.exists() else H.parent/'r2-integrated/pickup_power_r2.kicad_pcb'
+    return local
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--board',type=Path,default=default_board())
     ap.add_argument('--output',type=Path,default=H/'audit_main_power_routes.json')
-    ap.add_argument('--minimum-track-width-mm',type=float,default=1.8)
+    ap.add_argument('--minimum-track-width-mm',type=float,default=2.0)
     args=ap.parse_args()
     before=hashlib.sha256(args.board.read_bytes()).hexdigest()
     b=pcbnew.LoadBoard(str(args.board));minimum=args.minimum_track_width_mm
-    if minimum<1.8:raise SystemExit('This audit does not permit weakening the 1.8 mm minimum.')
+    if minimum<2.0:raise SystemExit('This audit does not permit weakening the 2.0 mm minimum.')
     checks=[]
     def check(name,ok,details=None):checks.append({'name':name,'pass':bool(ok),'details':details})
     endpoint_pads={}
@@ -68,7 +68,7 @@ def main():
         for p in f.Pads():
             if not p.GetNumber() or p.GetNetname() not in target_nets:continue
             d={'kind':'pad','uuid':uid(p),'net':p.GetNetname(),'ref':f.GetReference(),'pin':p.GetNumber(),'at_mm':xy(p.GetPosition()),'size_mm':xy(p.GetSize()),'drill_mm':xy(p.GetDrillSize())}
-            if p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH or min(d['size_mm'])>=minimum-1e-6:add(p,d)
+            if p.GetAttribute()==pcbnew.PAD_ATTRIB_PTH or min(d['size_mm'])>=1.96-1e-6:add(p,d)
             else:excluded.append(d)
     graph={i:set() for i in objects};edge_layers={}
     for ids in by_net.values():
@@ -105,7 +105,7 @@ def main():
     # Check every via in each assigned power bank touches qualifying copper
     # on both faces. Thus a path finding one via cannot hide missing bank vias.
     banks=[]
-    for net,expected_count,expected_bank_count in [('/VSAFE',25,2),('/ACT_BUS',4,2)]:
+    for net,expected_bank_count in [('/VSAFE',2),('/ACT_BUS',0)]:
         pending={i for i in by_net[net] if objects[i]['description']['kind']=='via'}
         clusters=[]
         while pending:
@@ -117,6 +117,8 @@ def main():
             clusters.append(group)
         check(f'{net}: expected power via bank count',len(clusters)==expected_bank_count,{'actual':len(clusters),'expected':expected_bank_count})
         for number,group in enumerate(sorted(clusters,key=lambda g:min(objects[i]['description']['at_mm'] for i in g)),1):
+            # F101 input transfer and the principal distribution bank, west to east.
+            expected_count = [4,25][number-1] if number<=2 else -1
             details=[]
             for i in sorted(group,key=lambda i:objects[i]['description']['at_mm']):
                 contacts={layer:any(objects[j]['description']['kind']=='track' and layer in objects[j]['layers'] and objects[i]['shapes'][layer].Collide(objects[j]['shapes'][layer],0) for j in graph[i]) for layer in [pcbnew.F_Cu,pcbnew.B_Cu]}
@@ -125,6 +127,18 @@ def main():
             check(f'{net}: bank {number} has all {expected_count} vias attached to wide copper on both faces',ok)
             banks.append({'net':net,'bank':number,'expected_vias':expected_count,'actual_vias':len(group),'pass':ok,'vias':details})
     necks=[o['description'] for o in objects.values() if o['description']['kind']=='track' and o['description']['width_mm']<2.0-1e-6]
+    for ref, pin, width in [('Q1','3',2.4), ('Q1','2',2.4)]:
+        pad=next(p for p in b.FindFootprintByReference(ref).Pads() if p.GetNumber()==pin)
+        selected=[o['description'] for o in objects.values() if o['description']['kind']=='track' and o['net']==pad.GetNetname() and xy(pad.GetPosition()) in [o['description']['start_mm'],o['description']['end_mm']]]
+        check(f'{ref}.{pin}: full-width power take-off',bool(selected) and max(x['width_mm'] for x in selected)>=width,selected)
+    via_conflicts=[]
+    pads=[p for f in b.GetFootprints() for p in f.Pads()]
+    for v in b.GetTracks():
+        if v.Type()!=pcbnew.PCB_VIA_T: continue
+        for pad in pads:
+            if any(pad.IsOnLayer(layer) and pad.GetEffectiveShape(layer).Collide(v.GetEffectiveHoleShape(),pcbnew.FromMM(.2)) for layer in (pcbnew.F_Cu,pcbnew.B_Cu)):
+                via_conflicts.append([xy(v.GetPosition()),pad.GetParentFootprint().GetReference(),pad.GetNumber()])
+    check('via drill edges clear all pad copper by at least 0.20 mm',not via_conflicts,via_conflicts)
     after=hashlib.sha256(args.board.read_bytes()).hexdigest();check('board remained unchanged during audit',before==after)
     failures=[c for c in checks if not c['pass']]
     result={'status':'COARSE_MAIN_POWER_PATHS_EXIST' if not failures else 'FAIL','board':args.board.name,'board_sha256':before,'minimum_track_width_mm':minimum,'geometry_method':'Same-net exact KiCad copper-shape intersections on a shared layer; PTH pads and qualified vias bridge faces. All zones and tracks below threshold excluded.','checks_passed':len(checks)-len(failures),'checks_failed':len(failures),'routes':routes,'power_via_banks':banks,'neck_segments_below_2mm':necks,'neck_drawn_length_total_mm':round(sum(d['drawn_length_mm'] for d in necks),6),'excluded_items':excluded,'eligible_objects':len(objects),'zones_used':False,'checks':checks,'failures':failures,'current_rating_verified':False,'limitations':['A path through qualifying-width objects is not a proof of minimum copper cross-section at intersections or around holes.','Track centerline lengths are drawn segment lengths; overlapping wider copper is not subtracted.','Via barrel plating, annular rings, component terminals, contact resistance, temperature and allowable load current require separate review and test.','This audit covers only the ten named positive PCB interconnections; external switch, relay, fuse and transistor conduction is not bridged or assumed by the graph.']}

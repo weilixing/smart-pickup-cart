@@ -1,79 +1,5 @@
 {
-  "status": "SCHEMATIC REVIEW ONLY; NOT FABRICATION OR RATING APPROVAL",
-  "feedback_5V": {
-    "nominal_V": 4.9973,
-    "minimum_V": 4.8412781018981015,
-    "maximum_V": 5.153787767767767,
-    "scope": "LM2678 ADJ table VFB bounds plus resistor initial tolerance only; excludes ripple, transients, temperature coefficient, feedback bias, protection and wiring drop"
-  },
-  "feedback_6V": {
-    "nominal_V": 6.0016,
-    "minimum_V": 5.813751208791209,
-    "maximum_V": 6.190038198198198,
-    "scope": "LM2678 ADJ table VFB bounds plus resistor initial tolerance only; excludes ripple, transients, temperature coefficient, feedback bias, protection and wiring drop"
-  },
-  "buck_5V": {
-    "assumed_load_A": 3.5,
-    "maximum_duty": {
-      "input_V": 9.0,
-      "output_V": 5.153787767767767,
-      "duty": 0.6529120871225834,
-      "ripple_pp_A": 0.3362071022650039,
-      "peak_A": 3.6681035511325017,
-      "switch_conduction_W": 1.80097272872933,
-      "diode_conduction_W": 0.7288846170425749
-    },
-    "maximum_peak_current": {
-      "input_V": 12.6,
-      "output_V": 5.153787767767767,
-      "duty": 0.450218135193096,
-      "ripple_pp_A": 0.5325468297418376,
-      "peak_A": 3.766273414870919,
-      "switch_conduction_W": 0.6630975049450277,
-      "diode_conduction_W": 1.1545419160944983
-    },
-    "maximum_switch_conduction_loss": {
-      "input_V": 9.0,
-      "output_V": 5.153787767767767,
-      "duty": 0.6529120871225834,
-      "ripple_pp_A": 0.3362071022650039,
-      "peak_A": 3.6681035511325017,
-      "switch_conduction_W": 1.80097272872933,
-      "diode_conduction_W": 0.7288846170425749
-    },
-    "scope": "Approximate CCM volt-second balance, 9-12.6 V, L +/-20%, f=225-280 kHz; diode drop 0.4-0.6 V is an assumption, RDS up to 0.225 ohm; not a guaranteed converter envelope. Omits switching, gate-drive, inductor, capacitor and PCB losses and fault behavior."
-  },
-  "buck_6V": {
-    "assumed_load_A": 3.0,
-    "maximum_duty": {
-      "input_V": 9.0,
-      "output_V": 6.190038198198198,
-      "duty": 0.7607885936356524,
-      "ripple_pp_A": 0.27344353310751357,
-      "peak_A": 3.136721766553757,
-      "switch_conduction_W": 1.5416634996540073,
-      "diode_conduction_W": 0.4305805314558256
-    },
-    "maximum_peak_current": {
-      "input_V": 12.6,
-      "output_V": 5.813751208791209,
-      "duty": 0.4995133340180069,
-      "ripple_pp_A": 0.5404035284387019,
-      "peak_A": 3.270201764219351,
-      "switch_conduction_W": 0.540933159367454,
-      "diode_conduction_W": 0.9008759987675875
-    },
-    "maximum_switch_conduction_loss": {
-      "input_V": 9.0,
-      "output_V": 6.190038198198198,
-      "duty": 0.7607885936356524,
-      "ripple_pp_A": 0.27344353310751357,
-      "peak_A": 3.136721766553757,
-      "switch_conduction_W": 1.5416634996540073,
-      "diode_conduction_W": 0.4305805314558256
-    },
-    "scope": "Approximate CCM volt-second balance, 9-12.6 V, L +/-20%, f=225-280 kHz; diode drop 0.4-0.6 V is an assumption, RDS up to 0.225 ohm; not a guaranteed converter envelope. Omits switching, gate-drive, inductor, capacitor and PCB losses and fault behavior."
-  },
+  "status": "R3 PARAMETER ESTIMATES; NOT FABRICATION OR RATING APPROVAL",
   "output_protection": {
     "nominal_limit_A": 3.5714285714285716,
     "initial_only_min_A": 3.1117397454031117,
@@ -111,7 +37,7 @@
     "scope": "Budget example only; 20 A is a provisional design target, not a precise fuse trip current or proven PCB rating; excludes other input/control losses."
   },
   "references": [
-    "https://www.ti.com/lit/ds/symlink/lm2678.pdf",
+    "https://oss.hobbywing.com/pdf/pdfcn/UBEC5Acn.pdf",
     "https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf",
     "https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf"
   ]

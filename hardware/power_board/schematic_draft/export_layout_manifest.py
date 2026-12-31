@@ -2,8 +2,9 @@
 """Export observed PCB layout/routing data without modifying design inputs.
 
 Run with KiCad's pcbnew Python after the XML export has finished. The only
-file written is the requested JSON output. Candidate selection notes in the
-existing manifest's per-reference `source` fields are retained verbatim.
+file written is the requested JSON output. Part selections come from the
+current XML. Annotations from the previous R3 export are retained only for
+matching footprint, part value and candidate metadata.
 Connectivity is observed in the loaded board; this is not a native DRC,
 thermal/current qualification, or fabrication release.
 """
@@ -33,13 +34,14 @@ def main():
     ap.add_argument('--board',type=Path,default=HERE/'pickup_power_draft.kicad_pcb')
     ap.add_argument('--xml',type=Path,default=HERE/'pickup_power_draft.xml')
     ap.add_argument('--output',type=Path,default=HERE/'layout_manifest.json')
-    ap.add_argument('--preserve-from',type=Path,help='Existing candidate metadata; defaults to output if present')
+    ap.add_argument('--preserve-from',type=Path,help='Previous manifest for placement comparison and compatible annotations')
     args=ap.parse_args()
     if args.output.suffix.lower()!='.json':
         raise SystemExit('Output must have a .json extension; design files cannot be overwritten.')
     preserve=args.preserve_from or args.output
     old=json.loads(preserve.read_text()) if preserve.exists() else {}
     old_placed={x['reference']:x for x in old.get('placed',[])}
+    wire_ports={'J2','J303','J101','J201'}
     # Guard the PCB, project and XML. No design input is opened for writing.
     inputs=[args.board,args.xml]
     project=args.board.with_suffix('.kicad_pro')
@@ -49,6 +51,8 @@ def main():
     before={p:sha(p) for p in inputs}
     xml=ET.parse(args.xml).getroot()
     comps={c.attrib['ref']:c for c in xml.findall('./components/comp')}
+    if len(comps)!=len(xml.findall('./components/comp')):
+        raise SystemExit('Duplicate XML references cannot be represented unambiguously.')
     xml_nets=xml.findall('./nets/net')
     b=pcbnew.LoadBoard(str(args.board))
     footprints={f.GetReference():f for f in b.GetFootprints()}
@@ -59,8 +63,23 @@ def main():
     def placement(f,previous=None):
         reference=f.GetReference();previous=previous or {}
         position=xy(f.GetPosition());rotation=round(f.GetOrientationDegrees(),6)
-        result={k:copy.deepcopy(v) for k,v in previous.items()
-                if k not in ['position_mm','rotation_deg','side','pads','symbol_path','footprint','reference','value','included_in_bom','uuid']}
+        result={}
+        if reference in comps:
+            comp=comps[reference]
+            fields={p.get('name'):p.text for p in comp.findall('./fields/field')}
+            source={'footprint':comp.findtext('footprint'),'basis':'current KiCad XML',
+                    'status':fields.get('Selection_Status') or 'ENGINEERING CANDIDATE - NOT RELEASED'}
+            if reference in wire_ports or reference.startswith('TP'):
+                source['status']='Bare PCB termination; not a purchased part'
+            elif fields.get('MPN_Candidate'):
+                source['mpn']=fields['MPN_Candidate']
+            if fields.get('Datasheet') not in [None,'','~']:
+                source['datasheet']=fields['Datasheet']
+            if (old.get('board_revision')=='R3' and previous.get('footprint')==f.GetFPIDAsString()
+                    and previous.get('value')==f.GetValue() and previous.get('source')==source
+                    and 'annotations' in previous):
+                result['annotations']=copy.deepcopy(previous['annotations'])
+            result['source']=source
         result.update({'reference':reference,'value':f.GetValue(),'footprint':f.GetFPIDAsString(),
                        'uuid':f.m_Uuid.AsString(),'symbol_path':f.GetPath().AsString(),
                        'position_mm':position,'rotation_deg':rotation,
@@ -129,8 +148,8 @@ def main():
     outline_max=[max(p[i] for p in points) for i in [0,1]] if points else None
     size=[round(outline_max[i]-outline_min[i],6) for i in [0,1]] if points else None
     b.BuildConnectivity();cn=b.GetConnectivity();cn.RecalculateRatsnest();unconnected=cn.GetUnconnectedCount(False)
-    result=copy.deepcopy(old)
-    result.update({'schema_version':2,'exporter':'export_layout_manifest.py','data_source':'Actual loaded KiCad board and current exported XML',
+    result={'board_revision':'R3'}
+    result.update({'schema_version':3,'exporter':'export_layout_manifest.py','data_source':'Actual loaded KiCad board and current exported XML',
                    'source_xml':args.xml.name,'source_sha256':before[args.xml],
                    'source_components':len(comps),'source_nets':len(xml_nets),
                    'board_file':args.board.name,'board_sha256':before[args.board],
@@ -148,15 +167,19 @@ def main():
                    'outline_details':outlines,'board_thickness_mm':mm(b.GetDesignSettings().GetBoardThickness()),
                    'copper_layers':b.GetCopperLayerCount(),
                    'bom_excluded_testpoints':sorted((p['reference'] for p in placed if p['reference'].startswith('TP') and not p['included_in_bom']),key=natural),
+                   'bom_excluded_wire_ports':sorted((p['reference'] for p in placed if p['reference'] in wire_ports and not p['included_in_bom']),key=natural),
+                   'bom_included_reference_count':sum(p['included_in_bom'] for p in placed),
+                   'external_ubec_modules':[{'wire_port':'J101','fixed_output_V':5},{'wire_port':'J201','fixed_output_V':6}],
                    'fabrication_ready':False,'current_and_thermal_rating_verified':False,
                    'status':'ROUTED DRAFT; NOT QUALIFIED FOR FABRICATION' if unconnected==0 else 'ROUTING INCOMPLETE; NOT QUALIFIED FOR FABRICATION',
                    'label_placement_issues':None,'label_placement_status':'Not evaluated by this exporter; consult native PCB DRC.',
                    'measurement_notes':['Lengths are sums of drawn track centerlines; overlapping copper is not subtracted.',
                                         'Via counts and stored zone geometry are observations, not current-capacity calculations.',
                                         'Connectivity does not replace native DRC/schematic parity or hardware qualification.',
-                                        'Candidate selection source fields and unqualified stackup assumptions are preserved from the previous manifest.']})
+                                        'Candidate fields are from XML. External UBECs, harnesses and relay hardware are outside the board placement count.']})
     # No layout exporter may imply that reading the board qualified its stackup.
-    result['stackup_status']=old.get('stackup_status','Manufacturing stackup and copper-current rating are not qualified')
+    result['copper_thickness_design_assumption_um']=70
+    result['stackup_status']='2 oz design assumption only. Manufacturing stackup and copper-current rating are not qualified.'
     after={p:sha(p) for p in inputs}
     if before!=after:raise SystemExit('PCB/project/XML changed during export; output was not written. Run again after design export completes.')
     args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')

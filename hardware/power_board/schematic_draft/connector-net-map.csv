@@ -3,18 +3,26 @@ J1,1,/GND,XT60PW-M: 1- / 2+
 J1,2,/input_protection/BMS_PPLUS,XT60PW-M: 1- / 2+
 J2,1,/input_protection/FUSED_BAT,EXTERNAL MAIN SWITCH >=20 A DC
 J2,2,/input_protection/VIN,EXTERNAL MAIN SWITCH >=20 A DC
-J301,1,/estop_and_actuator_bus/CTRL_FUSED,EXTERNAL NC E-STOP
-J301,2,/estop_and_actuator_bus/E_STOP_OK,EXTERNAL NC E-STOP
-J302,1,/estop_and_actuator_bus/E_STOP_OK,EXTERNAL NO START
-J302,2,/estop_and_actuator_bus/RUN_COIL,EXTERNAL NO START
-J303,1,/VSAFE,K301 POWER NO CONTACT
-J303,2,/ACT_BUS,K301 POWER NO CONTACT
-J304,1,/estop_and_actuator_bus/RUN_COIL,K301 COIL PORT
-J304,2,/GND,K301 COIL PORT
-J305,1,/estop_and_actuator_bus/E_STOP_OK,K302 NO HOLD CONTACT
-J305,2,/estop_and_actuator_bus/RUN_COIL,K302 NO HOLD CONTACT
-J306,1,/estop_and_actuator_bus/RUN_COIL,K302 COIL PORT
-J306,2,/GND,K302 COIL PORT
+J101,1,/buck_5V/5V_VIN_FUSED,UBEC  /  5V   FIXED
+J101,2,/GND,UBEC  /  5V   FIXED
+J101,3,/+5V_AUX_RAW,UBEC  /  5V   FIXED
+J101,4,/GND,UBEC  /  5V   FIXED
+J201,1,/buck_6V/6V_VIN_FUSED,UBEC  /  6V   FIXED
+J201,2,/GND,UBEC  /  6V   FIXED
+J201,3,/+6V_SERVO_RAW,UBEC  /  6V   FIXED
+J201,4,/GND,UBEC  /  6V   FIXED
+J301,1,/estop_and_actuator_bus/CTRL_FUSED,MICRO-FIT 3.0  /  2x5
+J301,2,/estop_and_actuator_bus/E_STOP_OK,MICRO-FIT 3.0  /  2x5
+J301,3,/estop_and_actuator_bus/E_STOP_OK,MICRO-FIT 3.0  /  2x5
+J301,4,/estop_and_actuator_bus/RUN_COIL,MICRO-FIT 3.0  /  2x5
+J301,5,/estop_and_actuator_bus/RUN_COIL,MICRO-FIT 3.0  /  2x5
+J301,6,/estop_and_actuator_bus/E_STOP_OK,MICRO-FIT 3.0  /  2x5
+J301,7,/estop_and_actuator_bus/RUN_COIL,MICRO-FIT 3.0  /  2x5
+J301,8,/estop_and_actuator_bus/RUN_COIL,MICRO-FIT 3.0  /  2x5
+J301,9,/GND,MICRO-FIT 3.0  /  2x5
+J301,10,/GND,MICRO-FIT 3.0  /  2x5
+J303,1,/VSAFE,K301 NO  /  WIRE PAIR
+J303,2,/ACT_BUS,K301 NO  /  WIRE PAIR
 J3,1,/battery_voltage_branches/MOTOR_3S,MOTOR DRIVER SUPPLY | PINOUT DRAFT
 J3,2,/GND,MOTOR DRIVER SUPPLY | PINOUT DRAFT
 J4,1,/battery_voltage_branches/PI_3S,ORANGEPI AIPRO 20T BATTERY INPUT | PINOUT DRAFT

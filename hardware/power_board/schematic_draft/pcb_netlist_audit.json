@@ -1,22 +1,22 @@
 {
   "status": "PAD_NET_ASSIGNMENTS_MATCH",
   "release_status": "NOT_FOR_FABRICATION",
-  "scope": "XML component/pad/net parity, reviewed polarity and custom-hole geometry only",
+  "scope": "XML component/pad/net parity, pad polarity, connector and custom-hole geometry, board extents and assembly side",
   "board_file": "pickup_power_draft.kicad_pcb",
-  "board_sha256": "430591040aa7fa169689ee8b414d071eae4806992f2a795f381767120840eeb8",
+  "board_sha256": "d514f36115d3c2bf1b3f986666f513040231665c34c97f88ee53e2539f1d9908",
   "xml_file": "pickup_power_draft.xml",
-  "xml_sha256": "bf37339beb26ec3722314c2b08c337d6608f7b7e6f990035768fe475b7c0eada",
+  "xml_sha256": "a0a65180e8dff5cf8f8608a7be88a6ea7e6f943f37da2efd93fb08eed790342f",
   "schematic_file": "pickup_power_draft.kicad_sch",
-  "schematic_sha256": "a1b3e0cbac1ba326afae9c11556ec3de00660e706ff53ea9b63b0e4c49b2ef9c",
-  "xml_export_date": "2026-12-29T20:07:51+0800",
+  "schematic_sha256": "6814e19566c5e8f2407199ec500009c0e8bd5966a72fce3c085b0d5ff7f66741",
+  "xml_export_date": "2026-12-31T19:57:43+0800",
   "kicad_version": "9.0.9-9.0.9~ubuntu24.04.1",
   "counts": {
-    "xml_components": 82,
-    "pcb_electrical_footprints": 82,
+    "xml_components": 62,
+    "pcb_electrical_footprints": 62,
     "pcb_mechanical_footprints": 4,
-    "pcb_all_footprints": 86,
-    "electrical_pad_instances": 233,
-    "passed_checks": 1248,
+    "pcb_all_footprints": 66,
+    "electrical_pad_instances": 165,
+    "passed_checks": 1034,
     "failed_checks": 0
   },
   "missing_components": [],
@@ -26,18 +26,25 @@
   "passed_checks": [
     "Native root schematic UUID is available for PCB association checks",
     "XML component references are unique",
-    "XML contains exactly 82 circuit components",
+    "XML contains exactly 62 circuit components",
+    "R3 XML contains 36 distinct named nets, including intentionally unconnected device pins",
+    "XML excludes precisely ten test pads and four wire termination groups from purchasing",
+    "Only R3 connector references exist; five separate stop-control headers are not present",
+    "Board has one closed exterior profile",
+    "External profile occupies 99 x 99 mm from (50, 50)",
+    "Two-layer layout",
+    "All R3 parts are on the front side",
     "PCB references are unique: no duplicates",
     "All XML circuit components are placed: complete",
     "No unexpected PCB-only components: none",
     "Exactly H1-H4 are board-only mechanical footprints",
-    "PCB contains exactly 82 circuit footprints and 4 mechanical holes",
+    "PCB contains exactly 62 circuit footprints and 4 mechanical holes",
     "C1: XML symbol pin set is present",
     "C1: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "C1: footprint ID equals XML assignment",
     "C1: value equals XML value",
     "C1: XML and PCB exclude_from_bom attributes agree",
-    "C1: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C1: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C1: hierarchical UUID path matches native schematic and XML",
     "C1.1: XML pin has exactly one net, including intentional unconnected nets",
     "C1.1: PCB net equals XML net (['/input_protection/VIN'])",
@@ -48,73 +55,29 @@
     "C101: footprint ID equals XML assignment",
     "C101: value equals XML value",
     "C101: XML and PCB exclude_from_bom attributes agree",
-    "C101: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C101: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C101: hierarchical UUID path matches native schematic and XML",
     "C101.1: XML pin has exactly one net, including intentional unconnected nets",
     "C101.1: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
     "C101.2: XML pin has exactly one net, including intentional unconnected nets",
     "C101.2: PCB net equals XML net (['/GND'])",
-    "C102: XML symbol pin set is present",
-    "C102: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C102: footprint ID equals XML assignment",
-    "C102: value equals XML value",
-    "C102: XML and PCB exclude_from_bom attributes agree",
-    "C102: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C102: hierarchical UUID path matches native schematic and XML",
-    "C102.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C102.1: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
-    "C102.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C102.2: PCB net equals XML net (['/GND'])",
-    "C103: XML symbol pin set is present",
-    "C103: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C103: footprint ID equals XML assignment",
-    "C103: value equals XML value",
-    "C103: XML and PCB exclude_from_bom attributes agree",
-    "C103: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C103: hierarchical UUID path matches native schematic and XML",
-    "C103.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C103.1: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
-    "C103.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C103.2: PCB net equals XML net (['/GND'])",
-    "C104: XML symbol pin set is present",
-    "C104: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C104: footprint ID equals XML assignment",
-    "C104: value equals XML value",
-    "C104: XML and PCB exclude_from_bom attributes agree",
-    "C104: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C104: hierarchical UUID path matches native schematic and XML",
-    "C104.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C104.1: PCB net equals XML net (['/buck_5V/5V_CB'])",
-    "C104.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C104.2: PCB net equals XML net (['/buck_5V/5V_SW'])",
     "C105: XML symbol pin set is present",
     "C105: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "C105: footprint ID equals XML assignment",
     "C105: value equals XML value",
     "C105: XML and PCB exclude_from_bom attributes agree",
-    "C105: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C105: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C105: hierarchical UUID path matches native schematic and XML",
     "C105.1: XML pin has exactly one net, including intentional unconnected nets",
     "C105.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
     "C105.2: XML pin has exactly one net, including intentional unconnected nets",
     "C105.2: PCB net equals XML net (['/GND'])",
-    "C106: XML symbol pin set is present",
-    "C106: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C106: footprint ID equals XML assignment",
-    "C106: value equals XML value",
-    "C106: XML and PCB exclude_from_bom attributes agree",
-    "C106: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C106: hierarchical UUID path matches native schematic and XML",
-    "C106.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C106.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
-    "C106.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C106.2: PCB net equals XML net (['/GND'])",
     "C2: XML symbol pin set is present",
     "C2: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "C2: footprint ID equals XML assignment",
     "C2: value equals XML value",
     "C2: XML and PCB exclude_from_bom attributes agree",
-    "C2: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C2: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C2: hierarchical UUID path matches native schematic and XML",
     "C2.1: XML pin has exactly one net, including intentional unconnected nets",
     "C2.1: PCB net equals XML net (['/input_protection/VCAP'])",
@@ -125,73 +88,29 @@
     "C201: footprint ID equals XML assignment",
     "C201: value equals XML value",
     "C201: XML and PCB exclude_from_bom attributes agree",
-    "C201: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C201: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C201: hierarchical UUID path matches native schematic and XML",
     "C201.1: XML pin has exactly one net, including intentional unconnected nets",
     "C201.1: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
     "C201.2: XML pin has exactly one net, including intentional unconnected nets",
     "C201.2: PCB net equals XML net (['/GND'])",
-    "C202: XML symbol pin set is present",
-    "C202: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C202: footprint ID equals XML assignment",
-    "C202: value equals XML value",
-    "C202: XML and PCB exclude_from_bom attributes agree",
-    "C202: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C202: hierarchical UUID path matches native schematic and XML",
-    "C202.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C202.1: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
-    "C202.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C202.2: PCB net equals XML net (['/GND'])",
-    "C203: XML symbol pin set is present",
-    "C203: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C203: footprint ID equals XML assignment",
-    "C203: value equals XML value",
-    "C203: XML and PCB exclude_from_bom attributes agree",
-    "C203: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C203: hierarchical UUID path matches native schematic and XML",
-    "C203.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C203.1: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
-    "C203.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C203.2: PCB net equals XML net (['/GND'])",
-    "C204: XML symbol pin set is present",
-    "C204: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C204: footprint ID equals XML assignment",
-    "C204: value equals XML value",
-    "C204: XML and PCB exclude_from_bom attributes agree",
-    "C204: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C204: hierarchical UUID path matches native schematic and XML",
-    "C204.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C204.1: PCB net equals XML net (['/buck_6V/6V_CB'])",
-    "C204.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C204.2: PCB net equals XML net (['/buck_6V/6V_SW'])",
     "C205: XML symbol pin set is present",
     "C205: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "C205: footprint ID equals XML assignment",
     "C205: value equals XML value",
     "C205: XML and PCB exclude_from_bom attributes agree",
-    "C205: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C205: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C205: hierarchical UUID path matches native schematic and XML",
     "C205.1: XML pin has exactly one net, including intentional unconnected nets",
     "C205.1: PCB net equals XML net (['/+6V_SERVO_RAW'])",
     "C205.2: XML pin has exactly one net, including intentional unconnected nets",
     "C205.2: PCB net equals XML net (['/GND'])",
-    "C206: XML symbol pin set is present",
-    "C206: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "C206: footprint ID equals XML assignment",
-    "C206: value equals XML value",
-    "C206: XML and PCB exclude_from_bom attributes agree",
-    "C206: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "C206: hierarchical UUID path matches native schematic and XML",
-    "C206.1: XML pin has exactly one net, including intentional unconnected nets",
-    "C206.1: PCB net equals XML net (['/+6V_SERVO_RAW'])",
-    "C206.2: XML pin has exactly one net, including intentional unconnected nets",
-    "C206.2: PCB net equals XML net (['/GND'])",
     "C501: XML symbol pin set is present",
     "C501: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "C501: footprint ID equals XML assignment",
     "C501: value equals XML value",
     "C501: XML and PCB exclude_from_bom attributes agree",
-    "C501: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C501: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C501: hierarchical UUID path matches native schematic and XML",
     "C501.1: XML pin has exactly one net, including intentional unconnected nets",
     "C501.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
@@ -202,7 +121,7 @@
     "C502: footprint ID equals XML assignment",
     "C502: value equals XML value",
     "C502: XML and PCB exclude_from_bom attributes agree",
-    "C502: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C502: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C502: hierarchical UUID path matches native schematic and XML",
     "C502.1: XML pin has exactly one net, including intentional unconnected nets",
     "C502.1: PCB net equals XML net (['/protection_ra8/RA8_TIMER'])",
@@ -213,7 +132,7 @@
     "C503: footprint ID equals XML assignment",
     "C503: value equals XML value",
     "C503: XML and PCB exclude_from_bom attributes agree",
-    "C503: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C503: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C503: hierarchical UUID path matches native schematic and XML",
     "C503.1: XML pin has exactly one net, including intentional unconnected nets",
     "C503.1: PCB net equals XML net (['/protection_ra8/RA8_COMP'])",
@@ -224,7 +143,7 @@
     "C504: footprint ID equals XML assignment",
     "C504: value equals XML value",
     "C504: XML and PCB exclude_from_bom attributes agree",
-    "C504: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C504: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C504: hierarchical UUID path matches native schematic and XML",
     "C504.1: XML pin has exactly one net, including intentional unconnected nets",
     "C504.1: PCB net equals XML net (['/protection_ra8/+5V_RA8_PRE_FUSE'])",
@@ -235,7 +154,7 @@
     "C601: footprint ID equals XML assignment",
     "C601: value equals XML value",
     "C601: XML and PCB exclude_from_bom attributes agree",
-    "C601: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C601: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C601: hierarchical UUID path matches native schematic and XML",
     "C601.1: XML pin has exactly one net, including intentional unconnected nets",
     "C601.1: PCB net equals XML net (['/+6V_SERVO_RAW'])",
@@ -246,7 +165,7 @@
     "C602: footprint ID equals XML assignment",
     "C602: value equals XML value",
     "C602: XML and PCB exclude_from_bom attributes agree",
-    "C602: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C602: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C602: hierarchical UUID path matches native schematic and XML",
     "C602.1: XML pin has exactly one net, including intentional unconnected nets",
     "C602.1: PCB net equals XML net (['/protection_servo/SERVO_TIMER'])",
@@ -257,7 +176,7 @@
     "C603: footprint ID equals XML assignment",
     "C603: value equals XML value",
     "C603: XML and PCB exclude_from_bom attributes agree",
-    "C603: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C603: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C603: hierarchical UUID path matches native schematic and XML",
     "C603.1: XML pin has exactly one net, including intentional unconnected nets",
     "C603.1: PCB net equals XML net (['/protection_servo/SERVO_COMP'])",
@@ -268,40 +187,18 @@
     "C604: footprint ID equals XML assignment",
     "C604: value equals XML value",
     "C604: XML and PCB exclude_from_bom attributes agree",
-    "C604: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "C604: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "C604: hierarchical UUID path matches native schematic and XML",
     "C604.1: XML pin has exactly one net, including intentional unconnected nets",
     "C604.1: PCB net equals XML net (['/protection_servo/+6V_SERVO_PRE_FUSE'])",
     "C604.2: XML pin has exactly one net, including intentional unconnected nets",
     "C604.2: PCB net equals XML net (['/GND'])",
-    "D101: XML symbol pin set is present",
-    "D101: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "D101: footprint ID equals XML assignment",
-    "D101: value equals XML value",
-    "D101: XML and PCB exclude_from_bom attributes agree",
-    "D101: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "D101: hierarchical UUID path matches native schematic and XML",
-    "D101.1: XML pin has exactly one net, including intentional unconnected nets",
-    "D101.1: PCB net equals XML net (['/buck_5V/5V_SW'])",
-    "D101.2: XML pin has exactly one net, including intentional unconnected nets",
-    "D101.2: PCB net equals XML net (['/GND'])",
-    "D201: XML symbol pin set is present",
-    "D201: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "D201: footprint ID equals XML assignment",
-    "D201: value equals XML value",
-    "D201: XML and PCB exclude_from_bom attributes agree",
-    "D201: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "D201: hierarchical UUID path matches native schematic and XML",
-    "D201.1: XML pin has exactly one net, including intentional unconnected nets",
-    "D201.1: PCB net equals XML net (['/buck_6V/6V_SW'])",
-    "D201.2: XML pin has exactly one net, including intentional unconnected nets",
-    "D201.2: PCB net equals XML net (['/GND'])",
     "D301: XML symbol pin set is present",
     "D301: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "D301: footprint ID equals XML assignment",
     "D301: value equals XML value",
     "D301: XML and PCB exclude_from_bom attributes agree",
-    "D301: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "D301: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "D301: hierarchical UUID path matches native schematic and XML",
     "D301.1: XML pin has exactly one net, including intentional unconnected nets",
     "D301.1: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
@@ -312,7 +209,7 @@
     "D302: footprint ID equals XML assignment",
     "D302: value equals XML value",
     "D302: XML and PCB exclude_from_bom attributes agree",
-    "D302: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "D302: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "D302: hierarchical UUID path matches native schematic and XML",
     "D302.1: XML pin has exactly one net, including intentional unconnected nets",
     "D302.1: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
@@ -323,7 +220,7 @@
     "F1: footprint ID equals XML assignment",
     "F1: value equals XML value",
     "F1: XML and PCB exclude_from_bom attributes agree",
-    "F1: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F1: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F1: hierarchical UUID path matches native schematic and XML",
     "F1: unnumbered pad is a non-electrical NPTH mounting feature",
     "F1.1: XML pin has exactly one net, including intentional unconnected nets",
@@ -347,23 +244,10 @@
     "F101: footprint ID equals XML assignment",
     "F101: value equals XML value",
     "F101: XML and PCB exclude_from_bom attributes agree",
-    "F101: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F101: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F101: hierarchical UUID path matches native schematic and XML",
-    "F101: unnumbered pad is a non-electrical NPTH mounting feature",
     "F101.1: XML pin has exactly one net, including intentional unconnected nets",
     "F101.1: PCB net equals XML net (['/VSAFE'])",
-    "F101.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F101.1: PCB net equals XML net (['/VSAFE'])",
-    "F101.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F101.1: PCB net equals XML net (['/VSAFE'])",
-    "F101.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F101.1: PCB net equals XML net (['/VSAFE'])",
-    "F101.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F101.2: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
-    "F101.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F101.2: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
-    "F101.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F101.2: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
     "F101.2: XML pin has exactly one net, including intentional unconnected nets",
     "F101.2: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
     "F201: XML symbol pin set is present",
@@ -371,23 +255,10 @@
     "F201: footprint ID equals XML assignment",
     "F201: value equals XML value",
     "F201: XML and PCB exclude_from_bom attributes agree",
-    "F201: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F201: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F201: hierarchical UUID path matches native schematic and XML",
-    "F201: unnumbered pad is a non-electrical NPTH mounting feature",
     "F201.1: XML pin has exactly one net, including intentional unconnected nets",
     "F201.1: PCB net equals XML net (['/ACT_BUS'])",
-    "F201.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F201.1: PCB net equals XML net (['/ACT_BUS'])",
-    "F201.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F201.1: PCB net equals XML net (['/ACT_BUS'])",
-    "F201.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F201.1: PCB net equals XML net (['/ACT_BUS'])",
-    "F201.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F201.2: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
-    "F201.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F201.2: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
-    "F201.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F201.2: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
     "F201.2: XML pin has exactly one net, including intentional unconnected nets",
     "F201.2: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
     "F301: XML symbol pin set is present",
@@ -395,23 +266,10 @@
     "F301: footprint ID equals XML assignment",
     "F301: value equals XML value",
     "F301: XML and PCB exclude_from_bom attributes agree",
-    "F301: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F301: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F301: hierarchical UUID path matches native schematic and XML",
-    "F301: unnumbered pad is a non-electrical NPTH mounting feature",
     "F301.1: XML pin has exactly one net, including intentional unconnected nets",
     "F301.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
-    "F301.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F301.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
-    "F301.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F301.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
-    "F301.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F301.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
-    "F301.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F301.2: PCB net equals XML net (['/estop_and_actuator_bus/CTRL_FUSED'])",
-    "F301.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F301.2: PCB net equals XML net (['/estop_and_actuator_bus/CTRL_FUSED'])",
-    "F301.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F301.2: PCB net equals XML net (['/estop_and_actuator_bus/CTRL_FUSED'])",
     "F301.2: XML pin has exactly one net, including intentional unconnected nets",
     "F301.2: PCB net equals XML net (['/estop_and_actuator_bus/CTRL_FUSED'])",
     "F402: XML symbol pin set is present",
@@ -419,7 +277,7 @@
     "F402: footprint ID equals XML assignment",
     "F402: value equals XML value",
     "F402: XML and PCB exclude_from_bom attributes agree",
-    "F402: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F402: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F402: hierarchical UUID path matches native schematic and XML",
     "F402: unnumbered pad is a non-electrical NPTH mounting feature",
     "F402.1: XML pin has exactly one net, including intentional unconnected nets",
@@ -443,7 +301,7 @@
     "F403: footprint ID equals XML assignment",
     "F403: value equals XML value",
     "F403: XML and PCB exclude_from_bom attributes agree",
-    "F403: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F403: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F403: hierarchical UUID path matches native schematic and XML",
     "F403: unnumbered pad is a non-electrical NPTH mounting feature",
     "F403.1: XML pin has exactly one net, including intentional unconnected nets",
@@ -467,23 +325,10 @@
     "F501: footprint ID equals XML assignment",
     "F501: value equals XML value",
     "F501: XML and PCB exclude_from_bom attributes agree",
-    "F501: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F501: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F501: hierarchical UUID path matches native schematic and XML",
-    "F501: unnumbered pad is a non-electrical NPTH mounting feature",
     "F501.1: XML pin has exactly one net, including intentional unconnected nets",
     "F501.1: PCB net equals XML net (['/protection_ra8/+5V_RA8_PRE_FUSE'])",
-    "F501.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F501.1: PCB net equals XML net (['/protection_ra8/+5V_RA8_PRE_FUSE'])",
-    "F501.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F501.1: PCB net equals XML net (['/protection_ra8/+5V_RA8_PRE_FUSE'])",
-    "F501.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F501.1: PCB net equals XML net (['/protection_ra8/+5V_RA8_PRE_FUSE'])",
-    "F501.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F501.2: PCB net equals XML net (['/+5V_RA8'])",
-    "F501.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F501.2: PCB net equals XML net (['/+5V_RA8'])",
-    "F501.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F501.2: PCB net equals XML net (['/+5V_RA8'])",
     "F501.2: XML pin has exactly one net, including intentional unconnected nets",
     "F501.2: PCB net equals XML net (['/+5V_RA8'])",
     "F601: XML symbol pin set is present",
@@ -491,23 +336,10 @@
     "F601: footprint ID equals XML assignment",
     "F601: value equals XML value",
     "F601: XML and PCB exclude_from_bom attributes agree",
-    "F601: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "F601: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "F601: hierarchical UUID path matches native schematic and XML",
-    "F601: unnumbered pad is a non-electrical NPTH mounting feature",
     "F601.1: XML pin has exactly one net, including intentional unconnected nets",
     "F601.1: PCB net equals XML net (['/protection_servo/+6V_SERVO_PRE_FUSE'])",
-    "F601.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F601.1: PCB net equals XML net (['/protection_servo/+6V_SERVO_PRE_FUSE'])",
-    "F601.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F601.1: PCB net equals XML net (['/protection_servo/+6V_SERVO_PRE_FUSE'])",
-    "F601.1: XML pin has exactly one net, including intentional unconnected nets",
-    "F601.1: PCB net equals XML net (['/protection_servo/+6V_SERVO_PRE_FUSE'])",
-    "F601.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F601.2: PCB net equals XML net (['/+6V_SERVO'])",
-    "F601.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F601.2: PCB net equals XML net (['/+6V_SERVO'])",
-    "F601.2: XML pin has exactly one net, including intentional unconnected nets",
-    "F601.2: PCB net equals XML net (['/+6V_SERVO'])",
     "F601.2: XML pin has exactly one net, including intentional unconnected nets",
     "F601.2: PCB net equals XML net (['/+6V_SERVO'])",
     "J1: XML symbol pin set is present",
@@ -515,7 +347,7 @@
     "J1: footprint ID equals XML assignment",
     "J1: value equals XML value",
     "J1: XML and PCB exclude_from_bom attributes agree",
-    "J1: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J1: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J1: hierarchical UUID path matches native schematic and XML",
     "J1: unnumbered retaining slot is plated and has no assigned electrical net",
     "J1: retaining-slot drill and copper size match reviewed KiCad footprint",
@@ -526,12 +358,27 @@
     "J1.2: XML pin has exactly one net, including intentional unconnected nets",
     "J1.2: PCB net equals XML net (['/input_protection/BMS_PPLUS'])",
     "J1: exactly two official retaining slots at reviewed local coordinates",
+    "J101: XML symbol pin set is present",
+    "J101: numbered PCB pad set equals symbol pin set (['1', '2', '3', '4'])",
+    "J101: footprint ID equals XML assignment",
+    "J101: value equals XML value",
+    "J101: XML and PCB exclude_from_bom attributes agree",
+    "J101: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
+    "J101: hierarchical UUID path matches native schematic and XML",
+    "J101.1: XML pin has exactly one net, including intentional unconnected nets",
+    "J101.1: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
+    "J101.2: XML pin has exactly one net, including intentional unconnected nets",
+    "J101.2: PCB net equals XML net (['/GND'])",
+    "J101.3: XML pin has exactly one net, including intentional unconnected nets",
+    "J101.3: PCB net equals XML net (['/+5V_AUX_RAW'])",
+    "J101.4: XML pin has exactly one net, including intentional unconnected nets",
+    "J101.4: PCB net equals XML net (['/GND'])",
     "J11: XML symbol pin set is present",
     "J11: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "J11: footprint ID equals XML assignment",
     "J11: value equals XML value",
     "J11: XML and PCB exclude_from_bom attributes agree",
-    "J11: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J11: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J11: hierarchical UUID path matches native schematic and XML",
     "J11.1: XML pin has exactly one net, including intentional unconnected nets",
     "J11.1: PCB net equals XML net (['/+5V_RA8'])",
@@ -542,20 +389,38 @@
     "J2: footprint ID equals XML assignment",
     "J2: value equals XML value",
     "J2: XML and PCB exclude_from_bom attributes agree",
-    "J2: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J2: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J2: hierarchical UUID path matches native schematic and XML",
     "J2: unnumbered pad is a non-electrical NPTH mounting feature",
+    "J2: oblong 1.6 x 3.6 mm NPTH lacing slot",
     "J2: unnumbered pad is a non-electrical NPTH mounting feature",
+    "J2: oblong 1.6 x 3.6 mm NPTH lacing slot",
     "J2.1: XML pin has exactly one net, including intentional unconnected nets",
     "J2.1: PCB net equals XML net (['/input_protection/FUSED_BAT'])",
     "J2.2: XML pin has exactly one net, including intentional unconnected nets",
     "J2.2: PCB net equals XML net (['/input_protection/VIN'])",
+    "J2: correct pair of unplated wire-retention slots",
+    "J201: XML symbol pin set is present",
+    "J201: numbered PCB pad set equals symbol pin set (['1', '2', '3', '4'])",
+    "J201: footprint ID equals XML assignment",
+    "J201: value equals XML value",
+    "J201: XML and PCB exclude_from_bom attributes agree",
+    "J201: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
+    "J201: hierarchical UUID path matches native schematic and XML",
+    "J201.1: XML pin has exactly one net, including intentional unconnected nets",
+    "J201.1: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
+    "J201.2: XML pin has exactly one net, including intentional unconnected nets",
+    "J201.2: PCB net equals XML net (['/GND'])",
+    "J201.3: XML pin has exactly one net, including intentional unconnected nets",
+    "J201.3: PCB net equals XML net (['/+6V_SERVO_RAW'])",
+    "J201.4: XML pin has exactly one net, including intentional unconnected nets",
+    "J201.4: PCB net equals XML net (['/GND'])",
     "J3: XML symbol pin set is present",
     "J3: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "J3: footprint ID equals XML assignment",
     "J3: value equals XML value",
     "J3: XML and PCB exclude_from_bom attributes agree",
-    "J3: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J3: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J3: hierarchical UUID path matches native schematic and XML",
     "J3: unnumbered pad is a non-electrical NPTH mounting feature",
     "J3: unnumbered pad is a non-electrical NPTH mounting feature",
@@ -564,82 +429,57 @@
     "J3.2: XML pin has exactly one net, including intentional unconnected nets",
     "J3.2: PCB net equals XML net (['/GND'])",
     "J301: XML symbol pin set is present",
-    "J301: numbered PCB pad set equals symbol pin set (['1', '2'])",
+    "J301: numbered PCB pad set equals symbol pin set (['1', '10', '2', '3', '4', '5', '6', '7', '8', '9'])",
     "J301: footprint ID equals XML assignment",
     "J301: value equals XML value",
     "J301: XML and PCB exclude_from_bom attributes agree",
-    "J301: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J301: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J301: hierarchical UUID path matches native schematic and XML",
+    "J301: unnumbered pad is a non-electrical NPTH mounting feature",
+    "J301: unnumbered pad is a non-electrical NPTH mounting feature",
     "J301.1: XML pin has exactly one net, including intentional unconnected nets",
     "J301.1: PCB net equals XML net (['/estop_and_actuator_bus/CTRL_FUSED'])",
     "J301.2: XML pin has exactly one net, including intentional unconnected nets",
     "J301.2: PCB net equals XML net (['/estop_and_actuator_bus/E_STOP_OK'])",
-    "J302: XML symbol pin set is present",
-    "J302: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "J302: footprint ID equals XML assignment",
-    "J302: value equals XML value",
-    "J302: XML and PCB exclude_from_bom attributes agree",
-    "J302: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "J302: hierarchical UUID path matches native schematic and XML",
-    "J302.1: XML pin has exactly one net, including intentional unconnected nets",
-    "J302.1: PCB net equals XML net (['/estop_and_actuator_bus/E_STOP_OK'])",
-    "J302.2: XML pin has exactly one net, including intentional unconnected nets",
-    "J302.2: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
+    "J301.3: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.3: PCB net equals XML net (['/estop_and_actuator_bus/E_STOP_OK'])",
+    "J301.4: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.4: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
+    "J301.5: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.5: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
+    "J301.6: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.6: PCB net equals XML net (['/estop_and_actuator_bus/E_STOP_OK'])",
+    "J301.7: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.7: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
+    "J301.8: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.8: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
+    "J301.9: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.9: PCB net equals XML net (['/GND'])",
+    "J301.10: XML pin has exactly one net, including intentional unconnected nets",
+    "J301.10: PCB net equals XML net (['/GND'])",
     "J303: XML symbol pin set is present",
     "J303: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "J303: footprint ID equals XML assignment",
     "J303: value equals XML value",
     "J303: XML and PCB exclude_from_bom attributes agree",
-    "J303: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J303: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J303: hierarchical UUID path matches native schematic and XML",
     "J303: unnumbered pad is a non-electrical NPTH mounting feature",
+    "J303: oblong 1.6 x 3.6 mm NPTH lacing slot",
     "J303: unnumbered pad is a non-electrical NPTH mounting feature",
+    "J303: oblong 1.6 x 3.6 mm NPTH lacing slot",
     "J303.1: XML pin has exactly one net, including intentional unconnected nets",
     "J303.1: PCB net equals XML net (['/VSAFE'])",
     "J303.2: XML pin has exactly one net, including intentional unconnected nets",
     "J303.2: PCB net equals XML net (['/ACT_BUS'])",
-    "J304: XML symbol pin set is present",
-    "J304: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "J304: footprint ID equals XML assignment",
-    "J304: value equals XML value",
-    "J304: XML and PCB exclude_from_bom attributes agree",
-    "J304: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "J304: hierarchical UUID path matches native schematic and XML",
-    "J304.1: XML pin has exactly one net, including intentional unconnected nets",
-    "J304.1: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
-    "J304.2: XML pin has exactly one net, including intentional unconnected nets",
-    "J304.2: PCB net equals XML net (['/GND'])",
-    "J305: XML symbol pin set is present",
-    "J305: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "J305: footprint ID equals XML assignment",
-    "J305: value equals XML value",
-    "J305: XML and PCB exclude_from_bom attributes agree",
-    "J305: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "J305: hierarchical UUID path matches native schematic and XML",
-    "J305.1: XML pin has exactly one net, including intentional unconnected nets",
-    "J305.1: PCB net equals XML net (['/estop_and_actuator_bus/E_STOP_OK'])",
-    "J305.2: XML pin has exactly one net, including intentional unconnected nets",
-    "J305.2: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
-    "J306: XML symbol pin set is present",
-    "J306: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "J306: footprint ID equals XML assignment",
-    "J306: value equals XML value",
-    "J306: XML and PCB exclude_from_bom attributes agree",
-    "J306: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "J306: hierarchical UUID path matches native schematic and XML",
-    "J306.1: XML pin has exactly one net, including intentional unconnected nets",
-    "J306.1: PCB net equals XML net (['/estop_and_actuator_bus/RUN_COIL'])",
-    "J306.2: XML pin has exactly one net, including intentional unconnected nets",
-    "J306.2: PCB net equals XML net (['/GND'])",
+    "J303: correct pair of unplated wire-retention slots",
     "J4: XML symbol pin set is present",
     "J4: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "J4: footprint ID equals XML assignment",
     "J4: value equals XML value",
     "J4: XML and PCB exclude_from_bom attributes agree",
-    "J4: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J4: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J4: hierarchical UUID path matches native schematic and XML",
-    "J4: unnumbered pad is a non-electrical NPTH mounting feature",
-    "J4: unnumbered pad is a non-electrical NPTH mounting feature",
     "J4.1: XML pin has exactly one net, including intentional unconnected nets",
     "J4.1: PCB net equals XML net (['/battery_voltage_branches/PI_3S'])",
     "J4.2: XML pin has exactly one net, including intentional unconnected nets",
@@ -649,40 +489,18 @@
     "J7: footprint ID equals XML assignment",
     "J7: value equals XML value",
     "J7: XML and PCB exclude_from_bom attributes agree",
-    "J7: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "J7: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "J7: hierarchical UUID path matches native schematic and XML",
     "J7.1: XML pin has exactly one net, including intentional unconnected nets",
     "J7.1: PCB net equals XML net (['/+6V_SERVO'])",
     "J7.2: XML pin has exactly one net, including intentional unconnected nets",
     "J7.2: PCB net equals XML net (['/GND'])",
-    "L101: XML symbol pin set is present",
-    "L101: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "L101: footprint ID equals XML assignment",
-    "L101: value equals XML value",
-    "L101: XML and PCB exclude_from_bom attributes agree",
-    "L101: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "L101: hierarchical UUID path matches native schematic and XML",
-    "L101.1: XML pin has exactly one net, including intentional unconnected nets",
-    "L101.1: PCB net equals XML net (['/buck_5V/5V_SW'])",
-    "L101.2: XML pin has exactly one net, including intentional unconnected nets",
-    "L101.2: PCB net equals XML net (['/+5V_AUX_RAW'])",
-    "L201: XML symbol pin set is present",
-    "L201: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "L201: footprint ID equals XML assignment",
-    "L201: value equals XML value",
-    "L201: XML and PCB exclude_from_bom attributes agree",
-    "L201: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "L201: hierarchical UUID path matches native schematic and XML",
-    "L201.1: XML pin has exactly one net, including intentional unconnected nets",
-    "L201.1: PCB net equals XML net (['/buck_6V/6V_SW'])",
-    "L201.2: XML pin has exactly one net, including intentional unconnected nets",
-    "L201.2: PCB net equals XML net (['/+6V_SERVO_RAW'])",
     "Q1: XML symbol pin set is present",
     "Q1: numbered PCB pad set equals symbol pin set (['1', '2', '3'])",
     "Q1: footprint ID equals XML assignment",
     "Q1: value equals XML value",
     "Q1: XML and PCB exclude_from_bom attributes agree",
-    "Q1: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "Q1: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "Q1: hierarchical UUID path matches native schematic and XML",
     "Q1.1: XML pin has exactly one net, including intentional unconnected nets",
     "Q1.1: PCB net equals XML net (['/input_protection/REV_GATE'])",
@@ -695,7 +513,7 @@
     "Q501: footprint ID equals XML assignment",
     "Q501: value equals XML value",
     "Q501: XML and PCB exclude_from_bom attributes agree",
-    "Q501: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "Q501: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "Q501: hierarchical UUID path matches native schematic and XML",
     "Q501.1: XML pin has exactly one net, including intentional unconnected nets",
     "Q501.1: PCB net equals XML net (['/protection_ra8/RA8_GATE'])",
@@ -708,7 +526,7 @@
     "Q601: footprint ID equals XML assignment",
     "Q601: value equals XML value",
     "Q601: XML and PCB exclude_from_bom attributes agree",
-    "Q601: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "Q601: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "Q601: hierarchical UUID path matches native schematic and XML",
     "Q601.1: XML pin has exactly one net, including intentional unconnected nets",
     "Q601.1: PCB net equals XML net (['/protection_servo/SERVO_GATE'])",
@@ -716,56 +534,12 @@
     "Q601.2: PCB net equals XML net (['/protection_servo/SERVO_SENSE'])",
     "Q601.3: XML pin has exactly one net, including intentional unconnected nets",
     "Q601.3: PCB net equals XML net (['/protection_servo/+6V_SERVO_PRE_FUSE'])",
-    "R101: XML symbol pin set is present",
-    "R101: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "R101: footprint ID equals XML assignment",
-    "R101: value equals XML value",
-    "R101: XML and PCB exclude_from_bom attributes agree",
-    "R101: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "R101: hierarchical UUID path matches native schematic and XML",
-    "R101.1: XML pin has exactly one net, including intentional unconnected nets",
-    "R101.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
-    "R101.2: XML pin has exactly one net, including intentional unconnected nets",
-    "R101.2: PCB net equals XML net (['/buck_5V/5V_FB'])",
-    "R102: XML symbol pin set is present",
-    "R102: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "R102: footprint ID equals XML assignment",
-    "R102: value equals XML value",
-    "R102: XML and PCB exclude_from_bom attributes agree",
-    "R102: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "R102: hierarchical UUID path matches native schematic and XML",
-    "R102.1: XML pin has exactly one net, including intentional unconnected nets",
-    "R102.1: PCB net equals XML net (['/buck_5V/5V_FB'])",
-    "R102.2: XML pin has exactly one net, including intentional unconnected nets",
-    "R102.2: PCB net equals XML net (['/GND'])",
-    "R201: XML symbol pin set is present",
-    "R201: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "R201: footprint ID equals XML assignment",
-    "R201: value equals XML value",
-    "R201: XML and PCB exclude_from_bom attributes agree",
-    "R201: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "R201: hierarchical UUID path matches native schematic and XML",
-    "R201.1: XML pin has exactly one net, including intentional unconnected nets",
-    "R201.1: PCB net equals XML net (['/+6V_SERVO_RAW'])",
-    "R201.2: XML pin has exactly one net, including intentional unconnected nets",
-    "R201.2: PCB net equals XML net (['/buck_6V/6V_FB'])",
-    "R202: XML symbol pin set is present",
-    "R202: numbered PCB pad set equals symbol pin set (['1', '2'])",
-    "R202: footprint ID equals XML assignment",
-    "R202: value equals XML value",
-    "R202: XML and PCB exclude_from_bom attributes agree",
-    "R202: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "R202: hierarchical UUID path matches native schematic and XML",
-    "R202.1: XML pin has exactly one net, including intentional unconnected nets",
-    "R202.1: PCB net equals XML net (['/buck_6V/6V_FB'])",
-    "R202.2: XML pin has exactly one net, including intentional unconnected nets",
-    "R202.2: PCB net equals XML net (['/GND'])",
     "R501: XML symbol pin set is present",
     "R501: numbered PCB pad set equals symbol pin set (['1', '2'])",
     "R501: footprint ID equals XML assignment",
     "R501: value equals XML value",
     "R501: XML and PCB exclude_from_bom attributes agree",
-    "R501: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R501: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R501: hierarchical UUID path matches native schematic and XML",
     "R501.1: XML pin has exactly one net, including intentional unconnected nets",
     "R501.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
@@ -776,7 +550,7 @@
     "R502: footprint ID equals XML assignment",
     "R502: value equals XML value",
     "R502: XML and PCB exclude_from_bom attributes agree",
-    "R502: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R502: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R502: hierarchical UUID path matches native schematic and XML",
     "R502.1: XML pin has exactly one net, including intentional unconnected nets",
     "R502.1: PCB net equals XML net (['/protection_ra8/RA8_GATE_DRIVE'])",
@@ -787,7 +561,7 @@
     "R503: footprint ID equals XML assignment",
     "R503: value equals XML value",
     "R503: XML and PCB exclude_from_bom attributes agree",
-    "R503: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R503: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R503: hierarchical UUID path matches native schematic and XML",
     "R503.1: XML pin has exactly one net, including intentional unconnected nets",
     "R503.1: PCB net equals XML net (['/protection_ra8/RA8_GATE_DRIVE'])",
@@ -798,7 +572,7 @@
     "R504: footprint ID equals XML assignment",
     "R504: value equals XML value",
     "R504: XML and PCB exclude_from_bom attributes agree",
-    "R504: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R504: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R504: hierarchical UUID path matches native schematic and XML",
     "R504.1: XML pin has exactly one net, including intentional unconnected nets",
     "R504.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
@@ -809,7 +583,7 @@
     "R505: footprint ID equals XML assignment",
     "R505: value equals XML value",
     "R505: XML and PCB exclude_from_bom attributes agree",
-    "R505: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R505: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R505: hierarchical UUID path matches native schematic and XML",
     "R505.1: XML pin has exactly one net, including intentional unconnected nets",
     "R505.1: PCB net equals XML net (['/protection_ra8/RA8_ON'])",
@@ -820,7 +594,7 @@
     "R601: footprint ID equals XML assignment",
     "R601: value equals XML value",
     "R601: XML and PCB exclude_from_bom attributes agree",
-    "R601: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R601: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R601: hierarchical UUID path matches native schematic and XML",
     "R601.1: XML pin has exactly one net, including intentional unconnected nets",
     "R601.1: PCB net equals XML net (['/+6V_SERVO_RAW'])",
@@ -831,7 +605,7 @@
     "R602: footprint ID equals XML assignment",
     "R602: value equals XML value",
     "R602: XML and PCB exclude_from_bom attributes agree",
-    "R602: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R602: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R602: hierarchical UUID path matches native schematic and XML",
     "R602.1: XML pin has exactly one net, including intentional unconnected nets",
     "R602.1: PCB net equals XML net (['/protection_servo/SERVO_GATE_DRIVE'])",
@@ -842,7 +616,7 @@
     "R603: footprint ID equals XML assignment",
     "R603: value equals XML value",
     "R603: XML and PCB exclude_from_bom attributes agree",
-    "R603: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R603: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R603: hierarchical UUID path matches native schematic and XML",
     "R603.1: XML pin has exactly one net, including intentional unconnected nets",
     "R603.1: PCB net equals XML net (['/protection_servo/SERVO_GATE_DRIVE'])",
@@ -853,7 +627,7 @@
     "R604: footprint ID equals XML assignment",
     "R604: value equals XML value",
     "R604: XML and PCB exclude_from_bom attributes agree",
-    "R604: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R604: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R604: hierarchical UUID path matches native schematic and XML",
     "R604.1: XML pin has exactly one net, including intentional unconnected nets",
     "R604.1: PCB net equals XML net (['/+6V_SERVO_RAW'])",
@@ -864,7 +638,7 @@
     "R605: footprint ID equals XML assignment",
     "R605: value equals XML value",
     "R605: XML and PCB exclude_from_bom attributes agree",
-    "R605: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "R605: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "R605: hierarchical UUID path matches native schematic and XML",
     "R605.1: XML pin has exactly one net, including intentional unconnected nets",
     "R605.1: PCB net equals XML net (['/protection_servo/SERVO_ON'])",
@@ -875,7 +649,7 @@
     "SW501: footprint ID equals XML assignment",
     "SW501: value equals XML value",
     "SW501: XML and PCB exclude_from_bom attributes agree",
-    "SW501: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "SW501: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "SW501: hierarchical UUID path matches native schematic and XML",
     "SW501.1: XML pin has exactly one net, including intentional unconnected nets",
     "SW501.1: PCB net equals XML net (['/protection_ra8/RA8_ON'])",
@@ -890,7 +664,7 @@
     "SW601: footprint ID equals XML assignment",
     "SW601: value equals XML value",
     "SW601: XML and PCB exclude_from_bom attributes agree",
-    "SW601: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "SW601: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "SW601: hierarchical UUID path matches native schematic and XML",
     "SW601.1: XML pin has exactly one net, including intentional unconnected nets",
     "SW601.1: PCB net equals XML net (['/protection_servo/SERVO_ON'])",
@@ -905,7 +679,7 @@
     "TP101: footprint ID equals XML assignment",
     "TP101: value equals XML value",
     "TP101: XML and PCB exclude_from_bom attributes agree",
-    "TP101: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP101: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP101: hierarchical UUID path matches native schematic and XML",
     "TP101.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP101.1: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
@@ -914,7 +688,7 @@
     "TP102: footprint ID equals XML assignment",
     "TP102: value equals XML value",
     "TP102: XML and PCB exclude_from_bom attributes agree",
-    "TP102: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP102: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP102: hierarchical UUID path matches native schematic and XML",
     "TP102.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP102.1: PCB net equals XML net (['/+5V_AUX_RAW'])",
@@ -923,7 +697,7 @@
     "TP103: footprint ID equals XML assignment",
     "TP103: value equals XML value",
     "TP103: XML and PCB exclude_from_bom attributes agree",
-    "TP103: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP103: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP103: hierarchical UUID path matches native schematic and XML",
     "TP103.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP103.1: PCB net equals XML net (['/GND'])",
@@ -932,7 +706,7 @@
     "TP201: footprint ID equals XML assignment",
     "TP201: value equals XML value",
     "TP201: XML and PCB exclude_from_bom attributes agree",
-    "TP201: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP201: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP201: hierarchical UUID path matches native schematic and XML",
     "TP201.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP201.1: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
@@ -941,7 +715,7 @@
     "TP202: footprint ID equals XML assignment",
     "TP202: value equals XML value",
     "TP202: XML and PCB exclude_from_bom attributes agree",
-    "TP202: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP202: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP202: hierarchical UUID path matches native schematic and XML",
     "TP202.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP202.1: PCB net equals XML net (['/+6V_SERVO_RAW'])",
@@ -950,7 +724,7 @@
     "TP203: footprint ID equals XML assignment",
     "TP203: value equals XML value",
     "TP203: XML and PCB exclude_from_bom attributes agree",
-    "TP203: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP203: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP203: hierarchical UUID path matches native schematic and XML",
     "TP203.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP203.1: PCB net equals XML net (['/GND'])",
@@ -959,7 +733,7 @@
     "TP501: footprint ID equals XML assignment",
     "TP501: value equals XML value",
     "TP501: XML and PCB exclude_from_bom attributes agree",
-    "TP501: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP501: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP501: hierarchical UUID path matches native schematic and XML",
     "TP501.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP501.1: PCB net equals XML net (['/+5V_RA8'])",
@@ -968,7 +742,7 @@
     "TP502: footprint ID equals XML assignment",
     "TP502: value equals XML value",
     "TP502: XML and PCB exclude_from_bom attributes agree",
-    "TP502: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP502: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP502: hierarchical UUID path matches native schematic and XML",
     "TP502.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP502.1: PCB net equals XML net (['/GND'])",
@@ -977,7 +751,7 @@
     "TP601: footprint ID equals XML assignment",
     "TP601: value equals XML value",
     "TP601: XML and PCB exclude_from_bom attributes agree",
-    "TP601: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP601: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP601: hierarchical UUID path matches native schematic and XML",
     "TP601.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP601.1: PCB net equals XML net (['/+6V_SERVO'])",
@@ -986,7 +760,7 @@
     "TP602: footprint ID equals XML assignment",
     "TP602: value equals XML value",
     "TP602: XML and PCB exclude_from_bom attributes agree",
-    "TP602: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "TP602: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "TP602: hierarchical UUID path matches native schematic and XML",
     "TP602.1: XML pin has exactly one net, including intentional unconnected nets",
     "TP602.1: PCB net equals XML net (['/GND'])",
@@ -995,7 +769,7 @@
     "U1: footprint ID equals XML assignment",
     "U1: value equals XML value",
     "U1: XML and PCB exclude_from_bom attributes agree",
-    "U1: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "U1: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "U1: hierarchical UUID path matches native schematic and XML",
     "U1.1: XML pin has exactly one net, including intentional unconnected nets",
     "U1.1: PCB net equals XML net (['/input_protection/VIN'])",
@@ -1013,54 +787,12 @@
     "U1.7: PCB net equals XML net (['unconnected-(U1-NC-Pad7)'])",
     "U1.8: XML pin has exactly one net, including intentional unconnected nets",
     "U1.8: PCB net equals XML net (['unconnected-(U1-NC-Pad8)'])",
-    "U101: XML symbol pin set is present",
-    "U101: numbered PCB pad set equals symbol pin set (['1', '2', '3', '4', '5', '6', '7'])",
-    "U101: footprint ID equals XML assignment",
-    "U101: value equals XML value",
-    "U101: XML and PCB exclude_from_bom attributes agree",
-    "U101: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "U101: hierarchical UUID path matches native schematic and XML",
-    "U101.1: XML pin has exactly one net, including intentional unconnected nets",
-    "U101.1: PCB net equals XML net (['/buck_5V/5V_SW'])",
-    "U101.2: XML pin has exactly one net, including intentional unconnected nets",
-    "U101.2: PCB net equals XML net (['/buck_5V/5V_VIN_FUSED'])",
-    "U101.3: XML pin has exactly one net, including intentional unconnected nets",
-    "U101.3: PCB net equals XML net (['/buck_5V/5V_CB'])",
-    "U101.4: XML pin has exactly one net, including intentional unconnected nets",
-    "U101.4: PCB net equals XML net (['/GND'])",
-    "U101.5: XML pin has exactly one net, including intentional unconnected nets",
-    "U101.5: PCB net equals XML net (['unconnected-(U101-NC-Pad5)'])",
-    "U101.6: XML pin has exactly one net, including intentional unconnected nets",
-    "U101.6: PCB net equals XML net (['/buck_5V/5V_FB'])",
-    "U101.7: XML pin has exactly one net, including intentional unconnected nets",
-    "U101.7: PCB net equals XML net (['unconnected-(U101-ON_OFF-Pad7)'])",
-    "U201: XML symbol pin set is present",
-    "U201: numbered PCB pad set equals symbol pin set (['1', '2', '3', '4', '5', '6', '7'])",
-    "U201: footprint ID equals XML assignment",
-    "U201: value equals XML value",
-    "U201: XML and PCB exclude_from_bom attributes agree",
-    "U201: only the ten bare test pads are excluded from the circuit purchasing BOM",
-    "U201: hierarchical UUID path matches native schematic and XML",
-    "U201.1: XML pin has exactly one net, including intentional unconnected nets",
-    "U201.1: PCB net equals XML net (['/buck_6V/6V_SW'])",
-    "U201.2: XML pin has exactly one net, including intentional unconnected nets",
-    "U201.2: PCB net equals XML net (['/buck_6V/6V_VIN_FUSED'])",
-    "U201.3: XML pin has exactly one net, including intentional unconnected nets",
-    "U201.3: PCB net equals XML net (['/buck_6V/6V_CB'])",
-    "U201.4: XML pin has exactly one net, including intentional unconnected nets",
-    "U201.4: PCB net equals XML net (['/GND'])",
-    "U201.5: XML pin has exactly one net, including intentional unconnected nets",
-    "U201.5: PCB net equals XML net (['unconnected-(U201-NC-Pad5)'])",
-    "U201.6: XML pin has exactly one net, including intentional unconnected nets",
-    "U201.6: PCB net equals XML net (['/buck_6V/6V_FB'])",
-    "U201.7: XML pin has exactly one net, including intentional unconnected nets",
-    "U201.7: PCB net equals XML net (['unconnected-(U201-ON_OFF-Pad7)'])",
     "U501: XML symbol pin set is present",
     "U501: numbered PCB pad set equals symbol pin set (['1', '2', '3', '4', '5', '6'])",
     "U501: footprint ID equals XML assignment",
     "U501: value equals XML value",
     "U501: XML and PCB exclude_from_bom attributes agree",
-    "U501: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "U501: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "U501: hierarchical UUID path matches native schematic and XML",
     "U501.1: XML pin has exactly one net, including intentional unconnected nets",
     "U501.1: PCB net equals XML net (['/protection_ra8/RA8_TIMER'])",
@@ -1079,7 +811,7 @@
     "U601: footprint ID equals XML assignment",
     "U601: value equals XML value",
     "U601: XML and PCB exclude_from_bom attributes agree",
-    "U601: only the ten bare test pads are excluded from the circuit purchasing BOM",
+    "U601: only bare test pads and four direct-wire ports are excluded from the circuit purchasing BOM",
     "U601: hierarchical UUID path matches native schematic and XML",
     "U601.1: XML pin has exactly one net, including intentional unconnected nets",
     "U601.1: PCB net equals XML net (['/protection_servo/SERVO_TIMER'])",
@@ -1109,26 +841,17 @@
     "H4: one mechanical mounting hole",
     "H4: mounting hole is NPTH with no electrical net",
     "H4: mounting-hole diameter is 3.2 mm",
+    "Four M3 holes are 4.5 mm from adjacent board edges on the 90 mm square pattern",
     "C101: polarized capacitor symbol",
     "C101.1: independent expected XML polarity net /buck_5V/5V_VIN_FUSED",
     "C101.1: independent expected PCB polarity net /buck_5V/5V_VIN_FUSED",
     "C101.2: independent expected XML polarity net /GND",
     "C101.2: independent expected PCB polarity net /GND",
-    "C102: polarized capacitor symbol",
-    "C102.1: independent expected XML polarity net /buck_5V/5V_VIN_FUSED",
-    "C102.1: independent expected PCB polarity net /buck_5V/5V_VIN_FUSED",
-    "C102.2: independent expected XML polarity net /GND",
-    "C102.2: independent expected PCB polarity net /GND",
     "C201: polarized capacitor symbol",
     "C201.1: independent expected XML polarity net /buck_6V/6V_VIN_FUSED",
     "C201.1: independent expected PCB polarity net /buck_6V/6V_VIN_FUSED",
     "C201.2: independent expected XML polarity net /GND",
     "C201.2: independent expected PCB polarity net /GND",
-    "C202: polarized capacitor symbol",
-    "C202.1: independent expected XML polarity net /buck_6V/6V_VIN_FUSED",
-    "C202.1: independent expected PCB polarity net /buck_6V/6V_VIN_FUSED",
-    "C202.2: independent expected XML polarity net /GND",
-    "C202.2: independent expected PCB polarity net /GND",
     "C105: polarized capacitor symbol",
     "C105.1: independent expected XML polarity net /+5V_AUX_RAW",
     "C105.1: independent expected PCB polarity net /+5V_AUX_RAW",
@@ -1154,119 +877,182 @@
     "J1.2: independent expected XML polarity net /input_protection/BMS_PPLUS",
     "J1.2: independent expected PCB polarity net /input_protection/BMS_PPLUS",
     "J1: reviewed XT60PW-M footprint, pin 1 negative / pin 2 positive",
-    "U101: reviewed project-specific footprint ID",
-    "U101.1: plated through-hole pad",
-    "U101.1: approved nominal drill 1.2 mm",
-    "U101.1: original copper pad size retained",
-    "U101.1: original local pad position retained",
-    "U101.2: plated through-hole pad",
-    "U101.2: approved nominal drill 1.2 mm",
-    "U101.2: original copper pad size retained",
-    "U101.2: original local pad position retained",
-    "U101.3: plated through-hole pad",
-    "U101.3: approved nominal drill 1.2 mm",
-    "U101.3: original copper pad size retained",
-    "U101.3: original local pad position retained",
-    "U101.4: plated through-hole pad",
-    "U101.4: approved nominal drill 1.2 mm",
-    "U101.4: original copper pad size retained",
-    "U101.4: original local pad position retained",
-    "U101.5: plated through-hole pad",
-    "U101.5: approved nominal drill 1.2 mm",
-    "U101.5: original copper pad size retained",
-    "U101.5: original local pad position retained",
-    "U101.6: plated through-hole pad",
-    "U101.6: approved nominal drill 1.2 mm",
-    "U101.6: original copper pad size retained",
-    "U101.6: original local pad position retained",
-    "U101.7: plated through-hole pad",
-    "U101.7: approved nominal drill 1.2 mm",
-    "U101.7: original copper pad size retained",
-    "U101.7: original local pad position retained",
-    "U201: reviewed project-specific footprint ID",
-    "U201.1: plated through-hole pad",
-    "U201.1: approved nominal drill 1.2 mm",
-    "U201.1: original copper pad size retained",
-    "U201.1: original local pad position retained",
-    "U201.2: plated through-hole pad",
-    "U201.2: approved nominal drill 1.2 mm",
-    "U201.2: original copper pad size retained",
-    "U201.2: original local pad position retained",
-    "U201.3: plated through-hole pad",
-    "U201.3: approved nominal drill 1.2 mm",
-    "U201.3: original copper pad size retained",
-    "U201.3: original local pad position retained",
-    "U201.4: plated through-hole pad",
-    "U201.4: approved nominal drill 1.2 mm",
-    "U201.4: original copper pad size retained",
-    "U201.4: original local pad position retained",
-    "U201.5: plated through-hole pad",
-    "U201.5: approved nominal drill 1.2 mm",
-    "U201.5: original copper pad size retained",
-    "U201.5: original local pad position retained",
-    "U201.6: plated through-hole pad",
-    "U201.6: approved nominal drill 1.2 mm",
-    "U201.6: original copper pad size retained",
-    "U201.6: original local pad position retained",
-    "U201.7: plated through-hole pad",
-    "U201.7: approved nominal drill 1.2 mm",
-    "U201.7: original copper pad size retained",
-    "U201.7: original local pad position retained",
-    "D101: reviewed project-specific footprint ID",
-    "D101.1: plated through-hole pad",
-    "D101.1: approved nominal drill 1.3 mm",
-    "D101.1: original copper pad size retained",
-    "D101.1: original local pad position retained",
-    "D101.2: plated through-hole pad",
-    "D101.2: approved nominal drill 1.3 mm",
-    "D101.2: original copper pad size retained",
-    "D101.2: original local pad position retained",
-    "D201: reviewed project-specific footprint ID",
-    "D201.1: plated through-hole pad",
-    "D201.1: approved nominal drill 1.3 mm",
-    "D201.1: original copper pad size retained",
-    "D201.1: original local pad position retained",
-    "D201.2: plated through-hole pad",
-    "D201.2: approved nominal drill 1.3 mm",
-    "D201.2: original copper pad size retained",
-    "D201.2: original local pad position retained",
+    "J2.1: independent expected XML polarity net /input_protection/FUSED_BAT",
+    "J2.1: independent expected PCB polarity net /input_protection/FUSED_BAT",
+    "J2.2: independent expected XML polarity net /input_protection/VIN",
+    "J2.2: independent expected PCB polarity net /input_protection/VIN",
+    "J3.1: independent expected XML polarity net /battery_voltage_branches/MOTOR_3S",
+    "J3.1: independent expected PCB polarity net /battery_voltage_branches/MOTOR_3S",
+    "J3.2: independent expected XML polarity net /GND",
+    "J3.2: independent expected PCB polarity net /GND",
+    "J4.1: independent expected XML polarity net /battery_voltage_branches/PI_3S",
+    "J4.1: independent expected PCB polarity net /battery_voltage_branches/PI_3S",
+    "J4.2: independent expected XML polarity net /GND",
+    "J4.2: independent expected PCB polarity net /GND",
+    "J7.1: independent expected XML polarity net /+6V_SERVO",
+    "J7.1: independent expected PCB polarity net /+6V_SERVO",
+    "J7.2: independent expected XML polarity net /GND",
+    "J7.2: independent expected PCB polarity net /GND",
+    "J11.1: independent expected XML polarity net /+5V_RA8",
+    "J11.1: independent expected PCB polarity net /+5V_RA8",
+    "J11.2: independent expected XML polarity net /GND",
+    "J11.2: independent expected PCB polarity net /GND",
+    "J101.1: independent expected XML polarity net /buck_5V/5V_VIN_FUSED",
+    "J101.1: independent expected PCB polarity net /buck_5V/5V_VIN_FUSED",
+    "J101.2: independent expected XML polarity net /GND",
+    "J101.2: independent expected PCB polarity net /GND",
+    "J101.3: independent expected XML polarity net /+5V_AUX_RAW",
+    "J101.3: independent expected PCB polarity net /+5V_AUX_RAW",
+    "J101.4: independent expected XML polarity net /GND",
+    "J101.4: independent expected PCB polarity net /GND",
+    "J201.1: independent expected XML polarity net /buck_6V/6V_VIN_FUSED",
+    "J201.1: independent expected PCB polarity net /buck_6V/6V_VIN_FUSED",
+    "J201.2: independent expected XML polarity net /GND",
+    "J201.2: independent expected PCB polarity net /GND",
+    "J201.3: independent expected XML polarity net /+6V_SERVO_RAW",
+    "J201.3: independent expected PCB polarity net /+6V_SERVO_RAW",
+    "J201.4: independent expected XML polarity net /GND",
+    "J201.4: independent expected PCB polarity net /GND",
+    "J301.1: independent expected XML polarity net /estop_and_actuator_bus/CTRL_FUSED",
+    "J301.1: independent expected PCB polarity net /estop_and_actuator_bus/CTRL_FUSED",
+    "J301.2: independent expected XML polarity net /estop_and_actuator_bus/E_STOP_OK",
+    "J301.2: independent expected PCB polarity net /estop_and_actuator_bus/E_STOP_OK",
+    "J301.3: independent expected XML polarity net /estop_and_actuator_bus/E_STOP_OK",
+    "J301.3: independent expected PCB polarity net /estop_and_actuator_bus/E_STOP_OK",
+    "J301.4: independent expected XML polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.4: independent expected PCB polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.5: independent expected XML polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.5: independent expected PCB polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.6: independent expected XML polarity net /estop_and_actuator_bus/E_STOP_OK",
+    "J301.6: independent expected PCB polarity net /estop_and_actuator_bus/E_STOP_OK",
+    "J301.7: independent expected XML polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.7: independent expected PCB polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.8: independent expected XML polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.8: independent expected PCB polarity net /estop_and_actuator_bus/RUN_COIL",
+    "J301.9: independent expected XML polarity net /GND",
+    "J301.9: independent expected PCB polarity net /GND",
+    "J301.10: independent expected XML polarity net /GND",
+    "J301.10: independent expected PCB polarity net /GND",
+    "J303.1: independent expected XML polarity net /VSAFE",
+    "J303.1: independent expected PCB polarity net /VSAFE",
+    "J303.2: independent expected XML polarity net /ACT_BUS",
+    "J303.2: independent expected PCB polarity net /ACT_BUS",
+    "J3: distinct reviewed connector footprint Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical",
+    "J4: distinct reviewed connector footprint PickupPowerDraft:XT30UPB-F_Pin1Positive",
+    "J7: distinct reviewed connector footprint Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical",
+    "J11: distinct reviewed connector footprint Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical",
+    "J301: distinct reviewed connector footprint Connector_Molex:Molex_Micro-Fit_3.0_43045-1012_2x05_P3.00mm_Vertical",
+    "F101: reviewed NANO2 package",
+    "F201: reviewed NANO2 package",
+    "F301: reviewed NANO2 package",
+    "F501: reviewed NANO2 package",
+    "F601: reviewed NANO2 package",
+    "J2: reviewed project-specific footprint ID",
+    "J2: one plated hole per numbered location",
+    "J2.1: plated through-hole pad",
+    "J2.1: reviewed nominal drill 3.0 mm",
+    "J2.1: original copper pad size retained",
+    "J2.1: original local pad position retained",
+    "J2.2: plated through-hole pad",
+    "J2.2: reviewed nominal drill 3.0 mm",
+    "J2.2: original copper pad size retained",
+    "J2.2: original local pad position retained",
+    "J303: reviewed project-specific footprint ID",
+    "J303: one plated hole per numbered location",
+    "J303.1: plated through-hole pad",
+    "J303.1: reviewed nominal drill 3.0 mm",
+    "J303.1: original copper pad size retained",
+    "J303.1: original local pad position retained",
+    "J303.2: plated through-hole pad",
+    "J303.2: reviewed nominal drill 3.0 mm",
+    "J303.2: original copper pad size retained",
+    "J303.2: original local pad position retained",
+    "J101: reviewed project-specific footprint ID",
+    "J101: one plated hole per numbered location",
+    "J101.1: plated through-hole pad",
+    "J101.1: reviewed nominal drill 1.8 mm",
+    "J101.1: original copper pad size retained",
+    "J101.1: original local pad position retained",
+    "J101.2: plated through-hole pad",
+    "J101.2: reviewed nominal drill 1.8 mm",
+    "J101.2: original copper pad size retained",
+    "J101.2: original local pad position retained",
+    "J101.3: plated through-hole pad",
+    "J101.3: reviewed nominal drill 1.8 mm",
+    "J101.3: original copper pad size retained",
+    "J101.3: original local pad position retained",
+    "J101.4: plated through-hole pad",
+    "J101.4: reviewed nominal drill 1.8 mm",
+    "J101.4: original copper pad size retained",
+    "J101.4: original local pad position retained",
+    "J201: reviewed project-specific footprint ID",
+    "J201: one plated hole per numbered location",
+    "J201.1: plated through-hole pad",
+    "J201.1: reviewed nominal drill 1.8 mm",
+    "J201.1: original copper pad size retained",
+    "J201.1: original local pad position retained",
+    "J201.2: plated through-hole pad",
+    "J201.2: reviewed nominal drill 1.8 mm",
+    "J201.2: original copper pad size retained",
+    "J201.2: original local pad position retained",
+    "J201.3: plated through-hole pad",
+    "J201.3: reviewed nominal drill 1.8 mm",
+    "J201.3: original copper pad size retained",
+    "J201.3: original local pad position retained",
+    "J201.4: plated through-hole pad",
+    "J201.4: reviewed nominal drill 1.8 mm",
+    "J201.4: original copper pad size retained",
+    "J201.4: original local pad position retained",
+    "J4: reviewed project-specific footprint ID",
+    "J4: one plated hole per numbered location",
+    "J4.1: plated through-hole pad",
+    "J4.1: reviewed nominal drill 1.8 mm",
+    "J4.1: original copper pad size retained",
+    "J4.1: original local pad position retained",
+    "J4.2: plated through-hole pad",
+    "J4.2: reviewed nominal drill 1.8 mm",
+    "J4.2: original copper pad size retained",
+    "J4.2: original local pad position retained",
     "Q1: reviewed project-specific footprint ID",
+    "Q1: one plated hole per numbered location",
     "Q1.1: plated through-hole pad",
-    "Q1.1: approved nominal drill 1.2 mm",
+    "Q1.1: reviewed nominal drill 1.2 mm",
     "Q1.1: original copper pad size retained",
     "Q1.1: original local pad position retained",
     "Q1.2: plated through-hole pad",
-    "Q1.2: approved nominal drill 1.2 mm",
+    "Q1.2: reviewed nominal drill 1.2 mm",
     "Q1.2: original copper pad size retained",
     "Q1.2: original local pad position retained",
     "Q1.3: plated through-hole pad",
-    "Q1.3: approved nominal drill 1.2 mm",
+    "Q1.3: reviewed nominal drill 1.2 mm",
     "Q1.3: original copper pad size retained",
     "Q1.3: original local pad position retained",
     "Q501: reviewed project-specific footprint ID",
+    "Q501: one plated hole per numbered location",
     "Q501.1: plated through-hole pad",
-    "Q501.1: approved nominal drill 1.2 mm",
+    "Q501.1: reviewed nominal drill 1.2 mm",
     "Q501.1: original copper pad size retained",
     "Q501.1: original local pad position retained",
     "Q501.2: plated through-hole pad",
-    "Q501.2: approved nominal drill 1.2 mm",
+    "Q501.2: reviewed nominal drill 1.2 mm",
     "Q501.2: original copper pad size retained",
     "Q501.2: original local pad position retained",
     "Q501.3: plated through-hole pad",
-    "Q501.3: approved nominal drill 1.2 mm",
+    "Q501.3: reviewed nominal drill 1.2 mm",
     "Q501.3: original copper pad size retained",
     "Q501.3: original local pad position retained",
     "Q601: reviewed project-specific footprint ID",
+    "Q601: one plated hole per numbered location",
     "Q601.1: plated through-hole pad",
-    "Q601.1: approved nominal drill 1.2 mm",
+    "Q601.1: reviewed nominal drill 1.2 mm",
     "Q601.1: original copper pad size retained",
     "Q601.1: original local pad position retained",
     "Q601.2: plated through-hole pad",
-    "Q601.2: approved nominal drill 1.2 mm",
+    "Q601.2: reviewed nominal drill 1.2 mm",
     "Q601.2: original copper pad size retained",
     "Q601.2: original local pad position retained",
     "Q601.3: plated through-hole pad",
-    "Q601.3: approved nominal drill 1.2 mm",
+    "Q601.3: reviewed nominal drill 1.2 mm",
     "Q601.3: original copper pad size retained",
     "Q601.3: original local pad position retained",
     "PCB file remained unchanged while audited",
@@ -1274,461 +1060,112 @@
     "Root schematic remained unchanged while audited"
   ],
   "routing": {
-    "track_segment_count": 424,
-    "via_count": 263,
+    "track_segment_count": 285,
+    "via_count": 169,
     "zone_count": 2,
     "unconnected_airwire_count": 0,
     "status": "ROUTING_NOT_VALIDATED",
     "interpretation": "Matching net labels on pads do not connect those pads. This audit does not validate copper paths, shorts, clearances, current capacity or thermals."
   },
-  "buck_pad_straight_line_distances_mm": {
-    "U101": {
-      "VIN_to_HF_CIN_positive": {
+  "ubec_pad_straight_line_distances_mm": {
+    "J101": {
+      "fuse_to_module_input": {
         "pads": [
-          "U101.2",
-          "C103.1"
+          "F101.2",
+          "J101.1"
         ],
-        "straight_line_mm": 2.5483
+        "straight_line_mm": 17.0001
       },
-      "IC_GND_to_HF_CIN_negative": {
+      "input_to_CIN_positive": {
         "pads": [
-          "U101.4",
-          "C103.2"
+          "J101.1",
+          "C101.1"
         ],
-        "straight_line_mm": 2.5483
+        "straight_line_mm": 8.0
       },
-      "SW_to_diode_cathode": {
+      "input_GND_to_CIN_negative": {
         "pads": [
-          "U101.1",
-          "D101.1"
+          "J101.2",
+          "C101.2"
         ],
-        "straight_line_mm": 7.2111
+        "straight_line_mm": 8.1394
       },
-      "diode_anode_to_HF_CIN_negative": {
+      "raw_to_COUT_positive": {
         "pads": [
-          "D101.2",
-          "C103.2"
-        ],
-        "straight_line_mm": 9.9444
-      },
-      "CB_to_boot_cap": {
-        "pads": [
-          "U101.3",
-          "C104.1"
-        ],
-        "straight_line_mm": 3.007
-      },
-      "SW_to_boot_cap": {
-        "pads": [
-          "U101.1",
-          "C104.2"
-        ],
-        "straight_line_mm": 3.007
-      },
-      "SW_to_inductor_input": {
-        "pads": [
-          "U101.1",
-          "L101.1"
-        ],
-        "straight_line_mm": 13.7863
-      },
-      "inductor_output_to_COUT_positive": {
-        "pads": [
-          "L101.2",
+          "J101.3",
           "C105.1"
         ],
-        "straight_line_mm": 10.75
+        "straight_line_mm": 17.0294
       },
-      "FB_to_upper_divider": {
+      "output_GND_to_COUT_negative": {
         "pads": [
-          "U101.6",
-          "R101.2"
+          "J101.4",
+          "C105.2"
         ],
-        "straight_line_mm": 3.7375
+        "straight_line_mm": 24.6982
       },
-      "FB_to_lower_divider": {
+      "raw_to_OCP_shunt": {
         "pads": [
-          "U101.6",
-          "R102.1"
+          "J101.3",
+          "R501.1"
         ],
-        "straight_line_mm": 5.4744
+        "straight_line_mm": 14.9014
       }
     },
-    "U201": {
-      "VIN_to_HF_CIN_positive": {
+    "J201": {
+      "fuse_to_module_input": {
         "pads": [
-          "U201.2",
-          "C203.1"
+          "F201.2",
+          "J201.1"
         ],
-        "straight_line_mm": 2.5483
+        "straight_line_mm": 17.0001
       },
-      "IC_GND_to_HF_CIN_negative": {
+      "input_to_CIN_positive": {
         "pads": [
-          "U201.4",
-          "C203.2"
+          "J201.1",
+          "C201.1"
         ],
-        "straight_line_mm": 2.5483
+        "straight_line_mm": 8.0
       },
-      "SW_to_diode_cathode": {
+      "input_GND_to_CIN_negative": {
         "pads": [
-          "U201.1",
-          "D201.1"
+          "J201.2",
+          "C201.2"
         ],
-        "straight_line_mm": 7.2111
+        "straight_line_mm": 8.1394
       },
-      "diode_anode_to_HF_CIN_negative": {
+      "raw_to_COUT_positive": {
         "pads": [
-          "D201.2",
-          "C203.2"
-        ],
-        "straight_line_mm": 9.9444
-      },
-      "CB_to_boot_cap": {
-        "pads": [
-          "U201.3",
-          "C204.1"
-        ],
-        "straight_line_mm": 3.007
-      },
-      "SW_to_boot_cap": {
-        "pads": [
-          "U201.1",
-          "C204.2"
-        ],
-        "straight_line_mm": 3.007
-      },
-      "SW_to_inductor_input": {
-        "pads": [
-          "U201.1",
-          "L201.1"
-        ],
-        "straight_line_mm": 13.7863
-      },
-      "inductor_output_to_COUT_positive": {
-        "pads": [
-          "L201.2",
+          "J201.3",
           "C205.1"
         ],
-        "straight_line_mm": 10.75
+        "straight_line_mm": 17.0294
       },
-      "FB_to_upper_divider": {
+      "output_GND_to_COUT_negative": {
         "pads": [
-          "U201.6",
-          "R201.2"
+          "J201.4",
+          "C205.2"
         ],
-        "straight_line_mm": 3.7375
+        "straight_line_mm": 24.6982
       },
-      "FB_to_lower_divider": {
+      "raw_to_OCP_shunt": {
         "pads": [
-          "U201.6",
-          "R202.1"
+          "J201.3",
+          "R601.1"
         ],
-        "straight_line_mm": 5.4744
+        "straight_line_mm": 14.9014
       }
     }
   },
-  "backside_capacitor_through_hole_clearances": {
-    "method": "KiCad effective B.Cu pad shapes (including rounded corners) against PTH copper and actual drill shapes; collision-clearance binary search bounds to 0.001 mm. This is not a centre-distance estimate.",
-    "scope": "Geometric distance only; no fabrication clearance, soldering-access or assembly-process approval is implied.",
-    "capacitors": {
-      "C103": {
-        "status": "GEOMETRY_MEASURED",
-        "layer": "B.Cu",
-        "pads": {
-          "1": {
-            "net": "/buck_5V/5V_VIN_FUSED",
-            "closest_pth_copper": {
-              "reference": "U101",
-              "pad": "1",
-              "net": "/buck_5V/5V_SW",
-              "edge_gap_bounds_mm": [
-                0.739257,
-                0.740234
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "U101",
-              "pad": "1",
-              "net": "/buck_5V/5V_SW",
-              "edge_gap_bounds_mm": [
-                0.739257,
-                0.740234
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U101",
-              "pad": "2",
-              "net": "/buck_5V/5V_VIN_FUSED",
-              "edge_gap_bounds_mm": [
-                1.039062,
-                1.040038
-              ],
-              "overlapping_or_touching": false
-            }
-          },
-          "2": {
-            "net": "/GND",
-            "closest_pth_copper": {
-              "reference": "U101",
-              "pad": "4",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                0.739257,
-                0.740234
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "U101",
-              "pad": "5",
-              "net": "unconnected-(U101-NC-Pad5)",
-              "edge_gap_bounds_mm": [
-                0.878906,
-                0.879882
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U101",
-              "pad": "4",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                1.039062,
-                1.040038
-              ],
-              "overlapping_or_touching": false
-            }
-          }
-        }
-      },
-      "C104": {
-        "status": "GEOMETRY_MEASURED",
-        "layer": "B.Cu",
-        "pads": {
-          "1": {
-            "net": "/buck_5V/5V_CB",
-            "closest_pth_copper": {
-              "reference": "D101",
-              "pad": "1",
-              "net": "/buck_5V/5V_SW",
-              "edge_gap_bounds_mm": [
-                1.099609,
-                1.100585
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "D101",
-              "pad": "1",
-              "net": "/buck_5V/5V_SW",
-              "edge_gap_bounds_mm": [
-                1.099609,
-                1.100585
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U101",
-              "pad": "3",
-              "net": "/buck_5V/5V_CB",
-              "edge_gap_bounds_mm": [
-                1.5,
-                1.500976
-              ],
-              "overlapping_or_touching": false
-            }
-          },
-          "2": {
-            "net": "/buck_5V/5V_SW",
-            "closest_pth_copper": {
-              "reference": "D101",
-              "pad": "2",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                1.163085,
-                1.164062
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "D101",
-              "pad": "2",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                1.163085,
-                1.164062
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U101",
-              "pad": "1",
-              "net": "/buck_5V/5V_SW",
-              "edge_gap_bounds_mm": [
-                1.5,
-                1.500976
-              ],
-              "overlapping_or_touching": false
-            }
-          }
-        }
-      },
-      "C203": {
-        "status": "GEOMETRY_MEASURED",
-        "layer": "B.Cu",
-        "pads": {
-          "1": {
-            "net": "/buck_6V/6V_VIN_FUSED",
-            "closest_pth_copper": {
-              "reference": "U201",
-              "pad": "1",
-              "net": "/buck_6V/6V_SW",
-              "edge_gap_bounds_mm": [
-                0.739257,
-                0.740234
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "U201",
-              "pad": "1",
-              "net": "/buck_6V/6V_SW",
-              "edge_gap_bounds_mm": [
-                0.739257,
-                0.740234
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U201",
-              "pad": "2",
-              "net": "/buck_6V/6V_VIN_FUSED",
-              "edge_gap_bounds_mm": [
-                1.039062,
-                1.040038
-              ],
-              "overlapping_or_touching": false
-            }
-          },
-          "2": {
-            "net": "/GND",
-            "closest_pth_copper": {
-              "reference": "U201",
-              "pad": "4",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                0.739257,
-                0.740234
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "U201",
-              "pad": "5",
-              "net": "unconnected-(U201-NC-Pad5)",
-              "edge_gap_bounds_mm": [
-                0.878906,
-                0.879882
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U201",
-              "pad": "4",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                1.039062,
-                1.040038
-              ],
-              "overlapping_or_touching": false
-            }
-          }
-        }
-      },
-      "C204": {
-        "status": "GEOMETRY_MEASURED",
-        "layer": "B.Cu",
-        "pads": {
-          "1": {
-            "net": "/buck_6V/6V_CB",
-            "closest_pth_copper": {
-              "reference": "D201",
-              "pad": "1",
-              "net": "/buck_6V/6V_SW",
-              "edge_gap_bounds_mm": [
-                1.099609,
-                1.100585
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "D201",
-              "pad": "1",
-              "net": "/buck_6V/6V_SW",
-              "edge_gap_bounds_mm": [
-                1.099609,
-                1.100585
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U201",
-              "pad": "3",
-              "net": "/buck_6V/6V_CB",
-              "edge_gap_bounds_mm": [
-                1.5,
-                1.500976
-              ],
-              "overlapping_or_touching": false
-            }
-          },
-          "2": {
-            "net": "/buck_6V/6V_SW",
-            "closest_pth_copper": {
-              "reference": "D201",
-              "pad": "2",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                1.163085,
-                1.164062
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_different_net_pth_copper": {
-              "reference": "D201",
-              "pad": "2",
-              "net": "/GND",
-              "edge_gap_bounds_mm": [
-                1.163085,
-                1.164062
-              ],
-              "overlapping_or_touching": false
-            },
-            "closest_drill_edge": {
-              "reference": "U201",
-              "pad": "1",
-              "net": "/buck_6V/6V_SW",
-              "edge_gap_bounds_mm": [
-                1.5,
-                1.500976
-              ],
-              "overlapping_or_touching": false
-            }
-          }
-        }
-      }
-    }
-  },
+  "backside_components": [],
   "pad_assignments": [
     {
       "reference": "C1",
       "pad": "1",
       "net": "/input_protection/VIN",
       "position_mm": [
-        84.0,
-        105.475
+        66.0,
+        80.475
       ],
       "drill_mm": [
         0.0,
@@ -1740,8 +1177,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        84.0,
-        102.525
+        66.0,
+        77.525
       ],
       "drill_mm": [
         0.0,
@@ -1753,8 +1190,8 @@
       "pad": "1",
       "net": "/buck_5V/5V_VIN_FUSED",
       "position_mm": [
-        62.0,
-        128.0
+        60.0,
+        107.0
       ],
       "drill_mm": [
         0.8,
@@ -1766,90 +1203,12 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        58.5,
-        128.0
+        56.5,
+        107.0
       ],
       "drill_mm": [
         0.8,
         0.8
-      ]
-    },
-    {
-      "reference": "C102",
-      "pad": "1",
-      "net": "/buck_5V/5V_VIN_FUSED",
-      "position_mm": [
-        61.0,
-        138.0
-      ],
-      "drill_mm": [
-        0.8,
-        0.8
-      ]
-    },
-    {
-      "reference": "C102",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        57.5,
-        138.0
-      ],
-      "drill_mm": [
-        0.8,
-        0.8
-      ]
-    },
-    {
-      "reference": "C103",
-      "pad": "1",
-      "net": "/buck_5V/5V_VIN_FUSED",
-      "position_mm": [
-        69.065,
-        132.46
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C103",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        72.015,
-        132.46
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C104",
-      "pad": "1",
-      "net": "/buck_5V/5V_CB",
-      "position_mm": [
-        70.745,
-        138.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C104",
-      "pad": "2",
-      "net": "/buck_5V/5V_SW",
-      "position_mm": [
-        67.795,
-        138.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
       ]
     },
     {
@@ -1857,8 +1216,8 @@
       "pad": "1",
       "net": "/+5V_AUX_RAW",
       "position_mm": [
-        109.0,
-        136.0
+        71.0,
+        108.0
       ],
       "drill_mm": [
         1.0,
@@ -1870,38 +1229,12 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        114.0,
-        136.0
+        76.0,
+        108.0
       ],
       "drill_mm": [
         1.0,
         1.0
-      ]
-    },
-    {
-      "reference": "C106",
-      "pad": "1",
-      "net": "/+5V_AUX_RAW",
-      "position_mm": [
-        106.525,
-        154.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C106",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        109.475,
-        154.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
       ]
     },
     {
@@ -1909,8 +1242,8 @@
       "pad": "1",
       "net": "/input_protection/VCAP",
       "position_mm": [
-        87.525,
-        113.0
+        69.525,
+        86.0
       ],
       "drill_mm": [
         0.0,
@@ -1922,8 +1255,8 @@
       "pad": "2",
       "net": "/input_protection/VIN",
       "position_mm": [
-        90.475,
-        113.0
+        72.475,
+        86.0
       ],
       "drill_mm": [
         0.0,
@@ -1935,8 +1268,8 @@
       "pad": "1",
       "net": "/buck_6V/6V_VIN_FUSED",
       "position_mm": [
-        154.0,
-        128.0
+        109.5,
+        107.0
       ],
       "drill_mm": [
         0.8,
@@ -1948,90 +1281,12 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        150.5,
-        128.0
+        106.0,
+        107.0
       ],
       "drill_mm": [
         0.8,
         0.8
-      ]
-    },
-    {
-      "reference": "C202",
-      "pad": "1",
-      "net": "/buck_6V/6V_VIN_FUSED",
-      "position_mm": [
-        153.0,
-        138.0
-      ],
-      "drill_mm": [
-        0.8,
-        0.8
-      ]
-    },
-    {
-      "reference": "C202",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        149.5,
-        138.0
-      ],
-      "drill_mm": [
-        0.8,
-        0.8
-      ]
-    },
-    {
-      "reference": "C203",
-      "pad": "1",
-      "net": "/buck_6V/6V_VIN_FUSED",
-      "position_mm": [
-        161.065,
-        132.46
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C203",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        164.015,
-        132.46
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C204",
-      "pad": "1",
-      "net": "/buck_6V/6V_CB",
-      "position_mm": [
-        162.745,
-        138.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C204",
-      "pad": "2",
-      "net": "/buck_6V/6V_SW",
-      "position_mm": [
-        159.795,
-        138.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
       ]
     },
     {
@@ -2039,8 +1294,8 @@
       "pad": "1",
       "net": "/+6V_SERVO_RAW",
       "position_mm": [
-        201.0,
-        136.0
+        120.5,
+        108.0
       ],
       "drill_mm": [
         1.0,
@@ -2052,38 +1307,12 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        206.0,
-        136.0
+        125.5,
+        108.0
       ],
       "drill_mm": [
         1.0,
         1.0
-      ]
-    },
-    {
-      "reference": "C206",
-      "pad": "1",
-      "net": "/+6V_SERVO_RAW",
-      "position_mm": [
-        198.525,
-        154.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "C206",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        201.475,
-        154.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
       ]
     },
     {
@@ -2091,8 +1320,8 @@
       "pad": "1",
       "net": "/+5V_AUX_RAW",
       "position_mm": [
-        119.525,
-        140.0
+        86.525,
+        112.0
       ],
       "drill_mm": [
         0.0,
@@ -2104,8 +1333,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        122.475,
-        140.0
+        89.475,
+        112.0
       ],
       "drill_mm": [
         0.0,
@@ -2117,8 +1346,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_TIMER",
       "position_mm": [
-        119.525,
-        149.0
+        86.525,
+        121.0
       ],
       "drill_mm": [
         0.0,
@@ -2130,8 +1359,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        122.475,
-        149.0
+        89.475,
+        121.0
       ],
       "drill_mm": [
         0.0,
@@ -2143,8 +1372,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_COMP",
       "position_mm": [
-        130.0,
-        151.525
+        82.0,
+        124.525
       ],
       "drill_mm": [
         0.0,
@@ -2156,8 +1385,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        130.0,
-        154.475
+        82.0,
+        127.475
       ],
       "drill_mm": [
         0.0,
@@ -2169,8 +1398,8 @@
       "pad": "1",
       "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
       "position_mm": [
-        134.0,
-        140.0
+        94.0,
+        103.0
       ],
       "drill_mm": [
         0.8,
@@ -2182,8 +1411,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        136.0,
-        140.0
+        96.0,
+        103.0
       ],
       "drill_mm": [
         0.8,
@@ -2195,8 +1424,8 @@
       "pad": "1",
       "net": "/+6V_SERVO_RAW",
       "position_mm": [
-        216.525,
-        140.0
+        136.025,
+        112.0
       ],
       "drill_mm": [
         0.0,
@@ -2208,8 +1437,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        219.475,
-        140.0
+        138.975,
+        112.0
       ],
       "drill_mm": [
         0.0,
@@ -2221,8 +1450,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_TIMER",
       "position_mm": [
-        216.525,
-        149.0
+        136.025,
+        121.0
       ],
       "drill_mm": [
         0.0,
@@ -2234,8 +1463,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        219.475,
-        149.0
+        138.975,
+        121.0
       ],
       "drill_mm": [
         0.0,
@@ -2247,8 +1476,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_COMP",
       "position_mm": [
-        212.0,
-        152.525
+        131.5,
+        124.525
       ],
       "drill_mm": [
         0.0,
@@ -2260,8 +1489,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        212.0,
-        155.475
+        131.5,
+        127.475
       ],
       "drill_mm": [
         0.0,
@@ -2273,8 +1502,8 @@
       "pad": "1",
       "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
       "position_mm": [
-        224.0,
-        131.0
+        143.5,
+        103.0
       ],
       "drill_mm": [
         0.8,
@@ -2286,8 +1515,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        226.0,
-        131.0
+        145.5,
+        103.0
       ],
       "drill_mm": [
         0.8,
@@ -2295,64 +1524,12 @@
       ]
     },
     {
-      "reference": "D101",
-      "pad": "1",
-      "net": "/buck_5V/5V_SW",
-      "position_mm": [
-        72.0,
-        141.0
-      ],
-      "drill_mm": [
-        1.3,
-        1.3
-      ]
-    },
-    {
-      "reference": "D101",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        66.92,
-        141.0
-      ],
-      "drill_mm": [
-        1.3,
-        1.3
-      ]
-    },
-    {
-      "reference": "D201",
-      "pad": "1",
-      "net": "/buck_6V/6V_SW",
-      "position_mm": [
-        164.0,
-        141.0
-      ],
-      "drill_mm": [
-        1.3,
-        1.3
-      ]
-    },
-    {
-      "reference": "D201",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        158.92,
-        141.0
-      ],
-      "drill_mm": [
-        1.3,
-        1.3
-      ]
-    },
-    {
       "reference": "D301",
       "pad": "1",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        200.0,
-        89.0
+        132.0,
+        85.0
       ],
       "drill_mm": [
         1.1,
@@ -2364,8 +1541,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        210.16,
-        89.0
+        142.16,
+        85.0
       ],
       "drill_mm": [
         1.1,
@@ -2377,8 +1554,8 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        200.0,
-        102.0
+        132.0,
+        90.0
       ],
       "drill_mm": [
         1.1,
@@ -2390,8 +1567,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        210.16,
-        102.0
+        142.16,
+        90.0
       ],
       "drill_mm": [
         1.1,
@@ -2403,8 +1580,8 @@
       "pad": "1",
       "net": "/input_protection/BMS_PPLUS",
       "position_mm": [
-        76.0,
-        82.0
+        63.0,
+        54.0
       ],
       "drill_mm": [
         1.4,
@@ -2416,8 +1593,8 @@
       "pad": "1",
       "net": "/input_protection/BMS_PPLUS",
       "position_mm": [
-        76.0,
-        84.5
+        63.0,
+        56.5
       ],
       "drill_mm": [
         1.4,
@@ -2429,8 +1606,8 @@
       "pad": "1",
       "net": "/input_protection/BMS_PPLUS",
       "position_mm": [
-        79.5,
-        82.0
+        66.5,
+        54.0
       ],
       "drill_mm": [
         1.4,
@@ -2442,8 +1619,8 @@
       "pad": "1",
       "net": "/input_protection/BMS_PPLUS",
       "position_mm": [
-        79.5,
-        84.5
+        66.5,
+        56.5
       ],
       "drill_mm": [
         1.4,
@@ -2455,8 +1632,8 @@
       "pad": "2",
       "net": "/input_protection/FUSED_BAT",
       "position_mm": [
-        85.3,
-        82.0
+        72.3,
+        54.0
       ],
       "drill_mm": [
         1.4,
@@ -2468,8 +1645,8 @@
       "pad": "2",
       "net": "/input_protection/FUSED_BAT",
       "position_mm": [
-        85.3,
-        84.5
+        72.3,
+        56.5
       ],
       "drill_mm": [
         1.4,
@@ -2481,8 +1658,8 @@
       "pad": "2",
       "net": "/input_protection/FUSED_BAT",
       "position_mm": [
-        88.8,
-        82.0
+        75.8,
+        54.0
       ],
       "drill_mm": [
         1.4,
@@ -2494,8 +1671,8 @@
       "pad": "2",
       "net": "/input_protection/FUSED_BAT",
       "position_mm": [
-        88.8,
-        84.5
+        75.8,
+        56.5
       ],
       "drill_mm": [
         1.4,
@@ -2507,307 +1684,86 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        55.0,
-        119.0
+        55.045,
+        98.0
       ],
       "drill_mm": [
-        1.4,
-        1.4
+        0.0,
+        0.0
       ]
     },
     {
       "reference": "F101",
+      "pad": "2",
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "position_mm": [
+        59.955,
+        98.0
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "reference": "F201",
+      "pad": "1",
+      "net": "/ACT_BUS",
+      "position_mm": [
+        104.545,
+        98.0
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "reference": "F201",
+      "pad": "2",
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "position_mm": [
+        109.455,
+        98.0
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "reference": "F301",
+      "pad": "1",
+      "net": "/+5V_AUX_RAW",
+      "position_mm": [
+        117.745,
+        94.5
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "reference": "F301",
+      "pad": "2",
+      "net": "/estop_and_actuator_bus/CTRL_FUSED",
+      "position_mm": [
+        122.655,
+        94.5
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "reference": "F402",
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        57.5,
-        119.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F101",
-      "pad": "1",
-      "net": "/VSAFE",
-      "position_mm": [
-        55.0,
-        115.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F101",
-      "pad": "1",
-      "net": "/VSAFE",
-      "position_mm": [
-        57.5,
-        115.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F101",
-      "pad": "2",
-      "net": "/buck_5V/5V_VIN_FUSED",
-      "position_mm": [
-        55.0,
-        109.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F101",
-      "pad": "2",
-      "net": "/buck_5V/5V_VIN_FUSED",
-      "position_mm": [
-        57.5,
-        109.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F101",
-      "pad": "2",
-      "net": "/buck_5V/5V_VIN_FUSED",
-      "position_mm": [
-        55.0,
-        106.2
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F101",
-      "pad": "2",
-      "net": "/buck_5V/5V_VIN_FUSED",
-      "position_mm": [
-        57.5,
-        106.2
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "1",
-      "net": "/ACT_BUS",
-      "position_mm": [
-        146.0,
-        119.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "1",
-      "net": "/ACT_BUS",
-      "position_mm": [
-        148.5,
-        119.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "1",
-      "net": "/ACT_BUS",
-      "position_mm": [
-        146.0,
-        115.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "1",
-      "net": "/ACT_BUS",
-      "position_mm": [
-        148.5,
-        115.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "2",
-      "net": "/buck_6V/6V_VIN_FUSED",
-      "position_mm": [
-        146.0,
-        109.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "2",
-      "net": "/buck_6V/6V_VIN_FUSED",
-      "position_mm": [
-        148.5,
-        109.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "2",
-      "net": "/buck_6V/6V_VIN_FUSED",
-      "position_mm": [
-        146.0,
-        106.2
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F201",
-      "pad": "2",
-      "net": "/buck_6V/6V_VIN_FUSED",
-      "position_mm": [
-        148.5,
-        106.2
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "1",
-      "net": "/+5V_AUX_RAW",
-      "position_mm": [
-        183.0,
-        94.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "1",
-      "net": "/+5V_AUX_RAW",
-      "position_mm": [
-        183.0,
-        96.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "1",
-      "net": "/+5V_AUX_RAW",
-      "position_mm": [
-        186.5,
-        94.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "1",
-      "net": "/+5V_AUX_RAW",
-      "position_mm": [
-        186.5,
-        96.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "2",
-      "net": "/estop_and_actuator_bus/CTRL_FUSED",
-      "position_mm": [
-        192.3,
-        94.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "2",
-      "net": "/estop_and_actuator_bus/CTRL_FUSED",
-      "position_mm": [
-        192.3,
-        96.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "2",
-      "net": "/estop_and_actuator_bus/CTRL_FUSED",
-      "position_mm": [
-        195.8,
-        94.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F301",
-      "pad": "2",
-      "net": "/estop_and_actuator_bus/CTRL_FUSED",
-      "position_mm": [
-        195.8,
-        96.5
+        100.0,
+        84.0
       ],
       "drill_mm": [
         1.4,
@@ -2819,8 +1775,8 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        176.0,
-        68.0
+        102.5,
+        84.0
       ],
       "drill_mm": [
         1.4,
@@ -2832,8 +1788,8 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        178.5,
-        68.0
+        100.0,
+        80.5
       ],
       "drill_mm": [
         1.4,
@@ -2845,21 +1801,8 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        176.0,
-        64.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F402",
-      "pad": "1",
-      "net": "/VSAFE",
-      "position_mm": [
-        178.5,
-        64.5
+        102.5,
+        80.5
       ],
       "drill_mm": [
         1.4,
@@ -2871,8 +1814,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        176.0,
-        58.7
+        100.0,
+        74.7
       ],
       "drill_mm": [
         1.4,
@@ -2884,8 +1827,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        178.5,
-        58.7
+        102.5,
+        74.7
       ],
       "drill_mm": [
         1.4,
@@ -2897,8 +1840,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        176.0,
-        55.2
+        100.0,
+        71.2
       ],
       "drill_mm": [
         1.4,
@@ -2910,8 +1853,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        178.5,
-        55.2
+        102.5,
+        71.2
       ],
       "drill_mm": [
         1.4,
@@ -2923,8 +1866,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        141.0,
-        68.0
+        122.25,
+        87.9
       ],
       "drill_mm": [
         1.4,
@@ -2936,8 +1879,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        143.5,
-        68.0
+        124.75,
+        87.9
       ],
       "drill_mm": [
         1.4,
@@ -2949,8 +1892,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        141.0,
-        64.5
+        122.25,
+        84.4
       ],
       "drill_mm": [
         1.4,
@@ -2962,8 +1905,8 @@
       "pad": "1",
       "net": "/ACT_BUS",
       "position_mm": [
-        143.5,
-        64.5
+        124.75,
+        84.4
       ],
       "drill_mm": [
         1.4,
@@ -2975,8 +1918,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        141.0,
-        58.7
+        122.25,
+        78.6
       ],
       "drill_mm": [
         1.4,
@@ -2988,8 +1931,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        143.5,
-        58.7
+        124.75,
+        78.6
       ],
       "drill_mm": [
         1.4,
@@ -3001,8 +1944,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        141.0,
-        55.2
+        122.25,
+        75.1
       ],
       "drill_mm": [
         1.4,
@@ -3014,8 +1957,8 @@
       "pad": "2",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        143.5,
-        55.2
+        124.75,
+        75.1
       ],
       "drill_mm": [
         1.4,
@@ -3027,51 +1970,12 @@
       "pad": "1",
       "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
       "position_mm": [
-        145.5,
-        145.2
+        95.6,
+        114.545
       ],
       "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F501",
-      "pad": "1",
-      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
-      "position_mm": [
-        143.0,
-        145.2
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F501",
-      "pad": "1",
-      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
-      "position_mm": [
-        145.5,
-        148.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F501",
-      "pad": "1",
-      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
-      "position_mm": [
-        143.0,
-        148.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
+        0.0,
+        0.0
       ]
     },
     {
@@ -3079,51 +1983,12 @@
       "pad": "2",
       "net": "/+5V_RA8",
       "position_mm": [
-        145.5,
-        154.5
+        95.6,
+        119.455
       ],
       "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F501",
-      "pad": "2",
-      "net": "/+5V_RA8",
-      "position_mm": [
-        143.0,
-        154.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F501",
-      "pad": "2",
-      "net": "/+5V_RA8",
-      "position_mm": [
-        145.5,
-        158.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F501",
-      "pad": "2",
-      "net": "/+5V_RA8",
-      "position_mm": [
-        143.0,
-        158.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
+        0.0,
+        0.0
       ]
     },
     {
@@ -3131,51 +1996,12 @@
       "pad": "1",
       "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
       "position_mm": [
-        227.5,
-        144.2
+        145.1,
+        114.545
       ],
       "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "1",
-      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
-      "position_mm": [
-        225.0,
-        144.2
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "1",
-      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
-      "position_mm": [
-        227.5,
-        147.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "1",
-      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
-      "position_mm": [
-        225.0,
-        147.7
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
+        0.0,
+        0.0
       ]
     },
     {
@@ -3183,51 +2009,12 @@
       "pad": "2",
       "net": "/+6V_SERVO",
       "position_mm": [
-        227.5,
-        153.5
+        145.1,
+        119.455
       ],
       "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "2",
-      "net": "/+6V_SERVO",
-      "position_mm": [
-        225.0,
-        153.5
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "2",
-      "net": "/+6V_SERVO",
-      "position_mm": [
-        227.5,
-        157.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
-      ]
-    },
-    {
-      "reference": "F601",
-      "pad": "2",
-      "net": "/+6V_SERVO",
-      "position_mm": [
-        225.0,
-        157.0
-      ],
-      "drill_mm": [
-        1.4,
-        1.4
+        0.0,
+        0.0
       ]
     },
     {
@@ -3236,7 +2023,7 @@
       "net": "/GND",
       "position_mm": [
         68.0,
-        73.0
+        71.2
       ],
       "drill_mm": [
         2.7,
@@ -3249,7 +2036,7 @@
       "net": "/input_protection/BMS_PPLUS",
       "position_mm": [
         68.0,
-        65.8
+        64.0
       ],
       "drill_mm": [
         2.7,
@@ -3257,16 +2044,68 @@
       ]
     },
     {
+      "reference": "J101",
+      "pad": "1",
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "position_mm": [
+        60.0,
+        115.0
+      ],
+      "drill_mm": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "reference": "J101",
+      "pad": "2",
+      "net": "/GND",
+      "position_mm": [
+        55.0,
+        115.0
+      ],
+      "drill_mm": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "reference": "J101",
+      "pad": "3",
+      "net": "/+5V_AUX_RAW",
+      "position_mm": [
+        60.0,
+        121.0
+      ],
+      "drill_mm": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "reference": "J101",
+      "pad": "4",
+      "net": "/GND",
+      "position_mm": [
+        55.0,
+        121.0
+      ],
+      "drill_mm": [
+        1.8,
+        1.8
+      ]
+    },
+    {
       "reference": "J11",
       "pad": "1",
       "net": "/+5V_RA8",
       "position_mm": [
-        143.0,
-        172.0
+        89.0,
+        141.0
       ],
       "drill_mm": [
-        1.7,
-        1.7
+        1.4,
+        1.4
       ]
     },
     {
@@ -3274,12 +2113,12 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        139.04,
-        172.0
+        83.5,
+        141.0
       ],
       "drill_mm": [
-        1.7,
-        1.7
+        1.4,
+        1.4
       ]
     },
     {
@@ -3287,12 +2126,12 @@
       "pad": "1",
       "net": "/input_protection/FUSED_BAT",
       "position_mm": [
-        94.0,
-        64.0
+        85.0,
+        60.0
       ],
       "drill_mm": [
-        1.8,
-        1.8
+        3.0,
+        3.0
       ]
     },
     {
@@ -3300,8 +2139,60 @@
       "pad": "2",
       "net": "/input_protection/VIN",
       "position_mm": [
-        94.0,
-        69.7
+        92.2,
+        60.0
+      ],
+      "drill_mm": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "reference": "J201",
+      "pad": "1",
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "position_mm": [
+        109.5,
+        115.0
+      ],
+      "drill_mm": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "reference": "J201",
+      "pad": "2",
+      "net": "/GND",
+      "position_mm": [
+        104.5,
+        115.0
+      ],
+      "drill_mm": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "reference": "J201",
+      "pad": "3",
+      "net": "/+6V_SERVO_RAW",
+      "position_mm": [
+        109.5,
+        121.0
+      ],
+      "drill_mm": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "reference": "J201",
+      "pad": "4",
+      "net": "/GND",
+      "position_mm": [
+        104.5,
+        121.0
       ],
       "drill_mm": [
         1.8,
@@ -3313,8 +2204,8 @@
       "pad": "1",
       "net": "/battery_voltage_branches/MOTOR_3S",
       "position_mm": [
-        125.0,
-        60.0
+        132.6,
+        63.7
       ],
       "drill_mm": [
         1.8,
@@ -3326,8 +2217,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        125.0,
-        65.7
+        132.6,
+        58.0
       ],
       "drill_mm": [
         1.8,
@@ -3339,12 +2230,12 @@
       "pad": "1",
       "net": "/estop_and_actuator_bus/CTRL_FUSED",
       "position_mm": [
-        214.5,
-        62.0
+        131.9,
+        75.4
       ],
       "drill_mm": [
-        1.7,
-        1.7
+        1.02,
+        1.02
       ]
     },
     {
@@ -3352,38 +2243,116 @@
       "pad": "2",
       "net": "/estop_and_actuator_bus/E_STOP_OK",
       "position_mm": [
-        218.46,
-        62.0
+        134.9,
+        75.4
       ],
       "drill_mm": [
-        1.7,
-        1.7
+        1.02,
+        1.02
       ]
     },
     {
-      "reference": "J302",
-      "pad": "1",
+      "reference": "J301",
+      "pad": "3",
       "net": "/estop_and_actuator_bus/E_STOP_OK",
       "position_mm": [
-        214.5,
-        72.5
+        137.9,
+        75.4
       ],
       "drill_mm": [
-        1.7,
-        1.7
+        1.02,
+        1.02
       ]
     },
     {
-      "reference": "J302",
-      "pad": "2",
+      "reference": "J301",
+      "pad": "4",
       "net": "/estop_and_actuator_bus/RUN_COIL",
       "position_mm": [
-        218.46,
-        72.5
+        140.9,
+        75.4
       ],
       "drill_mm": [
-        1.7,
-        1.7
+        1.02,
+        1.02
+      ]
+    },
+    {
+      "reference": "J301",
+      "pad": "5",
+      "net": "/estop_and_actuator_bus/RUN_COIL",
+      "position_mm": [
+        143.9,
+        75.4
+      ],
+      "drill_mm": [
+        1.02,
+        1.02
+      ]
+    },
+    {
+      "reference": "J301",
+      "pad": "6",
+      "net": "/estop_and_actuator_bus/E_STOP_OK",
+      "position_mm": [
+        131.9,
+        78.4
+      ],
+      "drill_mm": [
+        1.02,
+        1.02
+      ]
+    },
+    {
+      "reference": "J301",
+      "pad": "7",
+      "net": "/estop_and_actuator_bus/RUN_COIL",
+      "position_mm": [
+        134.9,
+        78.4
+      ],
+      "drill_mm": [
+        1.02,
+        1.02
+      ]
+    },
+    {
+      "reference": "J301",
+      "pad": "8",
+      "net": "/estop_and_actuator_bus/RUN_COIL",
+      "position_mm": [
+        137.9,
+        78.4
+      ],
+      "drill_mm": [
+        1.02,
+        1.02
+      ]
+    },
+    {
+      "reference": "J301",
+      "pad": "9",
+      "net": "/GND",
+      "position_mm": [
+        140.9,
+        78.4
+      ],
+      "drill_mm": [
+        1.02,
+        1.02
+      ]
+    },
+    {
+      "reference": "J301",
+      "pad": "10",
+      "net": "/GND",
+      "position_mm": [
+        143.9,
+        78.4
+      ],
+      "drill_mm": [
+        1.02,
+        1.02
       ]
     },
     {
@@ -3391,12 +2360,12 @@
       "pad": "1",
       "net": "/VSAFE",
       "position_mm": [
-        196.0,
+        112.6,
         60.0
       ],
       "drill_mm": [
-        1.8,
-        1.8
+        3.0,
+        3.0
       ]
     },
     {
@@ -3404,90 +2373,12 @@
       "pad": "2",
       "net": "/ACT_BUS",
       "position_mm": [
-        196.0,
-        65.7
+        119.8,
+        60.0
       ],
       "drill_mm": [
-        1.8,
-        1.8
-      ]
-    },
-    {
-      "reference": "J304",
-      "pad": "1",
-      "net": "/estop_and_actuator_bus/RUN_COIL",
-      "position_mm": [
-        214.5,
-        83.0
-      ],
-      "drill_mm": [
-        1.7,
-        1.7
-      ]
-    },
-    {
-      "reference": "J304",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        218.46,
-        83.0
-      ],
-      "drill_mm": [
-        1.7,
-        1.7
-      ]
-    },
-    {
-      "reference": "J305",
-      "pad": "1",
-      "net": "/estop_and_actuator_bus/E_STOP_OK",
-      "position_mm": [
-        214.5,
-        93.5
-      ],
-      "drill_mm": [
-        1.7,
-        1.7
-      ]
-    },
-    {
-      "reference": "J305",
-      "pad": "2",
-      "net": "/estop_and_actuator_bus/RUN_COIL",
-      "position_mm": [
-        218.46,
-        93.5
-      ],
-      "drill_mm": [
-        1.7,
-        1.7
-      ]
-    },
-    {
-      "reference": "J306",
-      "pad": "1",
-      "net": "/estop_and_actuator_bus/RUN_COIL",
-      "position_mm": [
-        214.5,
-        104.0
-      ],
-      "drill_mm": [
-        1.7,
-        1.7
-      ]
-    },
-    {
-      "reference": "J306",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        218.46,
-        104.0
-      ],
-      "drill_mm": [
-        1.7,
-        1.7
+        3.0,
+        3.0
       ]
     },
     {
@@ -3495,8 +2386,8 @@
       "pad": "1",
       "net": "/battery_voltage_branches/PI_3S",
       "position_mm": [
-        158.0,
-        60.0
+        105.0,
+        56.0
       ],
       "drill_mm": [
         1.8,
@@ -3508,8 +2399,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        158.0,
-        65.7
+        100.0,
+        56.0
       ],
       "drill_mm": [
         1.8,
@@ -3521,8 +2412,8 @@
       "pad": "1",
       "net": "/+6V_SERVO",
       "position_mm": [
-        218.5,
-        171.0
+        137.0,
+        141.0
       ],
       "drill_mm": [
         1.7,
@@ -3534,8 +2425,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        214.54,
-        171.0
+        133.04,
+        141.0
       ],
       "drill_mm": [
         1.7,
@@ -3543,64 +2434,12 @@
       ]
     },
     {
-      "reference": "L101",
-      "pad": "1",
-      "net": "/buck_5V/5V_SW",
-      "position_mm": [
-        81.75,
-        136.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "L101",
-      "pad": "2",
-      "net": "/+5V_AUX_RAW",
-      "position_mm": [
-        98.25,
-        136.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "L201",
-      "pad": "1",
-      "net": "/buck_6V/6V_SW",
-      "position_mm": [
-        173.75,
-        136.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "L201",
-      "pad": "2",
-      "net": "/+6V_SERVO_RAW",
-      "position_mm": [
-        190.25,
-        136.0
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
       "reference": "Q1",
       "pad": "1",
       "net": "/input_protection/REV_GATE",
       "position_mm": [
-        99.0,
-        110.0
+        81.0,
+        83.0
       ],
       "drill_mm": [
         1.2,
@@ -3612,8 +2451,8 @@
       "pad": "2",
       "net": "/VSAFE",
       "position_mm": [
-        101.54,
-        110.0
+        83.54,
+        83.0
       ],
       "drill_mm": [
         1.2,
@@ -3625,8 +2464,8 @@
       "pad": "3",
       "net": "/input_protection/VIN",
       "position_mm": [
-        104.08,
-        110.0
+        86.08,
+        83.0
       ],
       "drill_mm": [
         1.2,
@@ -3638,8 +2477,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_GATE",
       "position_mm": [
-        120.0,
-        135.0
+        84.0,
+        107.0
       ],
       "drill_mm": [
         1.2,
@@ -3651,8 +2490,8 @@
       "pad": "2",
       "net": "/protection_ra8/RA8_SENSE",
       "position_mm": [
-        122.54,
-        135.0
+        86.54,
+        107.0
       ],
       "drill_mm": [
         1.2,
@@ -3664,8 +2503,8 @@
       "pad": "3",
       "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
       "position_mm": [
-        125.08,
-        135.0
+        89.08,
+        107.0
       ],
       "drill_mm": [
         1.2,
@@ -3677,8 +2516,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_GATE",
       "position_mm": [
-        214.0,
-        135.0
+        133.5,
+        107.0
       ],
       "drill_mm": [
         1.2,
@@ -3690,8 +2529,8 @@
       "pad": "2",
       "net": "/protection_servo/SERVO_SENSE",
       "position_mm": [
-        216.54,
-        135.0
+        136.04,
+        107.0
       ],
       "drill_mm": [
         1.2,
@@ -3703,8 +2542,8 @@
       "pad": "3",
       "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
       "position_mm": [
-        219.08,
-        135.0
+        138.58,
+        107.0
       ],
       "drill_mm": [
         1.2,
@@ -3712,116 +2551,12 @@
       ]
     },
     {
-      "reference": "R101",
-      "pad": "1",
-      "net": "/+5V_AUX_RAW",
-      "position_mm": [
-        79.9125,
-        129.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "R101",
-      "pad": "2",
-      "net": "/buck_5V/5V_FB",
-      "position_mm": [
-        78.0875,
-        129.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "R102",
-      "pad": "1",
-      "net": "/buck_5V/5V_FB",
-      "position_mm": [
-        78.0875,
-        133.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "R102",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        79.9125,
-        133.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "R201",
-      "pad": "1",
-      "net": "/+6V_SERVO_RAW",
-      "position_mm": [
-        171.9125,
-        129.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "R201",
-      "pad": "2",
-      "net": "/buck_6V/6V_FB",
-      "position_mm": [
-        170.0875,
-        129.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "R202",
-      "pad": "1",
-      "net": "/buck_6V/6V_FB",
-      "position_mm": [
-        170.0875,
-        133.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "reference": "R202",
-      "pad": "2",
-      "net": "/GND",
-      "position_mm": [
-        171.9125,
-        133.919999
-      ],
-      "drill_mm": [
-        0.0,
-        0.0
-      ]
-    },
-    {
       "reference": "R501",
       "pad": "1",
       "net": "/+5V_AUX_RAW",
       "position_mm": [
-        110.0375,
-        144.0
+        74.0375,
+        116.0
       ],
       "drill_mm": [
         0.0,
@@ -3833,8 +2568,8 @@
       "pad": "2",
       "net": "/protection_ra8/RA8_SENSE",
       "position_mm": [
-        115.9625,
-        144.0
+        79.9625,
+        116.0
       ],
       "drill_mm": [
         0.0,
@@ -3846,8 +2581,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_GATE_DRIVE",
       "position_mm": [
-        127.0875,
-        142.0
+        83.0875,
+        111.0
       ],
       "drill_mm": [
         0.0,
@@ -3859,8 +2594,8 @@
       "pad": "2",
       "net": "/protection_ra8/RA8_GATE",
       "position_mm": [
-        128.9125,
-        142.0
+        84.9125,
+        111.0
       ],
       "drill_mm": [
         0.0,
@@ -3872,8 +2607,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_GATE_DRIVE",
       "position_mm": [
-        130.0,
-        147.0875
+        82.0,
+        120.0875
       ],
       "drill_mm": [
         0.0,
@@ -3885,8 +2620,8 @@
       "pad": "2",
       "net": "/protection_ra8/RA8_COMP",
       "position_mm": [
-        130.0,
-        148.9125
+        82.0,
+        121.9125
       ],
       "drill_mm": [
         0.0,
@@ -3898,8 +2633,8 @@
       "pad": "1",
       "net": "/+5V_AUX_RAW",
       "position_mm": [
-        120.0,
-        153.9125
+        77.0,
+        125.9125
       ],
       "drill_mm": [
         0.0,
@@ -3911,8 +2646,8 @@
       "pad": "2",
       "net": "/protection_ra8/RA8_ON",
       "position_mm": [
-        120.0,
-        152.0875
+        77.0,
+        124.0875
       ],
       "drill_mm": [
         0.0,
@@ -3924,8 +2659,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_ON",
       "position_mm": [
-        120.0,
-        157.9125
+        77.0,
+        130.9125
       ],
       "drill_mm": [
         0.0,
@@ -3937,8 +2672,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        120.0,
-        156.0875
+        77.0,
+        129.0875
       ],
       "drill_mm": [
         0.0,
@@ -3950,8 +2685,8 @@
       "pad": "1",
       "net": "/+6V_SERVO_RAW",
       "position_mm": [
-        204.0375,
-        144.0
+        123.5375,
+        116.0
       ],
       "drill_mm": [
         0.0,
@@ -3963,8 +2698,8 @@
       "pad": "2",
       "net": "/protection_servo/SERVO_SENSE",
       "position_mm": [
-        209.9625,
-        144.0
+        129.4625,
+        116.0
       ],
       "drill_mm": [
         0.0,
@@ -3976,8 +2711,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_GATE_DRIVE",
       "position_mm": [
-        213.0875,
-        139.0
+        132.5875,
+        111.0
       ],
       "drill_mm": [
         0.0,
@@ -3989,8 +2724,8 @@
       "pad": "2",
       "net": "/protection_servo/SERVO_GATE",
       "position_mm": [
-        214.9125,
-        139.0
+        134.4125,
+        111.0
       ],
       "drill_mm": [
         0.0,
@@ -4002,8 +2737,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_GATE_DRIVE",
       "position_mm": [
-        212.0,
-        148.0875
+        131.5,
+        120.0875
       ],
       "drill_mm": [
         0.0,
@@ -4015,8 +2750,8 @@
       "pad": "2",
       "net": "/protection_servo/SERVO_COMP",
       "position_mm": [
-        212.0,
-        149.9125
+        131.5,
+        121.9125
       ],
       "drill_mm": [
         0.0,
@@ -4028,8 +2763,8 @@
       "pad": "1",
       "net": "/+6V_SERVO_RAW",
       "position_mm": [
-        207.0,
-        153.9125
+        126.5,
+        125.9125
       ],
       "drill_mm": [
         0.0,
@@ -4041,8 +2776,8 @@
       "pad": "2",
       "net": "/protection_servo/SERVO_ON",
       "position_mm": [
-        207.0,
-        152.0875
+        126.5,
+        124.0875
       ],
       "drill_mm": [
         0.0,
@@ -4054,8 +2789,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_ON",
       "position_mm": [
-        207.0,
-        158.9125
+        126.5,
+        130.9125
       ],
       "drill_mm": [
         0.0,
@@ -4067,8 +2802,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        207.0,
-        157.0875
+        126.5,
+        129.0875
       ],
       "drill_mm": [
         0.0,
@@ -4080,8 +2815,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_ON",
       "position_mm": [
-        124.0,
-        166.0
+        65.2,
+        136.0
       ],
       "drill_mm": [
         1.0,
@@ -4093,8 +2828,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_ON",
       "position_mm": [
-        130.5,
-        166.0
+        71.7,
+        136.0
       ],
       "drill_mm": [
         1.0,
@@ -4106,8 +2841,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        124.0,
-        170.5
+        65.2,
+        140.5
       ],
       "drill_mm": [
         1.0,
@@ -4119,8 +2854,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        130.5,
-        170.5
+        71.7,
+        140.5
       ],
       "drill_mm": [
         1.0,
@@ -4132,8 +2867,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_ON",
       "position_mm": [
-        197.5,
-        161.5
+        114.7,
+        136.0
       ],
       "drill_mm": [
         1.0,
@@ -4145,8 +2880,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_ON",
       "position_mm": [
-        204.0,
-        161.5
+        121.2,
+        136.0
       ],
       "drill_mm": [
         1.0,
@@ -4158,8 +2893,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        197.5,
-        166.0
+        114.7,
+        140.5
       ],
       "drill_mm": [
         1.0,
@@ -4171,8 +2906,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        204.0,
-        166.0
+        121.2,
+        140.5
       ],
       "drill_mm": [
         1.0,
@@ -4184,8 +2919,8 @@
       "pad": "1",
       "net": "/buck_5V/5V_VIN_FUSED",
       "position_mm": [
-        58.0,
-        149.0
+        64.8,
+        111.5
       ],
       "drill_mm": [
         1.5,
@@ -4197,8 +2932,8 @@
       "pad": "1",
       "net": "/+5V_AUX_RAW",
       "position_mm": [
-        107.0,
-        175.0
+        66.6,
+        122.0
       ],
       "drill_mm": [
         1.5,
@@ -4210,8 +2945,8 @@
       "pad": "1",
       "net": "/GND",
       "position_mm": [
-        65.0,
-        174.0
+        55.0,
+        130.0
       ],
       "drill_mm": [
         1.5,
@@ -4223,8 +2958,8 @@
       "pad": "1",
       "net": "/buck_6V/6V_VIN_FUSED",
       "position_mm": [
-        150.0,
-        148.0
+        114.3,
+        111.5
       ],
       "drill_mm": [
         1.5,
@@ -4236,8 +2971,8 @@
       "pad": "1",
       "net": "/+6V_SERVO_RAW",
       "position_mm": [
-        192.0,
-        174.0
+        116.1,
+        122.0
       ],
       "drill_mm": [
         1.5,
@@ -4249,8 +2984,8 @@
       "pad": "1",
       "net": "/GND",
       "position_mm": [
-        154.0,
-        174.0
+        104.5,
+        130.0
       ],
       "drill_mm": [
         1.5,
@@ -4262,8 +2997,8 @@
       "pad": "1",
       "net": "/+5V_RA8",
       "position_mm": [
-        150.0,
-        170.0
+        76.2,
+        144.0
       ],
       "drill_mm": [
         1.5,
@@ -4275,8 +3010,8 @@
       "pad": "1",
       "net": "/GND",
       "position_mm": [
-        158.0,
-        175.0
+        76.2,
+        137.0
       ],
       "drill_mm": [
         1.5,
@@ -4288,8 +3023,8 @@
       "pad": "1",
       "net": "/+6V_SERVO",
       "position_mm": [
-        205.0,
-        175.0
+        125.7,
+        144.0
       ],
       "drill_mm": [
         1.5,
@@ -4301,8 +3036,8 @@
       "pad": "1",
       "net": "/GND",
       "position_mm": [
-        208.0,
-        170.0
+        125.7,
+        137.0
       ],
       "drill_mm": [
         1.5,
@@ -4314,8 +3049,8 @@
       "pad": "1",
       "net": "/input_protection/VIN",
       "position_mm": [
-        87.29,
-        107.03
+        69.29,
+        80.03
       ],
       "drill_mm": [
         0.0,
@@ -4327,8 +3062,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        87.29,
-        107.67
+        69.29,
+        80.67
       ],
       "drill_mm": [
         0.0,
@@ -4340,8 +3075,8 @@
       "pad": "3",
       "net": "unconnected-(U1-NC-Pad3)",
       "position_mm": [
-        87.29,
-        108.33
+        69.29,
+        81.33
       ],
       "drill_mm": [
         0.0,
@@ -4353,8 +3088,8 @@
       "pad": "4",
       "net": "/input_protection/VCAP",
       "position_mm": [
-        87.29,
-        108.97
+        69.29,
+        81.97
       ],
       "drill_mm": [
         0.0,
@@ -4366,8 +3101,8 @@
       "pad": "5",
       "net": "/input_protection/VIN",
       "position_mm": [
-        90.71,
-        108.97
+        72.71,
+        81.97
       ],
       "drill_mm": [
         0.0,
@@ -4379,8 +3114,8 @@
       "pad": "6",
       "net": "/input_protection/REV_GATE",
       "position_mm": [
-        90.71,
-        108.33
+        72.71,
+        81.33
       ],
       "drill_mm": [
         0.0,
@@ -4392,8 +3127,8 @@
       "pad": "7",
       "net": "unconnected-(U1-NC-Pad7)",
       "position_mm": [
-        90.71,
-        107.67
+        72.71,
+        80.67
       ],
       "drill_mm": [
         0.0,
@@ -4405,194 +3140,12 @@
       "pad": "8",
       "net": "unconnected-(U1-NC-Pad8)",
       "position_mm": [
-        90.71,
-        107.03
+        72.71,
+        80.03
       ],
       "drill_mm": [
         0.0,
         0.0
-      ]
-    },
-    {
-      "reference": "U101",
-      "pad": "1",
-      "net": "/buck_5V/5V_SW",
-      "position_mm": [
-        68.0,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U101",
-      "pad": "2",
-      "net": "/buck_5V/5V_VIN_FUSED",
-      "position_mm": [
-        69.27,
-        129.92
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U101",
-      "pad": "3",
-      "net": "/buck_5V/5V_CB",
-      "position_mm": [
-        70.54,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U101",
-      "pad": "4",
-      "net": "/GND",
-      "position_mm": [
-        71.81,
-        129.92
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U101",
-      "pad": "5",
-      "net": "unconnected-(U101-NC-Pad5)",
-      "position_mm": [
-        73.08,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U101",
-      "pad": "6",
-      "net": "/buck_5V/5V_FB",
-      "position_mm": [
-        74.35,
-        129.92
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U101",
-      "pad": "7",
-      "net": "unconnected-(U101-ON_OFF-Pad7)",
-      "position_mm": [
-        75.62,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U201",
-      "pad": "1",
-      "net": "/buck_6V/6V_SW",
-      "position_mm": [
-        160.0,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U201",
-      "pad": "2",
-      "net": "/buck_6V/6V_VIN_FUSED",
-      "position_mm": [
-        161.27,
-        129.92
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U201",
-      "pad": "3",
-      "net": "/buck_6V/6V_CB",
-      "position_mm": [
-        162.54,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U201",
-      "pad": "4",
-      "net": "/GND",
-      "position_mm": [
-        163.81,
-        129.92
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U201",
-      "pad": "5",
-      "net": "unconnected-(U201-NC-Pad5)",
-      "position_mm": [
-        165.08,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U201",
-      "pad": "6",
-      "net": "/buck_6V/6V_FB",
-      "position_mm": [
-        166.35,
-        129.92
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
-      ]
-    },
-    {
-      "reference": "U201",
-      "pad": "7",
-      "net": "unconnected-(U201-ON_OFF-Pad7)",
-      "position_mm": [
-        167.62,
-        135.0
-      ],
-      "drill_mm": [
-        1.2,
-        1.2
       ]
     },
     {
@@ -4600,8 +3153,8 @@
       "pad": "1",
       "net": "/protection_ra8/RA8_TIMER",
       "position_mm": [
-        119.29,
-        144.05
+        86.29,
+        116.05
       ],
       "drill_mm": [
         0.0,
@@ -4613,8 +3166,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        119.29,
-        145.0
+        86.29,
+        117.0
       ],
       "drill_mm": [
         0.0,
@@ -4626,8 +3179,8 @@
       "pad": "3",
       "net": "/protection_ra8/RA8_ON",
       "position_mm": [
-        119.29,
-        145.95
+        86.29,
+        117.95
       ],
       "drill_mm": [
         0.0,
@@ -4639,8 +3192,8 @@
       "pad": "4",
       "net": "/protection_ra8/RA8_GATE_DRIVE",
       "position_mm": [
-        122.71,
-        145.95
+        89.71,
+        117.95
       ],
       "drill_mm": [
         0.0,
@@ -4652,8 +3205,8 @@
       "pad": "5",
       "net": "/protection_ra8/RA8_SENSE",
       "position_mm": [
-        122.71,
-        145.0
+        89.71,
+        117.0
       ],
       "drill_mm": [
         0.0,
@@ -4665,8 +3218,8 @@
       "pad": "6",
       "net": "/+5V_AUX_RAW",
       "position_mm": [
-        122.71,
-        144.05
+        89.71,
+        116.05
       ],
       "drill_mm": [
         0.0,
@@ -4678,8 +3231,8 @@
       "pad": "1",
       "net": "/protection_servo/SERVO_TIMER",
       "position_mm": [
-        216.29,
-        144.05
+        135.79,
+        116.05
       ],
       "drill_mm": [
         0.0,
@@ -4691,8 +3244,8 @@
       "pad": "2",
       "net": "/GND",
       "position_mm": [
-        216.29,
-        145.0
+        135.79,
+        117.0
       ],
       "drill_mm": [
         0.0,
@@ -4704,8 +3257,8 @@
       "pad": "3",
       "net": "/protection_servo/SERVO_ON",
       "position_mm": [
-        216.29,
-        145.95
+        135.79,
+        117.95
       ],
       "drill_mm": [
         0.0,
@@ -4717,8 +3270,8 @@
       "pad": "4",
       "net": "/protection_servo/SERVO_GATE_DRIVE",
       "position_mm": [
-        219.71,
-        145.95
+        139.21,
+        117.95
       ],
       "drill_mm": [
         0.0,
@@ -4730,8 +3283,8 @@
       "pad": "5",
       "net": "/protection_servo/SERVO_SENSE",
       "position_mm": [
-        219.71,
-        145.0
+        139.21,
+        117.0
       ],
       "drill_mm": [
         0.0,
@@ -4743,8 +3296,8 @@
       "pad": "6",
       "net": "/+6V_SERVO_RAW",
       "position_mm": [
-        219.71,
-        144.05
+        139.21,
+        116.05
       ],
       "drill_mm": [
         0.0,
@@ -4753,8 +3306,12 @@
     }
   ],
   "bom_attribute_parity": {
-    "scope": "All 82 circuit components; H1-H4 are separately checked board-only mechanical holes.",
+    "scope": "All 62 circuit components; H1-H4 are separately checked board-only mechanical holes.",
     "xml_excluded_references": [
+      "J101",
+      "J2",
+      "J201",
+      "J303",
       "TP101",
       "TP102",
       "TP103",
@@ -4767,6 +3324,10 @@
       "TP602"
     ],
     "pcb_excluded_references": [
+      "J101",
+      "J2",
+      "J201",
+      "J303",
       "TP101",
       "TP102",
       "TP103",
@@ -4792,31 +3353,7 @@
         "included_in_purchasing_bom": true
       },
       {
-        "reference": "C102",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "C103",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "C104",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
         "reference": "C105",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "C106",
         "xml_excluded_from_bom": false,
         "pcb_excluded_from_bom": false,
         "included_in_purchasing_bom": true
@@ -4834,31 +3371,7 @@
         "included_in_purchasing_bom": true
       },
       {
-        "reference": "C202",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "C203",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "C204",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
         "reference": "C205",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "C206",
         "xml_excluded_from_bom": false,
         "pcb_excluded_from_bom": false,
         "included_in_purchasing_bom": true
@@ -4907,18 +3420,6 @@
       },
       {
         "reference": "C604",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "D101",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "D201",
         "xml_excluded_from_bom": false,
         "pcb_excluded_from_bom": false,
         "included_in_purchasing_bom": true
@@ -4990,6 +3491,12 @@
         "included_in_purchasing_bom": true
       },
       {
+        "reference": "J101",
+        "xml_excluded_from_bom": true,
+        "pcb_excluded_from_bom": true,
+        "included_in_purchasing_bom": false
+      },
+      {
         "reference": "J11",
         "xml_excluded_from_bom": false,
         "pcb_excluded_from_bom": false,
@@ -4997,9 +3504,15 @@
       },
       {
         "reference": "J2",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
+        "xml_excluded_from_bom": true,
+        "pcb_excluded_from_bom": true,
+        "included_in_purchasing_bom": false
+      },
+      {
+        "reference": "J201",
+        "xml_excluded_from_bom": true,
+        "pcb_excluded_from_bom": true,
+        "included_in_purchasing_bom": false
       },
       {
         "reference": "J3",
@@ -5014,34 +3527,10 @@
         "included_in_purchasing_bom": true
       },
       {
-        "reference": "J302",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
         "reference": "J303",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "J304",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "J305",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "J306",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
+        "xml_excluded_from_bom": true,
+        "pcb_excluded_from_bom": true,
+        "included_in_purchasing_bom": false
       },
       {
         "reference": "J4",
@@ -5051,18 +3540,6 @@
       },
       {
         "reference": "J7",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "L101",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "L201",
         "xml_excluded_from_bom": false,
         "pcb_excluded_from_bom": false,
         "included_in_purchasing_bom": true
@@ -5081,30 +3558,6 @@
       },
       {
         "reference": "Q601",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "R101",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "R102",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "R201",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "R202",
         "xml_excluded_from_bom": false,
         "pcb_excluded_from_bom": false,
         "included_in_purchasing_bom": true
@@ -5243,18 +3696,6 @@
       },
       {
         "reference": "U1",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "U101",
-        "xml_excluded_from_bom": false,
-        "pcb_excluded_from_bom": false,
-        "included_in_purchasing_bom": true
-      },
-      {
-        "reference": "U201",
         "xml_excluded_from_bom": false,
         "pcb_excluded_from_bom": false,
         "included_in_purchasing_bom": true

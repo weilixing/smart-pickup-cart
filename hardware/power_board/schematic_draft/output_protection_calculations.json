@@ -75,6 +75,7 @@
     "scope": "excludes fault detection and gate turn-off transients; intermittent faults can accumulate TIMER charge and latch sooner"
   },
   "on_divider": {
+    "scope": "Divider sensitivity at an assumed 4.841 V only. No UBEC output minimum is guaranteed here. Measure both RAW inputs under load and transients.",
     "raw_min_assumption_V": 4.841,
     "top_ohm": 20000,
     "bottom_ohm": 10000,

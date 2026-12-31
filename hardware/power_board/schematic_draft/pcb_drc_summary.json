@@ -11,11 +11,11 @@
   },
   "rule_counts": {},
   "source_sha256": {
-    "pickup_power_draft.kicad_pcb": "430591040aa7fa169689ee8b414d071eae4806992f2a795f381767120840eeb8",
-    "pickup_power_draft.kicad_pro": "31e24a4ab8523d9ab99f52904db0680227fc798ea302f725ca647334906d838a",
+    "pickup_power_draft.kicad_pcb": "d514f36115d3c2bf1b3f986666f513040231665c34c97f88ee53e2539f1d9908",
+    "pickup_power_draft.kicad_pro": "93879199106e9790c83165b6f4ab65274973f36bea34d53b1f67b3b8fdee1e0d",
     "pickup_power_draft.kicad_dru": "c46f5eecc6cb9c2cf47c5585dd298f6db24bad904ce0c916074184ddc815451c",
-    "pickup_power_draft.kicad_sch": "a1b3e0cbac1ba326afae9c11556ec3de00660e706ff53ea9b63b0e4c49b2ef9c",
-    "pickup_power_draft.xml": "bf37339beb26ec3722314c2b08c337d6608f7b7e6f990035768fe475b7c0eada"
+    "pickup_power_draft.kicad_sch": "6814e19566c5e8f2407199ec500009c0e8bd5966a72fce3c085b0d5ff7f66741",
+    "pickup_power_draft.xml": "a0a65180e8dff5cf8f8608a7be88a6ea7e6f943f37da2efd93fb08eed790342f"
   },
   "remaining_work": "Confirm chassis and harness fit, exact load and component ratings, RA8 supply entry, motor regeneration, fuse coordination, power/thermal and fault behavior before manufacturing release."
 }
