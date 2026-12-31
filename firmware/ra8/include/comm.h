@@ -11,12 +11,15 @@ typedef struct {
     int16_t cmd_wz_mrad_s;
     uint8_t arm_seq_req;       /* 0xFF=无新请求 */
     uint8_t voice_index_req;   /* 0xFF=无 */
-    uint32_t last_rx_ms;
+    uint32_t last_rx_ms;       /* 仅有效控制帧或心跳 */
+    uint32_t last_velocity_ms;
+    bool velocity_valid;
 } host_cmd_t;
 
 void comm_init(void);
 void comm_poll_rx(void);                 /* 主循环或 UART 中断后调用 */
 const host_cmd_t *comm_cmd(void);
+bool comm_take_estop(void);            /* 同批帧后续切换模式也不能吞掉急停 */
 void comm_clear_arm_req(void);
 void comm_clear_voice_req(void);
 

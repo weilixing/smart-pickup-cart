@@ -46,37 +46,52 @@ elif command -v stress >/dev/null 2>&1; then
 else
   echo "未安装 stress-ng，改用 Python 简易压测..."
   python3 - <<'PY'
-import time, threading, os
+import time, multiprocessing, os
 def burn():
-    end = time.time() + 15
+    end = time.monotonic() + 15
     x = 0.0
-    while time.time() < end:
+    while time.monotonic() < end:
         x = x * 1.0000001 + 1.2345
     return x
 n = os.cpu_count() or 4
-ts = [threading.Thread(target=burn) for _ in range(n)]
-t0 = time.time()
+ts = [multiprocessing.Process(target=burn) for _ in range(n)]
+t0 = time.monotonic()
 for t in ts: t.start()
 for t in ts: t.join()
-print(f"Python burn {n} threads done in {time.time()-t0:.1f}s")
+print(f"Python burn {n} processes done in {time.monotonic()-t0:.1f}s")
 PY
 fi
 
 echo
 echo "========== 4. 磁盘顺序写（粗测） =========="
-TMP=/tmp/opi_bench_$$
+bench_dir=$(mktemp -d "${TMPDIR:-/tmp}/opi-bench.XXXXXXXX")
+PUB_PID=
+cleanup_bench() {
+  if [[ -n "$PUB_PID" ]]; then
+    kill "$PUB_PID" 2>/dev/null || true
+    wait "$PUB_PID" 2>/dev/null || true
+    PUB_PID=
+  fi
+  rm -f -- "$bench_dir/disk-test" "$bench_dir/topic.log"
+  rmdir -- "$bench_dir" || true
+}
+trap cleanup_bench EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+TMP="$bench_dir/disk-test"
 dd if=/dev/zero of="$TMP" bs=8M count=64 status=progress 2>&1 | tail -3
 rm -f "$TMP"
 
 echo
 echo "========== 5. ROS2 topic 吞吐冒烟（约 10 秒） =========="
 if command -v ros2 >/dev/null 2>&1; then
-  ros2 topic pub -r 50 /bench/twist geometry_msgs/msg/Twist "{linear: {x: 0.1}}" >/tmp/opi_pub.log 2>&1 &
+  ros2 topic pub -r 50 /bench/twist geometry_msgs/msg/Twist "{linear: {x: 0.1}}" >"$bench_dir/topic.log" 2>&1 &
   PUB_PID=$!
   sleep 1
   timeout 8 ros2 topic hz /bench/twist 2>&1 | tail -5 || true
   kill "$PUB_PID" 2>/dev/null || true
   wait "$PUB_PID" 2>/dev/null || true
+  PUB_PID=
 else
   echo "跳过：无 ros2"
 fi
@@ -89,5 +104,5 @@ echo "  - 内存建议可用 > 2.5GB（跑 slam+nav2 更舒服 > 4GB）"
 echo "  - CPU 压测 20s 内不整机卡死、无明显狂降频"
 echo "  - ros2 topic hz 在 50Hz pub 下能接近 50Hz"
 echo "YDLIDAR X3 + slam_toolbox 一般 AIpro 扛得住；Nav2 全开建议先用默认参数、降代价地图频率。"
-echo "8T NPU 留给后期视觉；建图导航主要吃 CPU/RAM。"
+echo "NPU 留给后期视觉；建图导航主要吃 CPU/RAM。"
 echo "========== 结束 =========="

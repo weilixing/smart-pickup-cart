@@ -39,9 +39,9 @@ void line_update(void)
 
     if (active == 0 || sum < 1.0f) {
         g_status.on_line = 0;
-        g_status.error_mm = (int16_t)g_last_err; /* 丢线时保持上次偏差方向，便于回线 */
+        g_status.error_mm = (int16_t)g_last_err; /* 只回报上次偏差，不盲转 */
         g_lin = 0;
-        g_ang = (int16_t)(g_last_err > 0 ? 600 : -600);
+        g_ang = 0;
         return;
     }
 

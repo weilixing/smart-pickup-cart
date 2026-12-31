@@ -38,7 +38,6 @@ void motor_estop(void)
     for (int i = 0; i < 4; i++) {
         g.target[i] = g.cmd[i] = g.integ[i] = 0;
     }
-    board_motor_set_duty(0, 0);
     board_motor_set_duty4(0, 0, 0, 0);
 }
 
@@ -90,8 +89,9 @@ void motor_update_1khz(void)
     const float dt = 1.0f / (float)MOTOR_CTRL_HZ;
     int32_t el = board_encoder_left();
     int32_t er = board_encoder_right();
-    int32_t dl = el - g.last_enc_l;
-    int32_t dr = er - g.last_enc_r;
+    /* 计数器跨过 INT32_MAX 时使用模 2^32 的最短增量。 */
+    int32_t dl = (int32_t)((uint32_t)el - (uint32_t)g.last_enc_l);
+    int32_t dr = (int32_t)((uint32_t)er - (uint32_t)g.last_enc_r);
     g.last_enc_l = el;
     g.last_enc_r = er;
 
@@ -108,9 +108,7 @@ void motor_update_1khz(void)
     g.w_rad_s = dtheta / dt;
 
     if (g.estop) {
-        board_motor_set_duty(0, 0);
-        board_motor_set_duty4(0, 0, 0, 0);
-        return;
+        return; /* motor_estop 已直接写入零占空比 */
     }
 
     float max_dv = ACCEL_MM_S2 * dt;
@@ -128,16 +126,21 @@ void motor_update_1khz(void)
     }
 
     board_motor_set_duty4(duty[0], duty[1], duty[2], duty[3]);
-    board_motor_set_duty((int16_t)((duty[0] + duty[2]) / 2),
-                         (int16_t)((duty[1] + duty[3]) / 2));
+}
+
+static int32_t odom_i32(float value)
+{
+    if (value >= (float)INT32_MAX) return INT32_MAX;
+    if (value <= (float)INT32_MIN) return INT32_MIN;
+    return (int32_t)value;
 }
 
 void motor_get_odom(proto_odom_t *out)
 {
-    out->x_mm = (int32_t)g.x_mm;
-    out->y_mm = (int32_t)g.y_mm;
-    out->theta_mrad = (int32_t)(g.theta_rad * 1000.0f);
-    out->vx_mm_s = (int16_t)g.vx_mm_s;
-    out->vy_mm_s = (int16_t)g.vy_mm_s;
-    out->w_mrad_s = (int16_t)(g.w_rad_s * 1000.0f);
+    out->x_mm = odom_i32(g.x_mm);
+    out->y_mm = odom_i32(g.y_mm);
+    out->theta_mrad = odom_i32(g.theta_rad * 1000.0f);
+    out->vx_mm_s = (int16_t)clampf(g.vx_mm_s, INT16_MIN, INT16_MAX);
+    out->vy_mm_s = (int16_t)clampf(g.vy_mm_s, INT16_MIN, INT16_MAX);
+    out->w_mrad_s = (int16_t)clampf(g.w_rad_s * 1000.0f, INT16_MIN, INT16_MAX);
 }

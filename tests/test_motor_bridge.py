@@ -245,5 +245,87 @@ class MotorBridgeTests(unittest.TestCase):
         self.assertAlmostEqual(node._odom_pub.messages[0].pose.pose.position.x, 0.1)
 
 
+    def test_lost_task_heartbeat_stops_without_rearming_on_late_tick(self):
+        node = self.make_node()
+        node._task_fault = RecordingPublisher()
+        with patch.object(bridge.time, "monotonic", return_value=10.0) as clock:
+            node._on_mode(UInt8(data=2))
+            clock.return_value = 10.4
+            node._on_task_tick(bridge.Empty())
+            clock.return_value = 10.8
+            node._send_heartbeat()
+            self.assertEqual(node._mode, 2)
+            clock.return_value = 11.0
+            node._send_heartbeat()
+            node._on_task_tick(bridge.Empty())
+        self.assertEqual(node._mode, 3)
+        self.assertEqual(len(node._task_fault.messages), 1)
+        self.assertEqual(self.commands(node)[-1], (protocol.CMD_SET_MODE, b"\x03"))
+        node._on_arm_seq(UInt8(data=1))
+        self.assertNotIn(protocol.CMD_ARM_SEQ, [cmd for cmd, _ in self.commands(node)])
+
+    def test_late_tick_cannot_revive_expired_task_before_timer_fires(self):
+        node = self.make_node()
+        with patch.object(bridge.time, "monotonic", return_value=10.0) as clock:
+            node._on_mode(UInt8(data=2))
+            clock.return_value = 10.5
+            node._on_task_tick(bridge.Empty())
+            self.assertEqual(node._mode, 3)
+
+    def test_read_failure_stops_both_directions(self):
+        node = self.make_node()
+        node._task_fault = RecordingPublisher()
+        ser = node._ser
+        ser.read = Mock(side_effect=OSError("lost UART"))
+        node._read_loop()
+        node._send_heartbeat()
+        self.assertFalse(ser.is_open)
+        self.assertIsNone(node._ser)
+        self.assertEqual(len(node._task_fault.messages), 1)
+        self.assertEqual(ser.frames, [protocol.pack_set_mode(3), protocol.pack_set_vel(0, 0, 0)])
+
+    def test_noise_cannot_keep_broken_return_channel_alive(self):
+        node = self.make_node()
+        ser = node._ser
+        ser.read = Mock(side_effect=[b"noise", b"noise", b"noise"])
+        with patch.object(bridge.time, "monotonic", return_value=0.0) as clock:
+            def receive(_size):
+                clock.return_value += 0.5
+                return b"noise"
+            ser.read.side_effect = receive
+            node._read_loop()
+        self.assertEqual(ser.read.call_count, 2)
+        self.assertFalse(ser.is_open)
+        self.assertFalse(node._running)
+
+    def test_write_error_or_short_write_latches_link_off(self):
+        for failure in (OSError("timeout"), 1):
+            with self.subTest(failure=failure):
+                node = self.make_node()
+                ser = node._ser
+                node._task_fault = RecordingPublisher()
+                ser.write = Mock(side_effect=[failure, OSError("bad link"), 11])
+                node._send_heartbeat()
+                node._on_cmd_vel(velocity(0.2))
+                node._send_velocity()
+                self.assertFalse(ser.is_open)
+                self.assertEqual(len(node._task_fault.messages), 1)
+                self.assertEqual([c.args[0] for c in ser.write.call_args_list], [
+                    protocol.pack_heartbeat(), protocol.pack_set_mode(3),
+                    protocol.pack_set_vel(0, 0, 0),
+                ])
+
+    def test_invalid_feedback_does_not_complete_actions(self):
+        node = self.make_node()
+        node._arm_state_pub = RecordingPublisher()
+        node._voice_done_pub = RecordingPublisher()
+        for raw in (b"\x02\x01\x01", b"\x01\x01\x02", b"\x00\x07\x01"):
+            node._dispatch(protocol.CMD_ARM_STATE, raw)
+        for raw in (b"", b"\xff", b"\x01\x01"):
+            node._dispatch(protocol.CMD_VOICE_DONE, raw)
+        self.assertFalse(node._arm_state_pub.messages)
+        self.assertFalse(node._voice_done_pub.messages)
+
+
 if __name__ == "__main__":
     unittest.main()

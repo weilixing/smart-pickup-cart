@@ -2,14 +2,13 @@
 <package format="3">
   <name>motor_bridge</name>
   <version>0.1.0</version>
-  <description>OrangePi 与 RA8 之间的串口桥：cmd_vel 下发，里程计 / IMU / RFID / 顶升状态上报</description>
+  <description>OrangePi 与 RA8 之间的串口桥：cmd_vel 下发，里程计、循迹、障碍物、机械臂和语音反馈</description>
   <maintainer email="lixing@example.com">lixing</maintainer>
   <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>geometry_msgs</depend>
   <depend>nav_msgs</depend>
-  <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
   <depend>tf2_ros</depend>
 

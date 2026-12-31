@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-/* 在 e2 studio 生成工程后，用 FSP API 实现本文件中的函数（见 src/board_hal_fsp.c.example） */
+/* 在 e2 studio 生成工程后，用 FSP API 实现本文件中的函数（见 src/board_hal_fsp.c 及 README） */
 
 void     board_init(void);
 uint32_t board_millis(void);
@@ -43,7 +43,7 @@ typedef struct {
     uint32_t write_errors;
 } board_uart_tx_stats_t;
 board_uart_tx_stats_t board_host_uart_tx_stats(void);
-int  board_host_uart_read(uint8_t *data, uint16_t max_len); /* 返回读到的字节数 */
+int  board_host_uart_read(uint8_t *data, uint16_t max_len); /* 返回读到的字节数，负值表示接收丢失，需重新同步 */
 
 /* SYN6288 所在 UART（可与 host 分开） */
 void board_voice_uart_write(const uint8_t *data, uint16_t len);

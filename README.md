@@ -61,7 +61,7 @@ cd ros2_ws && colcon build && source install/setup.bash
 ros2 launch pickup_bringup teleop.launch.py serial_port:=/dev/ttyAMA2
 ```
 
-无 ROS 串口遥控（推荐先做）：
+**先断开电机和舵机动力。** 以下命令分别独占串口使用，先退出 ROS 桥接器。速度回显测试只配合无电机的示例固件。键盘遥控要持续按键，250 ms 无方向键更新会请求停车。
 
 ```bash
 python3 scripts/uart_cmdvel_test.py /dev/ttyAMA2
@@ -76,6 +76,12 @@ RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）�
 
 ## 控制与故障处理
 
+[全项目复核和测试记录](docs/code_review.md) · [串口协议与恢复步骤](docs/serial_protocol.md)
+
+**桥接器、任务节点和固件配套更新。** 任务模式要求编排器每 50 ms 发送 `/mcu/task_keepalive`，桥接器连续 500 ms 未收到就请求模式 3。活动任务接受 `/start_delivery=false` 取消。单段循迹默认不超过 60 秒，站点消息中断 1 秒也会失败。桥接器收不到有效上行帧达 1 秒、串口断开或写入不完整时会尝试发送停车帧并关闭串口。排除故障后重启桥接器，切勿把软件信号当作实际制动确认。
+
+FSP 主应用未配置系统时钟时拒收动作。仅在核实 1 kHz、32 位 FreeRTOS 时基后才可启用 `PICKUP_FSP_FREERTOS_TICK=1`。[固件接入说明](firmware/ra8/README.md)
+
 - `motor_bridge` 的 `cmd_timeout` 默认 **0.25 秒**。超过该时间未收到新的 `/cmd_vel`，下一个发送周期会下发零速度；默认发送周期为 50 ms。模式切换会清空旧速度，返回遥控模式后必须发送新指令。遥控/导航程序应持续发布指令，例如 20 Hz。
 - 心跳固定 **10 Hz**，在任务模式下仍发送；RA8 的 500 ms 通信超时保持不变。速度指令过期与通信断开是两种独立的停车条件。
 - 桥接器默认同步发布 `/odom` 和 `odom → base_footprint` 动态 TF。若由 EKF 等其他节点负责这段 TF，在桥接器启动时设置 `publish_odom_tf:=false`，避免重复发布。
@@ -89,8 +95,7 @@ RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）�
 
 ```bash
 source /opt/ros/humble/setup.bash
-python3 scripts/test_protocol.py
-python3 -m pytest -q
+bash scripts/verify_offline.sh
 ```
 
 回归测试使用内存串口、ROS 消息/单线程执行器和可控 FSP/HAL，不打开硬件串口。覆盖速度超时、回调反馈、状态机异常、TF、导航参数和固件发送队列；Nav2 未安装时，依赖它的参数重写测试会明确跳过。

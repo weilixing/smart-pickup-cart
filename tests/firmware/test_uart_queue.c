@@ -6,6 +6,13 @@
 #include "comm.h"
 
 int g_uart0_ctrl, g_uart0_cfg;
+#if defined(PICKUP_FSP_FREERTOS_TICK) && PICKUP_FSP_FREERTOS_TICK
+#include "FreeRTOS.h"
+#include "task.h"
+static TickType_t ticks;
+TickType_t xTaskGetTickCount(void) { return ticks; }
+void vTaskDelay(TickType_t delay) { ticks += delay; }
+#endif
 static const uint8_t *pending;
 static uint32_t pending_len;
 static uint8_t sent[128][64];
@@ -121,6 +128,33 @@ int main(void)
     uint8_t too_large[65] = {0};
     assert(!board_host_uart_write(too_large, sizeof(too_large)));
     assert(board_host_uart_tx_stats().rejected_frames == 6);
+    reset();
+    uint8_t chunk[64];
+    uart_callback_args_t received = {.event = UART_EVENT_RX_CHAR};
+#if defined(PICKUP_FSP_FREERTOS_TICK) && PICKUP_FSP_FREERTOS_TICK
+    ticks = UINT32_MAX - 10u;
+    uint32_t before = board_millis();
+    board_delay_ms(20);
+    assert(board_millis() == 9u && board_millis() - before == 20u);
+    for (unsigned i = 0; i < 257; ++i) {
+        received.data = i;
+        uart0_callback(&received);
+    }
+    assert(board_host_uart_read(chunk, sizeof(chunk)) < 0);
+    assert(board_host_uart_read(chunk, sizeof(chunk)) == 0);
+    for (unsigned round = 0; round < 1025; ++round) {
+        for (unsigned i = 0; i < sizeof(chunk); ++i) {
+            received.data = i;
+            uart0_callback(&received);
+        }
+        assert(board_host_uart_read(chunk, sizeof(chunk)) == (int)sizeof(chunk));
+        for (unsigned i = 0; i < sizeof(chunk); ++i) assert(chunk[i] == i);
+    }
+#else
+    uart0_callback(&received);
+    assert(board_millis() == 0);
+    assert(board_host_uart_read(chunk, sizeof(chunk)) < 0);
+#endif
     puts("UART copy, ordering, completion, retry, capacity and wraparound: OK");
     return 0;
 }

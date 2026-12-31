@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-for package in ("arm_controller", "voice_announce", "task_orchestrator"):
+for package in ("arm_controller", "voice_announce", "task_orchestrator", "motor_bridge"):
     sys.path.insert(0, str(ROOT / "ros2_ws" / "src" / package))
 
 rclpy = pytest.importorskip("rclpy")
@@ -21,7 +21,7 @@ from rclpy.executors import SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.task import Future
-from std_msgs.msg import String, UInt8, UInt8MultiArray
+from std_msgs.msg import Bool, Empty, String, UInt8, UInt8MultiArray
 from std_srvs.srv import Trigger
 
 from arm_controller.arm_controller_node import ArmController
@@ -71,10 +71,14 @@ class _Harness:
 @pytest.fixture
 def ros(tmp_path, monkeypatch):
     monkeypatch.setenv("ROS_LOG_DIR", str(tmp_path / "ros_logs"))
-    monkeypatch.setenv("ROS_AUTOMATIC_DISCOVERY_RANGE", "LOCALHOST")
+    if os.environ.get("ROS_DISTRO") == "humble":
+        monkeypatch.setenv("ROS_LOCALHOST_ONLY", "1")
+    else:
+        monkeypatch.setenv("ROS_AUTOMATIC_DISCOVERY_RANGE", "LOCALHOST")
     monkeypatch.setenv("ROS_DOMAIN_ID", str(100 + os.getpid() % 80))
     # A unique namespace keeps these tests away from normal robot topics.
-    rclpy.init(args=["--ros-args", "-r", f"__ns:=/action_test_{os.getpid()}"])
+    rclpy.init(args=["--ros-args", "-r", f"__ns:=/action_test_{os.getpid()}",
+                     "-p", "port:=mock"])
     harness = _Harness()
     try:
         yield harness
@@ -300,3 +304,188 @@ def test_orchestrator_service_errors_and_timeout_finish_cleanly(ros, failure):
     assert node._arm_future is None and node._arm_client is None
     if failure == "timeout":
         assert future.cancelled()
+
+
+def _task(ros):
+    node = ros.add(Orchestrator())
+    modes, heartbeats = [], []
+    ros.probe.create_subscription(UInt8, "mcu/mode", lambda m: modes.append(m.data), 10)
+    ros.probe.create_subscription(Empty, "mcu/task_keepalive", heartbeats.append, 1)
+    ros.until(lambda: node._mode_pub.get_subscription_count() > 0
+              and node._keepalive_pub.get_subscription_count() > 0)
+    return node, modes, heartbeats
+
+
+def test_task_lost_station_stream_stops_even_if_simulation_clock_paused(ros):
+    node, modes, heartbeats = _task(ros)
+    _set(node, use_sim_time=True, line_status_timeout=0.25)
+    node._on_start(Bool(data=True))
+    ros.until(lambda: len(heartbeats) >= 2)
+    ros.until(lambda: modes == [2, 3])
+    assert node._state == State.FAILED
+    ros.spin()
+    last = len(heartbeats)
+    ros.spin()
+    assert len(heartbeats) == last
+
+
+@pytest.mark.parametrize("state", list(Orchestrator.LINE_TARGETS))
+def test_line_deadline_rejects_late_arrival_despite_regular_telemetry(ros, state):
+    node, modes, _ = _task(ros)
+    node._begin_line(state)
+    end = node._line_deadline
+    node._on_station(UInt8(data=0))
+    assert node._line_deadline == end
+    # Delayed arrival is processed before the next timer tick.
+    node._line_deadline = time.monotonic()
+    node._on_station(UInt8(data=node.LINE_TARGETS[state]))
+    ros.until(lambda: modes == [2, 3])
+    assert node._state == State.FAILED and node._pending_after_voice is None
+
+
+def test_task_captures_short_station_pulse_and_cancels_announcement(ros):
+    node, modes, _ = _task(ros)
+    start = ros.publisher(Bool, "start_delivery")
+    start.publish(Bool(data=True))
+    ros.until(lambda: modes == [2])
+    node._on_station(UInt8(data=1))
+    node._on_station(UInt8(data=0))
+    assert node._state == State.WAIT_ANNOUNCE
+    start.publish(Bool(data=False))
+    ros.until(lambda: modes == [2, 0, 3])
+    node._on_voice_done(UInt8(data=1))
+    assert node._state == State.FAILED and node._arm_future is None
+
+
+def test_task_rejects_bad_line_timeout_before_motion(ros):
+    node, modes, _ = _task(ros)
+    _set(node, line_timeout=0.0)
+    node._on_start(Bool(data=True))
+    ros.until(lambda: modes == [3])
+    assert node._state == State.FAILED
+
+
+def test_task_fault_cancels_pending_arm_service_without_stop_loop(ros):
+    node, modes, _ = _task(ros)
+    fault = ros.publisher(Empty, "mcu/task_fault")
+    future = Future()
+    node._arm_pick = SimpleNamespace(service_is_ready=lambda: True, call_async=lambda _: future)
+    node._start_pick()
+    fault.publish(Empty())
+    ros.until(lambda: modes == [3])
+    assert future.cancelled() and node._state == State.FAILED
+    fault.publish(Empty())
+    ros.spin()
+    assert modes == [3]
+
+
+def test_cancelled_arm_request_is_detected_without_waiting_full_timeout(ros):
+    node, modes, _ = _task(ros)
+    future = Future()
+    node._arm_pick = SimpleNamespace(service_is_ready=lambda: True, call_async=lambda _: future)
+    node._start_pick()
+    future.cancel()
+    node._tick()
+    assert node._state == State.FAILED and node._arm_future is None
+    ros.until(lambda: modes == [3])
+
+
+def test_arm_feedback_gap_cannot_be_hidden_by_late_success(ros):
+    arm, _, commands = _arm(ros)
+    result = ros.client("arm/pick").call_async(Trigger.Request())
+    ros.until(lambda: commands == [1])
+    arm._on_state(UInt8MultiArray(data=[1, 1, 1]))
+    arm._last_state_at -= 1.5
+    arm._on_state(UInt8MultiArray(data=[0, 1, 1]))
+    ros.until(result.done)
+    assert not result.result().success and arm._faulted
+
+
+def test_arm_and_voice_watchdogs_survive_paused_ros_time(ros):
+    arm, _, commands = _arm(ros)
+    voice, plays, _ = _voice(ros, timeout=0.20)
+    client = ros.client("arm/pick")
+    _set(arm, use_sim_time=True, status_timeout=0.25)
+    _set(voice, use_sim_time=True)
+    arm._on_state(UInt8MultiArray(data=[0, 0, 1]))
+    result = client.call_async(Trigger.Request())
+    speech = voice.play("home")
+    ros.until(lambda: commands == [1] and plays == [6])
+    ros.until(lambda: result.done() and speech.done())
+    assert not result.result().success and not speech.result()[0]
+    assert arm._faulted and voice._faulted
+
+
+def test_task_fault_flushes_voice_and_invalidates_active_arm(ros):
+    arm, states, commands = _arm(ros)
+    voice, plays, done = _voice(ros)
+    fault = ros.publisher(Empty, "mcu/task_fault")
+    ros.until(lambda: fault.get_subscription_count() == 2)
+    result = ros.client("arm/place").call_async(Trigger.Request())
+    active = voice.play("place_done")
+    queued = voice.play("returning")
+    ros.until(lambda: commands == [2] and plays == [4])
+    fault.publish(Empty())
+    ros.until(lambda: result.done() and active.done() and queued.done())
+    assert not result.result().success
+    assert not active.result()[0] and not queued.result()[0]
+    states.publish(UInt8MultiArray(data=[0, 2, 1]))
+    done.publish(UInt8(data=4))
+    ros.spin()
+    assert arm._faulted and voice._faulted
+    assert plays == [4]
+
+
+def test_bridge_stops_when_task_executor_stalls(ros, monkeypatch):
+    from motor_bridge import motor_bridge_node
+    # Fail construction rather than ever opening a UART if mock config is lost.
+    monkeypatch.setattr(motor_bridge_node, "serial", None)
+    bridge = ros.add(motor_bridge_node.MotorBridge())
+    assert bridge._mock
+    node, modes, _ = _task(ros)
+    ros.until(lambda: node._keepalive_pub.get_subscription_count() == 2
+              and bridge._task_fault.get_subscription_count() > 0)
+    node._on_start(Bool(data=True))
+    ros.until(lambda: bridge._mode == 2)
+    first = bridge._last_task_tick
+    ros.until(lambda: bridge._last_task_tick is not None and bridge._last_task_tick > first)
+    # Leave the bridge executor and its serial heartbeat alive without the task.
+    ros.executor.remove_node(node)
+    ros.until(lambda: bridge._mode == 3)
+    ros.executor.add_node(node)
+    ros.until(lambda: node._state == State.FAILED and modes == [2, 3])
+    ros.spin()
+    assert bridge._mode == 3 and modes == [2, 3]
+
+
+def test_delivery_round_trip_with_arm_and_voice_feedback(ros):
+    node, modes, _ = _task(ros)
+    _, states, commands = _arm(ros)
+    _, plays, done = _voice(ros)
+    stations = ros.publisher(UInt8, "line/station")
+    ros.until(lambda: node._arm_pick.service_is_ready() and node._arm_place.service_is_ready()
+              and node._voice_pub.get_subscription_count() > 0)
+    node._on_start(Bool(data=True))
+
+    def finish_speech(index):
+        ros.until(lambda: plays == list(range(1, index + 1)))
+        done.publish(UInt8(data=index))
+
+    def finish_arm(seq):
+        ros.until(lambda: commands == list(range(1, seq + 1)))
+        states.publish(UInt8MultiArray(data=[1, seq, 1]))
+        states.publish(UInt8MultiArray(data=[0, seq, 1]))
+
+    stations.publish(UInt8(data=1))
+    finish_speech(1)
+    finish_arm(1)
+    ros.until(lambda: node._state == State.LINE_TO_DROP)
+    stations.publish(UInt8(data=2))
+    finish_speech(2)
+    finish_speech(3)
+    finish_arm(2)
+    ros.until(lambda: node._state == State.LINE_HOME)
+    stations.publish(UInt8(data=3))
+    for index in (4, 5, 6):
+        finish_speech(index)
+    ros.until(lambda: modes == [2, 0, 2, 0, 2, 0] and node._state == State.IDLE)

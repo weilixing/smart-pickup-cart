@@ -5,8 +5,9 @@ import time
 import rclpy
 from geometry_msgs.msg import Quaternion, TransformStamped, Twist
 from nav_msgs.msg import Odometry
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
-from std_msgs.msg import Bool, Float32, String, UInt8, UInt8MultiArray
+from std_msgs.msg import Bool, Empty, Float32, String, UInt8, UInt8MultiArray
 from tf2_ros import TransformBroadcaster
 
 from . import protocol
@@ -36,6 +37,8 @@ class MotorBridge(Node):
 
     # MCU 的通信超时为 500 ms；任务模式也必须保持足够频率的心跳。
     HEARTBEAT_PERIOD = 0.1
+    TASK_TIMEOUT = 0.5
+    RX_TIMEOUT = 1.0
 
     def __init__(self) -> None:
         super().__init__("motor_bridge")
@@ -56,18 +59,14 @@ class MotorBridge(Node):
         baud = int(self.get_parameter("baud").value)
         self._mock = port.lower() in ("mock", "none", "")
         self._write_lock = threading.Lock()
-        self._parser = protocol.FrameParser()
+        self._parser = protocol.FrameParser(mcu_feedback=True)
+        self._last_task_tick = None
         self._last_cmd = Twist()
         self._last_cmd_at = None
         self._mode = 1
         self._ser = None
         self._reader = None
         self._running = True
-
-        if not self._mock:
-            if serial is None:
-                raise RuntimeError("缺少 pyserial：sudo apt install python3-serial")
-            self._ser = serial.Serial(port, baud, timeout=0.1)
 
         self._odom_pub = self.create_publisher(Odometry, "odom", 10)
         self._tf_broadcaster = (
@@ -86,43 +85,82 @@ class MotorBridge(Node):
         self._voice_done_pub = self.create_publisher(UInt8, "voice/done", 10)
         self._ack_pub = self.create_publisher(String, "mcu/ack", 10)
 
-        self.create_subscription(Twist, "cmd_vel", self._on_cmd_vel, 10)
+        self._task_fault = self.create_publisher(Empty, "mcu/task_fault", 10)
+        self.create_subscription(Empty, "mcu/task_keepalive", self._on_task_tick, 1)
+        # Do not replay a queue of old velocities after an executor delay.
+        self.create_subscription(Twist, "cmd_vel", self._on_cmd_vel, 1)
         self.create_subscription(UInt8, "mcu/mode", self._on_mode, 10)
         self.create_subscription(UInt8, "arm/seq", self._on_arm_seq, 10)
         self.create_subscription(UInt8, "voice/play", self._on_voice, 10)
 
-        self.create_timer(1.0 / rate, self._send_velocity)
-        self.create_timer(self.HEARTBEAT_PERIOD, self._send_heartbeat)
+        steady = Clock(clock_type=ClockType.STEADY_TIME)
+        self.create_timer(1.0 / rate, self._send_velocity, clock=steady)
+        self.create_timer(self.HEARTBEAT_PERIOD, self._send_heartbeat, clock=steady)
 
-        if not self._mock:
-            self._reader = threading.Thread(target=self._read_loop, daemon=True)
-            self._reader.start()
-            # 清除 MCU 中上一会话可能留下的速度，再进入遥控模式。
+        if self._mock:
+            self.get_logger().warn("mock 模式不打开串口，只记录 cmd_vel")
+            return
+        if serial is None:
+            raise RuntimeError("缺少 pyserial，请安装 python3-serial")
+        self._ser = serial.Serial(port, baud, timeout=0.1, write_timeout=0.1, exclusive=True)
+        try:
             self._write(protocol.pack_set_vel(0, 0, 0))
             self._write(protocol.pack_set_mode(1))
-            self.get_logger().info(f"串口已打开 {port} @ {baud}（麦轮 SET_VEL=vx,vy,wz）")
-        else:
-            self.get_logger().warn("mock 模式：不打开串口，只记录 cmd_vel")
+            if not self._running:
+                raise RuntimeError("初始停车或模式写入失败")
+            self._reader = threading.Thread(target=self._read_loop, daemon=True)
+            self._reader.start()
+        except BaseException:
+            self._close_link()
+            raise
+        self.get_logger().info(f"串口已打开 {port} @ {baud}")
+
+    def _close_link(self) -> bool:
+        """Detach exactly once and try both stop frames even if one fails."""
+        with self._write_lock:
+            if not self._running:
+                return False
+            self._running = False
+            ser, self._ser = self._ser, None
+            if ser is not None:
+                for frame in (protocol.pack_set_mode(3), protocol.pack_set_vel(0, 0, 0)):
+                    try:
+                        ser.write(frame)
+                    except (SerialException, OSError, TypeError, ValueError):
+                        # A closed wire cannot guarantee delivery. Stop heartbeats.
+                        continue
+                try:
+                    ser.close()
+                except (SerialException, OSError, TypeError, ValueError):
+                    pass
+        return True
+
+    def _link_failed(self, reason: str) -> None:
+        if not self._close_link():
+            return
+        if self.context.ok():
+            self.get_logger().error(f"串口通信故障，已停止下发。检查设备后重启桥接器。{reason}")
+            self._task_fault.publish(Empty())
 
     def destroy_node(self):
-        self._running = False
-        ser = self._ser
-        self._ser = None
-        try:
-            if ser is not None and ser.is_open:
-                with self._write_lock:
-                    ser.write(protocol.pack_set_mode(0))
-                    ser.write(protocol.pack_set_vel(0, 0, 0))
-        except Exception:
-            pass
-        try:
-            if ser is not None and ser.is_open:
-                ser.close()
-        except Exception:
-            pass
+        self._close_link()
         if self._reader is not None and self._reader.is_alive():
             self._reader.join(timeout=0.5)
-        super().destroy_node()
+        return super().destroy_node()
+
+    def _task_expired(self, now: float) -> bool:
+        if self._mode != 2 or (self._last_task_tick is not None
+                               and now - self._last_task_tick < self.TASK_TIMEOUT):
+            return False
+        self._on_mode(UInt8(data=3))
+        self.get_logger().error("循迹任务保活超时，已请求急停")
+        return True
+
+    def _on_task_tick(self, _msg: Empty) -> None:
+        now = time.monotonic()
+        # A late heartbeat must never restart motion or override a stop.
+        if self._mode == 2 and not self._task_expired(now):
+            self._last_task_tick = now
 
     def _on_cmd_vel(self, msg: Twist) -> None:
         if self._mode != 1:
@@ -147,17 +185,23 @@ class MotorBridge(Node):
         if mode not in (0, 1, 2, 3):
             self.get_logger().warning(f"忽略未知模式 {mode}")
             return
-        if mode != self._mode:
+        previous = self._mode
+        if mode != previous:
+            self._last_task_tick = time.monotonic() if mode == 2 else None
             self._clear_velocity()
             self._write(protocol.pack_set_vel(0, 0, 0))
         self._mode = mode
         self._write(protocol.pack_set_mode(self._mode))
+        if mode == 3 and previous != 3 and self._running:
+            self._task_fault.publish(Empty())
 
     def _on_arm_seq(self, msg: UInt8) -> None:
-        self._write(protocol.pack_arm_seq(int(msg.data)))
+        if self._mode != 3 and msg.data in (0, 1, 2):
+            self._write(protocol.pack_arm_seq(int(msg.data)))
 
     def _on_voice(self, msg: UInt8) -> None:
-        self._write(protocol.pack_voice_index(int(msg.data)))
+        if msg.data != 0xFF:
+            self._write(protocol.pack_voice_index(int(msg.data)))
 
     def _send_velocity(self) -> None:
         if self._mode != 1:
@@ -177,35 +221,41 @@ class MotorBridge(Node):
         self._write(frame)
 
     def _send_heartbeat(self) -> None:
-        self._write(protocol.pack_heartbeat())
+        if not self._task_expired(time.monotonic()):
+            self._write(protocol.pack_heartbeat())
 
     def _write(self, frame: bytes) -> None:
-        ser = self._ser
-        if ser is None or not self._running:
-            return
         try:
             with self._write_lock:
-                if self._ser is None:
+                if self._ser is None or not self._running:
                     return
-                ser.write(frame)
-        except (SerialException, OSError, TypeError, ValueError):
-            pass
+                if self._ser.write(frame) != len(frame):
+                    raise OSError("串口帧未完整写入")
+        except (SerialException, OSError, TypeError, ValueError) as exc:
+            self._link_failed(str(exc))
 
     def _read_loop(self) -> None:
-        while self._running:
-            ser = self._ser
-            if ser is None:
-                break
-            try:
-                data = ser.read(256)
-            except (SerialException, OSError, TypeError, ValueError):
-                break
-            if not data:
-                continue
-            for cmd, payload in self._parser.feed(data):
-                if not self._running:
+        last_rx = time.monotonic()
+        try:
+            while self._running:
+                ser = self._ser
+                if ser is None:
                     break
-                self._dispatch(cmd, payload)
+                data = ser.read(256)
+                if not self._running:
+                    return
+                now = time.monotonic()
+                if now - last_rx >= self.RX_TIMEOUT:
+                    self._link_failed("超过 1 秒没有收到完整遥测或 ACK")
+                    return
+                for cmd, payload in self._parser.feed(data):
+                    if not self._running:
+                        return
+                    self._dispatch(cmd, payload)
+                    last_rx = now
+        except Exception as exc:
+            # Losing the reader (including a publisher error) must also stop TX.
+            self._link_failed(str(exc))
 
     def _dispatch(self, cmd: int, payload: bytes) -> None:
         if cmd == protocol.CMD_ACK:
@@ -228,10 +278,12 @@ class MotorBridge(Node):
             self._obstacle_pub.publish(msg)
         elif cmd == protocol.CMD_ARM_STATE and len(payload) == protocol.ARM_STATE_STRUCT.size:
             busy, last_seq, ok = protocol.ARM_STATE_STRUCT.unpack(payload)
+            if busy > 1 or ok > 1 or last_seq not in (0, 1, 2, 0xFF):
+                return
             self._arm_state_pub.publish(UInt8MultiArray(data=[busy, last_seq, ok]))
             self._arm_busy_pub.publish(Bool(data=bool(busy)))
             self._arm_ok_pub.publish(Bool(data=bool(ok)))
-        elif cmd == protocol.CMD_VOICE_DONE and len(payload) >= 1:
+        elif cmd == protocol.CMD_VOICE_DONE and len(payload) == 1 and payload[0] != 0xFF:
             self._voice_done_pub.publish(UInt8(data=payload[0]))
 
     def _publish_odom(self, payload: bytes, legacy: bool) -> None:
@@ -267,21 +319,19 @@ class MotorBridge(Node):
 
 def main(args=None) -> None:
     rclpy.init(args=args)
-    node = MotorBridge()
+    node = None
     try:
+        node = MotorBridge()
         rclpy.spin(node)
     except KeyboardInterrupt:
         pass
     finally:
         try:
-            node.destroy_node()
-        except Exception:
-            pass
-        try:
+            if node is not None:
+                node.destroy_node()
+        finally:
             if rclpy.ok():
                 rclpy.shutdown()
-        except Exception:
-            pass
 
 
 if __name__ == "__main__":

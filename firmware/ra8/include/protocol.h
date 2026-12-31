@@ -18,7 +18,7 @@
 #define PROTO_CMD_HEARTBEAT 0x03u
 #define PROTO_CMD_ARM_SEQ   0x10u /* uint8 seq_id: 0回零 1抓取 2投放 */
 #define PROTO_CMD_ARM_JOINT 0x11u /* uint8 joint + uint16 angle_cdeg */
-#define PROTO_CMD_VOICE     0x20u /* uint8 index 或 UTF-8 文本 */
+#define PROTO_CMD_VOICE     0x20u /* 已实现 uint8 index，0xFF 保留 */
 
 /* 上行 */
 #define PROTO_CMD_ODOM       0x81u
@@ -48,7 +48,7 @@ typedef struct __attribute__((packed)) {
     uint16_t front_mm;
     uint16_t left_mm;
     uint16_t right_mm;
-    uint8_t state; /* 0正常 1减速 2绕行 */
+    uint8_t state; /* 0正常 1减速 2绕行 3停车 */
 } proto_obstacle_t;
 
 typedef struct __attribute__((packed)) {

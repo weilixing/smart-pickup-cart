@@ -67,10 +67,23 @@ def pack_voice_index(index: int) -> bytes:
     return pack_frame(CMD_VOICE, bytes([index & 0xFF]))
 
 
+# Only accept lengths emitted by the firmware and the two UART demos in
+# receive mode. Noise in LEN must not hide the next station or timeout frame.
+FEEDBACK_LENGTHS = {
+    CMD_ODOM: (ODOM_STRUCT.size, ODOM_STRUCT_LEGACY.size),
+    CMD_LINE: (LINE_STRUCT.size,),
+    CMD_OBSTACLE: (OBSTACLE_STRUCT.size,),
+    CMD_ARM_STATE: (ARM_STATE_STRUCT.size,),
+    CMD_VOICE_DONE: (1,),
+    CMD_ACK: (1, 2, 5, 7),  # heartbeat, mode, legacy and full velocity
+}
+
+
 class FrameParser:
     """增量式帧解析器。"""
 
-    def __init__(self) -> None:
+    def __init__(self, *, mcu_feedback: bool = False) -> None:
+        self._mcu_feedback = mcu_feedback
         self._buf = bytearray()
 
     def feed(self, data: bytes):
@@ -94,6 +107,9 @@ class FrameParser:
             if len(self._buf) < 4:
                 return None
             length = self._buf[3]
+            if self._mcu_feedback and length not in FEEDBACK_LENGTHS.get(self._buf[2], ()):
+                del self._buf[0]
+                continue
             total = 4 + length + 1
             if len(self._buf) < total:
                 return None
