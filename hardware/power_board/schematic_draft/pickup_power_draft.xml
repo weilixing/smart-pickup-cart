@@ -1,0 +1,1856 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>pickup_power_draft.kicad_sch</source>
+    <date>2026-12-31T19:57:43+0800</date>
+    <tool>Eeschema 9.0.9-9.0.9~ubuntu24.04.1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>pickup_power_draft.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>input_protection.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>buck_5V.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="4" name="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>buck_6V.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="5" name="/estop_and_actuator_bus/" tstamps="/acd4c07f-1682-5fcf-84c2-3850702355e6/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>estop_and_actuator_bus.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="6" name="/battery_voltage_branches/" tstamps="/f8eb337e-efa3-5693-b770-a22a53790228/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>battery_voltage_branches.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="7" name="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>protection_ra8.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="8" name="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/">
+      <title_block>
+        <title>POWER BOARD R3 - ENGINEERING REVIEW</title>
+        <company/>
+        <rev>R3</rev>
+        <date>2026-12-31</date>
+        <source>protection_servo.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100 nF / 50 V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="input_protection"/>
+      <property name="Sheetfile" value="input_protection.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/"/>
+      <tstamps>373a4b37-97b9-5f37-8aa9-07662571dcc1</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>220 nF / 50 V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="input_protection"/>
+      <property name="Sheetfile" value="input_protection.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/"/>
+      <tstamps>99d6f20d-e99f-5104-8c26-f722c5439c0f</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>20 A PROVISIONAL</value>
+      <footprint>Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 178.6165.0001 (holder; fuse sold separately)</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 178.6165.0001 (holder; fuse sold separately)"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="input_protection"/>
+      <property name="Sheetfile" value="input_protection.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/"/>
+      <tstamps>22854137-b257-529b-87f1-d5695588cc68</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>XT60PW-M: 1- / 2+</value>
+      <footprint>Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">AMASS XT60PW-M per original V1.2 drawing; M30 substitution remains unverified</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="AMASS XT60PW-M per original V1.2 drawing; M30 substitution remains unverified"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="input_protection"/>
+      <property name="Sheetfile" value="input_protection.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/"/>
+      <tstamps>02eb8899-76fc-59e1-aea0-7a5aeee433a0</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>EXTERNAL MAIN SWITCH &gt;=20 A DC</value>
+      <footprint>PickupPowerDraft:WirePair_2p5mm2_P7p2_CableTie</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Direct wire / main switch</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:WirePair_2p5mm2_P7p2_CableTie</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="Direct wire / main switch"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="input_protection"/>
+      <property name="Sheetfile" value="input_protection.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/"/>
+      <tstamps>c8e529ca-199c-5b2b-836d-261fd1c6756e</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>CSD18536KCS CANDIDATE</value>
+      <footprint>PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">CSD18536KCS</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="MPN_Candidate" value="CSD18536KCS"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="input_protection"/>
+      <property name="Sheetfile" value="input_protection.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/"/>
+      <tstamps>216438cf-0b02-5535-81bb-60f908f2f2c7</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>LM74500-Q1</value>
+      <footprint>Package_TO_SOT_SMD:TSOT-23-8_HandSoldering</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/lm74500-q1.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">LM74500QDDFRQ1</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-8_HandSoldering</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lm74500-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PickupPowerDraft" part="LM74500-Q1" description=""/>
+      <property name="MPN_Candidate" value="LM74500QDDFRQ1"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="input_protection"/>
+      <property name="Sheetfile" value="input_protection.kicad_sch"/>
+      <sheetpath names="/input_protection/" tstamps="/a8566805-e17c-50c6-b757-08e182a96eac/"/>
+      <tstamps>7a75ff6a-5708-5d24-a737-c2a7cb9251b2</tstamps>
+    </comp>
+    <comp ref="C101">
+      <value>470 uF / 35 V CANDIDATE</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
+      <datasheet>https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">EEUFR1V471L</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
+        <field name="Datasheet">https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN_Candidate" value="EEUFR1V471L"/>
+      <property name="Sheetname" value="buck_5V"/>
+      <property name="Sheetfile" value="buck_5V.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/"/>
+      <tstamps>6333762d-0c68-5bfe-be8e-3add209ed1dd</tstamps>
+    </comp>
+    <comp ref="C105">
+      <value>560 uF / 35 V EEUFR1V561 CANDIDATE</value>
+      <footprint>Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</footprint>
+      <datasheet>https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">EEUFR1V561</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</field>
+        <field name="Datasheet">https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN_Candidate" value="EEUFR1V561"/>
+      <property name="Sheetname" value="buck_5V"/>
+      <property name="Sheetfile" value="buck_5V.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/"/>
+      <tstamps>116380b6-1bcf-531e-b0af-f160404cc4b0</tstamps>
+    </comp>
+    <comp ref="F101">
+      <value>5 A PROVISIONAL</value>
+      <footprint>Fuse:Fuse_Littelfuse-NANO2-451_453</footprint>
+      <datasheet>https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 0451005.MRL</field>
+        <field name="Footprint">Fuse:Fuse_Littelfuse-NANO2-451_453</field>
+        <field name="Datasheet">https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 0451005.MRL"/>
+      <property name="Sheetname" value="buck_5V"/>
+      <property name="Sheetfile" value="buck_5V.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/"/>
+      <tstamps>620c8771-96d0-5f22-994a-c329171241fe</tstamps>
+    </comp>
+    <comp ref="J101">
+      <value>UBEC  /  5V   FIXED</value>
+      <footprint>PickupPowerDraft:UBEC_Wire_4</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Wire pad set / no connector</field>
+        <field name="Footprint">PickupPowerDraft:UBEC_Wire_4</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="Wire pad set / no connector"/>
+      <property name="Sheetname" value="buck_5V"/>
+      <property name="Sheetfile" value="buck_5V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/"/>
+      <tstamps>44666c7b-a9de-5018-98d1-73b365909391</tstamps>
+    </comp>
+    <comp ref="TP101">
+      <value>TP 5V_VIN_FUSED</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="buck_5V"/>
+      <property name="Sheetfile" value="buck_5V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/"/>
+      <tstamps>a9454ae5-bc59-5d1a-b017-91ed550dbc63</tstamps>
+    </comp>
+    <comp ref="TP102">
+      <value>TP +5V_AUX_RAW</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="buck_5V"/>
+      <property name="Sheetfile" value="buck_5V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/"/>
+      <tstamps>92c88dc1-61e7-5a47-aaee-88fd5bd66848</tstamps>
+    </comp>
+    <comp ref="TP103">
+      <value>TP GND</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="buck_5V"/>
+      <property name="Sheetfile" value="buck_5V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/buck_5V/" tstamps="/b0c0f7cb-1409-5625-a4ac-089ba8fe64af/"/>
+      <tstamps>04d70c09-414a-5d17-ac3c-764628e28364</tstamps>
+    </comp>
+    <comp ref="C201">
+      <value>470 uF / 35 V CANDIDATE</value>
+      <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
+      <datasheet>https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">EEUFR1V471L</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
+        <field name="Datasheet">https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN_Candidate" value="EEUFR1V471L"/>
+      <property name="Sheetname" value="buck_6V"/>
+      <property name="Sheetfile" value="buck_6V.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/"/>
+      <tstamps>1cbab5c2-1d98-586a-aa9b-17d9a4bad61e</tstamps>
+    </comp>
+    <comp ref="C205">
+      <value>560 uF / 35 V EEUFR1V561 CANDIDATE</value>
+      <footprint>Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</footprint>
+      <datasheet>https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">EEUFR1V561</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D10.0mm_P5.00mm</field>
+        <field name="Datasheet">https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN_Candidate" value="EEUFR1V561"/>
+      <property name="Sheetname" value="buck_6V"/>
+      <property name="Sheetfile" value="buck_6V.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/"/>
+      <tstamps>20bd55ce-9b14-5494-8539-03e2f09b6b98</tstamps>
+    </comp>
+    <comp ref="F201">
+      <value>5 A PROVISIONAL</value>
+      <footprint>Fuse:Fuse_Littelfuse-NANO2-451_453</footprint>
+      <datasheet>https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 0451005.MRL</field>
+        <field name="Footprint">Fuse:Fuse_Littelfuse-NANO2-451_453</field>
+        <field name="Datasheet">https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 0451005.MRL"/>
+      <property name="Sheetname" value="buck_6V"/>
+      <property name="Sheetfile" value="buck_6V.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/"/>
+      <tstamps>0fe9d049-5c36-5c3f-a589-91e8955b183f</tstamps>
+    </comp>
+    <comp ref="J201">
+      <value>UBEC  /  6V   FIXED</value>
+      <footprint>PickupPowerDraft:UBEC_Wire_4</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Wire pad set / no connector</field>
+        <field name="Footprint">PickupPowerDraft:UBEC_Wire_4</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x04" description="Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="Wire pad set / no connector"/>
+      <property name="Sheetname" value="buck_6V"/>
+      <property name="Sheetfile" value="buck_6V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/"/>
+      <tstamps>e7dacbc7-c0e1-5259-9ced-48cda49a88ba</tstamps>
+    </comp>
+    <comp ref="TP201">
+      <value>TP 6V_VIN_FUSED</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="buck_6V"/>
+      <property name="Sheetfile" value="buck_6V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/"/>
+      <tstamps>f53f4590-3ba9-5676-aef1-c8337ae0b592</tstamps>
+    </comp>
+    <comp ref="TP202">
+      <value>TP +6V_SERVO_RAW</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="buck_6V"/>
+      <property name="Sheetfile" value="buck_6V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/"/>
+      <tstamps>5377eb76-67f1-5b1d-9e28-e44555473f6f</tstamps>
+    </comp>
+    <comp ref="TP203">
+      <value>TP GND</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="buck_6V"/>
+      <property name="Sheetfile" value="buck_6V.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/buck_6V/" tstamps="/235524ae-30df-5ff7-8f5c-2f2cfa74982c/"/>
+      <tstamps>b1759ed2-49ae-56de-8432-2f2fa71b7476</tstamps>
+    </comp>
+    <comp ref="D301">
+      <value>1N4007 | SLOW RELEASE</value>
+      <footprint>Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</footprint>
+      <datasheet>http://www.vishay.com/docs/88503/1n4001.pdf</datasheet>
+      <fields>
+        <field name="Selection_Status">ENGINEERING CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</field>
+        <field name="Datasheet">http://www.vishay.com/docs/88503/1n4001.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4007" description="1000V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="Selection_Status" value="ENGINEERING CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="estop_and_actuator_bus"/>
+      <property name="Sheetfile" value="estop_and_actuator_bus.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/estop_and_actuator_bus/" tstamps="/acd4c07f-1682-5fcf-84c2-3850702355e6/"/>
+      <tstamps>938e924b-0f6a-5300-9c88-e920f68a825f</tstamps>
+    </comp>
+    <comp ref="D302">
+      <value>1N4007 | SLOW RELEASE</value>
+      <footprint>Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</footprint>
+      <datasheet>http://www.vishay.com/docs/88503/1n4001.pdf</datasheet>
+      <fields>
+        <field name="Selection_Status">ENGINEERING CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</field>
+        <field name="Datasheet">http://www.vishay.com/docs/88503/1n4001.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Diode" part="1N4007" description="1000V 1A General Purpose Rectifier Diode, DO-41"/>
+      <property name="Selection_Status" value="ENGINEERING CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="estop_and_actuator_bus"/>
+      <property name="Sheetfile" value="estop_and_actuator_bus.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="D*DO?41*"/>
+      <sheetpath names="/estop_and_actuator_bus/" tstamps="/acd4c07f-1682-5fcf-84c2-3850702355e6/"/>
+      <tstamps>8baea42e-d955-5446-a556-0d7611687c7c</tstamps>
+    </comp>
+    <comp ref="F301">
+      <value>1 A PROVISIONAL</value>
+      <footprint>Fuse:Fuse_Littelfuse-NANO2-451_453</footprint>
+      <datasheet>https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 0451001.MRL</field>
+        <field name="Selection_Status">ENGINEERING CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Fuse:Fuse_Littelfuse-NANO2-451_453</field>
+        <field name="Datasheet">https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 0451001.MRL"/>
+      <property name="Selection_Status" value="ENGINEERING CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="estop_and_actuator_bus"/>
+      <property name="Sheetfile" value="estop_and_actuator_bus.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/estop_and_actuator_bus/" tstamps="/acd4c07f-1682-5fcf-84c2-3850702355e6/"/>
+      <tstamps>a1f0ae26-75d6-54c6-984c-e4ddae71a21e</tstamps>
+    </comp>
+    <comp ref="J301">
+      <value>MICRO-FIT 3.0  /  2x5</value>
+      <footprint>Connector_Molex:Molex_Micro-Fit_3.0_43045-1012_2x05_P3.00mm_Vertical</footprint>
+      <datasheet>https://www.molex.com/en-us/products/part-detail/430451012</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Molex 43045-1012</field>
+        <field name="Selection_Status">ENGINEERING CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Connector_Molex:Molex_Micro-Fit_3.0_43045-1012_2x05_P3.00mm_Vertical</field>
+        <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/430451012</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_02x05_Top_Bottom" description="Generic connector, double row, 02x05, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="Molex 43045-1012"/>
+      <property name="Selection_Status" value="ENGINEERING CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="estop_and_actuator_bus"/>
+      <property name="Sheetfile" value="estop_and_actuator_bus.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_2x??_*"/>
+      <sheetpath names="/estop_and_actuator_bus/" tstamps="/acd4c07f-1682-5fcf-84c2-3850702355e6/"/>
+      <tstamps>36ead13f-5f5f-5af5-b8cd-3df5a80db703</tstamps>
+    </comp>
+    <comp ref="J303">
+      <value>K301 NO  /  WIRE PAIR</value>
+      <footprint>PickupPowerDraft:WirePair_2p5mm2_P7p2_CableTie</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Direct solder pads for external K301 power pair</field>
+        <field name="Selection_Status">ENGINEERING CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:WirePair_2p5mm2_P7p2_CableTie</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="Direct solder pads for external K301 power pair"/>
+      <property name="Selection_Status" value="ENGINEERING CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="estop_and_actuator_bus"/>
+      <property name="Sheetfile" value="estop_and_actuator_bus.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/estop_and_actuator_bus/" tstamps="/acd4c07f-1682-5fcf-84c2-3850702355e6/"/>
+      <tstamps>b38cdaa9-08e5-5cb2-b3ab-8ef72d5ee27c</tstamps>
+    </comp>
+    <comp ref="F402">
+      <value>10 A PROVISIONAL</value>
+      <footprint>Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 178.6165.0001 (holder; fuse sold separately)</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 178.6165.0001 (holder; fuse sold separately)"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="battery_voltage_branches"/>
+      <property name="Sheetfile" value="battery_voltage_branches.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/battery_voltage_branches/" tstamps="/f8eb337e-efa3-5693-b770-a22a53790228/"/>
+      <tstamps>48b0870a-ead1-5a48-abc3-c3883ddf48fb</tstamps>
+    </comp>
+    <comp ref="F403">
+      <value>15 A PROVISIONAL</value>
+      <footprint>Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 178.6165.0001 (holder; fuse sold separately)</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 178.6165.0001 (holder; fuse sold separately)"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="battery_voltage_branches"/>
+      <property name="Sheetfile" value="battery_voltage_branches.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/battery_voltage_branches/" tstamps="/f8eb337e-efa3-5693-b770-a22a53790228/"/>
+      <tstamps>f262e497-b78d-5367-8611-a31dcaa9fc12</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>MOTOR DRIVER SUPPLY | PINOUT DRAFT</value>
+      <footprint>Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Molex 76829-0002</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="Molex 76829-0002"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="battery_voltage_branches"/>
+      <property name="Sheetfile" value="battery_voltage_branches.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/battery_voltage_branches/" tstamps="/f8eb337e-efa3-5693-b770-a22a53790228/"/>
+      <tstamps>0c366174-6a90-55bc-bcb9-f4efd9efd29c</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>ORANGEPI AIPRO 20T BATTERY INPUT | PINOUT DRAFT</value>
+      <footprint>PickupPowerDraft:XT30UPB-F_Pin1Positive</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">AMASS XT30UPB-F</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:XT30UPB-F_Pin1Positive</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="AMASS XT30UPB-F"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="battery_voltage_branches"/>
+      <property name="Sheetfile" value="battery_voltage_branches.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/battery_voltage_branches/" tstamps="/f8eb337e-efa3-5693-b770-a22a53790228/"/>
+      <tstamps>d84c3c74-a355-567d-a61c-7b2120631cb7</tstamps>
+    </comp>
+    <comp ref="C501">
+      <value>100 nF / 50 V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>9089af65-ea55-5630-99b0-6227fbd43679</tstamps>
+    </comp>
+    <comp ref="C502">
+      <value>47 nF / 5% / 50 V C0G</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>7f294295-977a-51f6-a988-f2fabedf98a4</tstamps>
+    </comp>
+    <comp ref="C503">
+      <value>10 nF / 50 V C0G CANDIDATE</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>5bf35e29-39e1-5fb7-afdb-73d56fa8d486</tstamps>
+    </comp>
+    <comp ref="C504">
+      <value>22 uF / 50 V CANDIDATE</value>
+      <footprint>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</footprint>
+      <datasheet>https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">EEUFR1H220</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</field>
+        <field name="Datasheet">https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN_Candidate" value="EEUFR1H220"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>ad256c95-c6a4-5735-8dd2-95be54c98029</tstamps>
+    </comp>
+    <comp ref="F501">
+      <value>3 A PROVISIONAL</value>
+      <footprint>Fuse:Fuse_Littelfuse-NANO2-451_453</footprint>
+      <datasheet>https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 0451003.MRL</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Fuse:Fuse_Littelfuse-NANO2-451_453</field>
+        <field name="Datasheet">https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 0451003.MRL"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>dae7ac92-7a85-5eb2-a10c-bad104ca50be</tstamps>
+    </comp>
+    <comp ref="J11">
+      <value>RA8 POWER OUTPUT | PINOUT DRAFT</value>
+      <footprint>Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical</footprint>
+      <datasheet>https://www.molex.com/en-us/products/part-detail/39281023</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Molex 39-28-1023</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical</field>
+        <field name="Datasheet">https://www.molex.com/en-us/products/part-detail/39281023</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="Molex 39-28-1023"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>c1967eb5-4439-58f9-9dad-a0a20860280d</tstamps>
+    </comp>
+    <comp ref="Q501">
+      <value>CSD18536KCS CANDIDATE</value>
+      <footprint>PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">CSD18536KCS</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="MPN_Candidate" value="CSD18536KCS"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>38ed8b27-509d-583f-a97a-f5ad5a4c93bf</tstamps>
+    </comp>
+    <comp ref="R501">
+      <value>14 mOhm / 1% / &gt;=1 W CANDIDATE</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>a5d2c458-fa53-53d1-95d5-1bef36a78611</tstamps>
+    </comp>
+    <comp ref="R502">
+      <value>100 Ohm GATE</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>f8cc4dcc-e61f-5b70-bba1-3ac57f371493</tstamps>
+    </comp>
+    <comp ref="R503">
+      <value>100 Ohm COMP</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>34b4db81-87be-5c2b-a49e-9e6346575890</tstamps>
+    </comp>
+    <comp ref="R504">
+      <value>20.0 k / 1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>794aba22-4c12-5337-9d37-6ce688f163de</tstamps>
+    </comp>
+    <comp ref="R505">
+      <value>10.0 k / 1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>5bcb3521-271b-5570-87d8-9ca4094a088d</tstamps>
+    </comp>
+    <comp ref="SW501">
+      <value>MANUAL RESET (NO)</value>
+      <footprint>PickupPowerDraft:SW_ALPS_SKHHAMA010</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">ALPS SKHHAMA010 candidate</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:SW_ALPS_SKHHAMA010</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN_Candidate" value="ALPS SKHHAMA010 candidate"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>509dbb1c-8492-5637-9165-bc7307e4c832</tstamps>
+    </comp>
+    <comp ref="TP501">
+      <value>TP +5V_RA8</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>9fa2a5e3-3b8c-5826-8d6f-bcb59882ea86</tstamps>
+    </comp>
+    <comp ref="TP502">
+      <value>TP GND</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>22d3107c-5ba1-5673-a86e-97156fe14e0d</tstamps>
+    </comp>
+    <comp ref="U501">
+      <value>LTC4210-2IS6#TRMPBF</value>
+      <footprint>Package_TO_SOT_SMD:TSOT-23-6_HandSoldering</footprint>
+      <datasheet>https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">LTC4210-2IS6#TRMPBF</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6_HandSoldering</field>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PickupPowerDraft" part="LTC4210-2IS6" description=""/>
+      <property name="MPN_Candidate" value="LTC4210-2IS6#TRMPBF"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_ra8"/>
+      <property name="Sheetfile" value="protection_ra8.kicad_sch"/>
+      <sheetpath names="/protection_ra8/" tstamps="/955bf71e-2215-5af8-8d82-4ed235275f54/"/>
+      <tstamps>06f604b1-bfdf-559f-885e-a859857d622d</tstamps>
+    </comp>
+    <comp ref="C601">
+      <value>100 nF / 50 V X7R</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>99c26471-20e7-5a60-8ce3-7847a2727036</tstamps>
+    </comp>
+    <comp ref="C602">
+      <value>47 nF / 5% / 50 V C0G</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>1abdc6ac-7b08-53ba-88b4-7ebfd916ec43</tstamps>
+    </comp>
+    <comp ref="C603">
+      <value>10 nF / 50 V C0G CANDIDATE</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>5bd6917e-f217-5445-bbb6-7d069d291262</tstamps>
+    </comp>
+    <comp ref="C604">
+      <value>22 uF / 50 V CANDIDATE</value>
+      <footprint>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</footprint>
+      <datasheet>https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">EEUFR1H220</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</field>
+        <field name="Datasheet">https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN_Candidate" value="EEUFR1H220"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="CP_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>7a49d6b3-7bc8-5f29-b96e-a443ad868ee8</tstamps>
+    </comp>
+    <comp ref="F601">
+      <value>5 A PROVISIONAL</value>
+      <footprint>Fuse:Fuse_Littelfuse-NANO2-451_453</footprint>
+      <datasheet>https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</datasheet>
+      <fields>
+        <field name="MPN_Candidate">Littelfuse 0451005.MRL</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Fuse:Fuse_Littelfuse-NANO2-451_453</field>
+        <field name="Datasheet">https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Fuse" description="Fuse"/>
+      <property name="MPN_Candidate" value="Littelfuse 0451005.MRL"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="fuse"/>
+      <property name="ki_fp_filters" value="*Fuse*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>af4f1290-284e-5734-a3e2-a15dce3a1791</tstamps>
+    </comp>
+    <comp ref="J7">
+      <value>SERVO POWER OUTPUT | PINOUT DRAFT</value>
+      <footprint>Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">JST B2P-VH (LF)(SN)</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector_Generic" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN_Candidate" value="JST B2P-VH (LF)(SN)"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="connector"/>
+      <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>990bfbea-74a5-5a06-b5ca-0a93a7b7d3e0</tstamps>
+    </comp>
+    <comp ref="Q601">
+      <value>CSD18536KCS CANDIDATE</value>
+      <footprint>PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">CSD18536KCS</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="Q_NMOS_GDS" description="N-MOSFET transistor, gate/drain/source"/>
+      <property name="MPN_Candidate" value="CSD18536KCS"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="transistor NMOS N-MOS N-MOSFET"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>1fead3b6-6610-50d3-b3db-b8aa62be7388</tstamps>
+    </comp>
+    <comp ref="R601">
+      <value>14 mOhm / 1% / &gt;=1 W CANDIDATE</value>
+      <footprint>Resistor_SMD:R_2512_6332Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_2512_6332Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>ee76c961-2ba7-50ef-97e3-229d09089e6a</tstamps>
+    </comp>
+    <comp ref="R602">
+      <value>100 Ohm GATE</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>5b2c3b3c-8858-57e7-a517-cf7868e2fa07</tstamps>
+    </comp>
+    <comp ref="R603">
+      <value>100 Ohm COMP</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>d42153c7-2e5b-5820-aaa0-5b4e26d7281e</tstamps>
+    </comp>
+    <comp ref="R604">
+      <value>20.0 k / 1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>663f319b-f1ce-549c-ab4f-c4a3e731f7e5</tstamps>
+    </comp>
+    <comp ref="R605">
+      <value>10.0 k / 1%</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>c672e7c3-414c-5ffb-93c2-f3c5db437296</tstamps>
+    </comp>
+    <comp ref="SW601">
+      <value>MANUAL RESET (NO)</value>
+      <footprint>PickupPowerDraft:SW_ALPS_SKHHAMA010</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="MPN_Candidate">ALPS SKHHAMA010 candidate</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">PickupPowerDraft:SW_ALPS_SKHHAMA010</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN_Candidate" value="ALPS SKHHAMA010 candidate"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>3fc0651d-af5f-525a-804e-26e925729587</tstamps>
+    </comp>
+    <comp ref="TP601">
+      <value>TP +6V_SERVO</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>0c513dfc-5d0c-5bfb-a3e7-d905d34f03fc</tstamps>
+    </comp>
+    <comp ref="TP602">
+      <value>TP GND</value>
+      <footprint>TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</footprint>
+      <datasheet>~</datasheet>
+      <fields>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm</field>
+        <field name="Datasheet">~</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>677c5daf-e77d-5e91-acfb-b54db15a8843</tstamps>
+    </comp>
+    <comp ref="U601">
+      <value>LTC4210-2IS6#TRMPBF</value>
+      <footprint>Package_TO_SOT_SMD:TSOT-23-6_HandSoldering</footprint>
+      <datasheet>https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf</datasheet>
+      <fields>
+        <field name="MPN_Candidate">LTC4210-2IS6#TRMPBF</field>
+        <field name="Selection_Status">PLACEMENT CANDIDATE - NOT RELEASED</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6_HandSoldering</field>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="PickupPowerDraft" part="LTC4210-2IS6" description=""/>
+      <property name="MPN_Candidate" value="LTC4210-2IS6#TRMPBF"/>
+      <property name="Selection_Status" value="PLACEMENT CANDIDATE - NOT RELEASED"/>
+      <property name="Sheetname" value="protection_servo"/>
+      <property name="Sheetfile" value="protection_servo.kicad_sch"/>
+      <sheetpath names="/protection_servo/" tstamps="/ac030632-47f2-5490-9549-39381958bda6/"/>
+      <tstamps>e5f6122f-baea-52d3-8a14-8c70340e3944</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">test point</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x02">
+      <description>Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x02</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_01x04">
+      <description>Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_1x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_01x04</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector_Generic" part="Conn_02x05_Top_Bottom">
+      <description>Generic connector, double row, 02x05, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>Connector*:*_2x??_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_02x05_Top_Bottom</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Generic connector, double row, 02x05, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Pin_1" type="passive"/>
+        <pin num="2" name="Pin_2" type="passive"/>
+        <pin num="3" name="Pin_3" type="passive"/>
+        <pin num="4" name="Pin_4" type="passive"/>
+        <pin num="5" name="Pin_5" type="passive"/>
+        <pin num="6" name="Pin_6" type="passive"/>
+        <pin num="7" name="Pin_7" type="passive"/>
+        <pin num="8" name="Pin_8" type="passive"/>
+        <pin num="9" name="Pin_9" type="passive"/>
+        <pin num="10" name="Pin_10" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C_Polarized">
+      <description>Polarized capacitor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>CP_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C_Polarized</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Polarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Fuse">
+      <description>Fuse</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>*Fuse*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Fuse</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <docs>~</docs>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Diode" part="1N4007">
+      <description>1000V 1A General Purpose Rectifier Diode, DO-41</description>
+      <docs>http://www.vishay.com/docs/88503/1n4001.pdf</docs>
+      <footprints>
+        <fp>D*DO?41*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">1N4007</field>
+        <field name="Footprint">Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal</field>
+        <field name="Datasheet">http://www.vishay.com/docs/88503/1n4001.pdf</field>
+        <field name="Description">1000V 1A General Purpose Rectifier Diode, DO-41</field>
+        <field name="Sim.Device">D</field>
+        <field name="Sim.Pins">1=K 2=A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="PickupPowerDraft" part="LM74500-Q1">
+      <docs>https://www.ti.com/lit/ds/symlink/lm74500-q1.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM74500-Q1</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-8_HandSoldering</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/lm74500-q1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="EN" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="NC" type="no_connect"/>
+        <pin num="4" name="VCAP" type="output"/>
+        <pin num="5" name="SOURCE" type="power_in"/>
+        <pin num="6" name="GATE" type="output"/>
+        <pin num="7" name="NC" type="no_connect"/>
+        <pin num="8" name="NC" type="no_connect"/>
+      </pins>
+    </libpart>
+    <libpart lib="PickupPowerDraft" part="LTC4210-2IS6">
+      <docs>https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LTC4210-2IS6</field>
+        <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-6_HandSoldering</field>
+        <field name="Datasheet">https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="TIMER" type="passive"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="ON" type="input"/>
+        <pin num="4" name="GATE" type="output"/>
+        <pin num="5" name="SENSE" type="input"/>
+        <pin num="6" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Transistor_FET" part="Q_NMOS_GDS">
+      <description>N-MOSFET transistor, gate/drain/source</description>
+      <docs>~</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NMOS_GDS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">~</field>
+        <field name="Description">N-MOSFET transistor, gate/drain/source</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="D" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD9_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Connector_Generic">
+      <uri>${KICAD9_SYMBOL_DIR}/Connector_Generic.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD9_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="Diode">
+      <uri>${KICAD9_SYMBOL_DIR}/Diode.kicad_sym</uri>
+    </library>
+    <library logical="PickupPowerDraft">
+      <uri>${KIPRJMOD}/PickupPowerDraft.kicad_sym</uri>
+    </library>
+    <library logical="Switch">
+      <uri>${KICAD9_SYMBOL_DIR}/Switch.kicad_sym</uri>
+    </library>
+    <library logical="Transistor_FET">
+      <uri>${KICAD9_SYMBOL_DIR}/Transistor_FET.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+5V_AUX_RAW" class="Default">
+      <node ref="C105" pin="1" pintype="passive"/>
+      <node ref="C501" pin="1" pintype="passive"/>
+      <node ref="F301" pin="1" pintype="passive"/>
+      <node ref="J101" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R501" pin="1" pintype="passive"/>
+      <node ref="R504" pin="1" pintype="passive"/>
+      <node ref="TP102" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U501" pin="6" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="2" name="/+5V_RA8" class="Default">
+      <node ref="F501" pin="2" pintype="passive"/>
+      <node ref="J11" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="TP501" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/+6V_SERVO" class="Default">
+      <node ref="F601" pin="2" pintype="passive"/>
+      <node ref="J7" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="TP601" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="4" name="/+6V_SERVO_RAW" class="Default">
+      <node ref="C205" pin="1" pintype="passive"/>
+      <node ref="C601" pin="1" pintype="passive"/>
+      <node ref="J201" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="R601" pin="1" pintype="passive"/>
+      <node ref="R604" pin="1" pintype="passive"/>
+      <node ref="TP202" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U601" pin="6" pinfunction="VCC" pintype="power_in"/>
+    </net>
+    <net code="5" name="/ACT_BUS" class="Default">
+      <node ref="F201" pin="1" pintype="passive"/>
+      <node ref="F403" pin="1" pintype="passive"/>
+      <node ref="J303" pin="2" pinfunction="Pin_2" pintype="passive"/>
+    </net>
+    <net code="6" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="C105" pin="2" pintype="passive"/>
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C205" pin="2" pintype="passive"/>
+      <node ref="C501" pin="2" pintype="passive"/>
+      <node ref="C502" pin="2" pintype="passive"/>
+      <node ref="C503" pin="2" pintype="passive"/>
+      <node ref="C504" pin="2" pintype="passive"/>
+      <node ref="C601" pin="2" pintype="passive"/>
+      <node ref="C602" pin="2" pintype="passive"/>
+      <node ref="C603" pin="2" pintype="passive"/>
+      <node ref="C604" pin="2" pintype="passive"/>
+      <node ref="D301" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="D302" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="J101" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J101" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="J11" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J201" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J201" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J301" pin="10" pinfunction="Pin_10" pintype="passive"/>
+      <node ref="J301" pin="9" pinfunction="Pin_9" pintype="passive"/>
+      <node ref="J4" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J7" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="R505" pin="2" pintype="passive"/>
+      <node ref="R605" pin="2" pintype="passive"/>
+      <node ref="SW501" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="SW601" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP103" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP203" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP502" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP602" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U501" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U601" pin="2" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="7" name="/VSAFE" class="Default">
+      <node ref="F101" pin="1" pintype="passive"/>
+      <node ref="F402" pin="1" pintype="passive"/>
+      <node ref="J303" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="D" pintype="passive"/>
+    </net>
+    <net code="8" name="/battery_voltage_branches/MOTOR_3S" class="Default">
+      <node ref="F403" pin="2" pintype="passive"/>
+      <node ref="J3" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="9" name="/battery_voltage_branches/PI_3S" class="Default">
+      <node ref="F402" pin="2" pintype="passive"/>
+      <node ref="J4" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="10" name="/buck_5V/5V_VIN_FUSED" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="F101" pin="2" pintype="passive"/>
+      <node ref="J101" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="TP101" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="11" name="/buck_6V/6V_VIN_FUSED" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="F201" pin="2" pintype="passive"/>
+      <node ref="J201" pin="1" pinfunction="Pin_1" pintype="passive"/>
+      <node ref="TP201" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="12" name="/estop_and_actuator_bus/CTRL_FUSED" class="Default">
+      <node ref="F301" pin="2" pintype="passive"/>
+      <node ref="J301" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="13" name="/estop_and_actuator_bus/E_STOP_OK" class="Default">
+      <node ref="J301" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="J301" pin="3" pinfunction="Pin_3" pintype="passive"/>
+      <node ref="J301" pin="6" pinfunction="Pin_6" pintype="passive"/>
+    </net>
+    <net code="14" name="/estop_and_actuator_bus/RUN_COIL" class="Default">
+      <node ref="D301" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="D302" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J301" pin="4" pinfunction="Pin_4" pintype="passive"/>
+      <node ref="J301" pin="5" pinfunction="Pin_5" pintype="passive"/>
+      <node ref="J301" pin="7" pinfunction="Pin_7" pintype="passive"/>
+      <node ref="J301" pin="8" pinfunction="Pin_8" pintype="passive"/>
+    </net>
+    <net code="15" name="/input_protection/BMS_PPLUS" class="Default">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2" pintype="passive"/>
+    </net>
+    <net code="16" name="/input_protection/FUSED_BAT" class="Default">
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="Pin_1" pintype="passive"/>
+    </net>
+    <net code="17" name="/input_protection/REV_GATE" class="Default">
+      <node ref="Q1" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="U1" pin="6" pinfunction="GATE" pintype="output"/>
+    </net>
+    <net code="18" name="/input_protection/VCAP" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="VCAP" pintype="output"/>
+    </net>
+    <net code="19" name="/input_protection/VIN" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="Pin_2" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="EN" pintype="input"/>
+      <node ref="U1" pin="5" pinfunction="SOURCE" pintype="power_in"/>
+    </net>
+    <net code="20" name="/protection_ra8/+5V_RA8_PRE_FUSE" class="Default">
+      <node ref="C504" pin="1" pintype="passive"/>
+      <node ref="F501" pin="1" pintype="passive"/>
+      <node ref="Q501" pin="3" pinfunction="S" pintype="passive"/>
+    </net>
+    <net code="21" name="/protection_ra8/RA8_COMP" class="Default">
+      <node ref="C503" pin="1" pintype="passive"/>
+      <node ref="R503" pin="2" pintype="passive"/>
+    </net>
+    <net code="22" name="/protection_ra8/RA8_GATE" class="Default">
+      <node ref="Q501" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R502" pin="2" pintype="passive"/>
+    </net>
+    <net code="23" name="/protection_ra8/RA8_GATE_DRIVE" class="Default">
+      <node ref="R502" pin="1" pintype="passive"/>
+      <node ref="R503" pin="1" pintype="passive"/>
+      <node ref="U501" pin="4" pinfunction="GATE" pintype="output"/>
+    </net>
+    <net code="24" name="/protection_ra8/RA8_ON" class="Default">
+      <node ref="R504" pin="2" pintype="passive"/>
+      <node ref="R505" pin="1" pintype="passive"/>
+      <node ref="SW501" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U501" pin="3" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="25" name="/protection_ra8/RA8_SENSE" class="Default">
+      <node ref="Q501" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R501" pin="2" pintype="passive"/>
+      <node ref="U501" pin="5" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="26" name="/protection_ra8/RA8_TIMER" class="Default">
+      <node ref="C502" pin="1" pintype="passive"/>
+      <node ref="U501" pin="1" pinfunction="TIMER" pintype="passive"/>
+    </net>
+    <net code="27" name="/protection_servo/+6V_SERVO_PRE_FUSE" class="Default">
+      <node ref="C604" pin="1" pintype="passive"/>
+      <node ref="F601" pin="1" pintype="passive"/>
+      <node ref="Q601" pin="3" pinfunction="S" pintype="passive"/>
+    </net>
+    <net code="28" name="/protection_servo/SERVO_COMP" class="Default">
+      <node ref="C603" pin="1" pintype="passive"/>
+      <node ref="R603" pin="2" pintype="passive"/>
+    </net>
+    <net code="29" name="/protection_servo/SERVO_GATE" class="Default">
+      <node ref="Q601" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R602" pin="2" pintype="passive"/>
+    </net>
+    <net code="30" name="/protection_servo/SERVO_GATE_DRIVE" class="Default">
+      <node ref="R602" pin="1" pintype="passive"/>
+      <node ref="R603" pin="1" pintype="passive"/>
+      <node ref="U601" pin="4" pinfunction="GATE" pintype="output"/>
+    </net>
+    <net code="31" name="/protection_servo/SERVO_ON" class="Default">
+      <node ref="R604" pin="2" pintype="passive"/>
+      <node ref="R605" pin="1" pintype="passive"/>
+      <node ref="SW601" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U601" pin="3" pinfunction="ON" pintype="input"/>
+    </net>
+    <net code="32" name="/protection_servo/SERVO_SENSE" class="Default">
+      <node ref="Q601" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R601" pin="2" pintype="passive"/>
+      <node ref="U601" pin="5" pinfunction="SENSE" pintype="input"/>
+    </net>
+    <net code="33" name="/protection_servo/SERVO_TIMER" class="Default">
+      <node ref="C602" pin="1" pintype="passive"/>
+      <node ref="U601" pin="1" pinfunction="TIMER" pintype="passive"/>
+    </net>
+    <net code="34" name="unconnected-(U1-NC-Pad3)" class="Default">
+      <node ref="U1" pin="3" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U1-NC-Pad7)" class="Default">
+      <node ref="U1" pin="7" pinfunction="NC" pintype="no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U1-NC-Pad8)" class="Default">
+      <node ref="U1" pin="8" pinfunction="NC" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

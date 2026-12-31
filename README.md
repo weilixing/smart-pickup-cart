@@ -7,7 +7,7 @@
 
 | 角色 | 硬件 | 职责 |
 | --- | --- | --- |
-| 上层决策 | OrangePi AIpro（8T） | Ubuntu 22.04 + ROS2 Humble：任务状态机、语音播报调度 |
+| 上层决策 | OrangePi AIpro（20T，用户已确认） | Ubuntu 22.04 + ROS2 Humble：任务状态机、语音播报调度 |
 | 下层实时 | 瑞萨 RA8（Cortex-M85） | 循迹、避障、电机 PID、机械臂舵机、SYN6288 语音驱动 |
 
 ## 功能清单
@@ -98,3 +98,11 @@ python3 -m pytest -q
 无板启动桥接器可用 `ros2 launch pickup_bringup teleop.launch.py serial_port:=mock`。这里的 `mock` 只跳过串口并记录速度，**不模拟 RA8 的里程计、机械臂或语音反馈**，不能据此宣称完成整车仿真。
 
 目前 FSP 的系统计时、电机/编码器、传感器及舵机 HAL、站点识别、实际 SYN6288 协议仍需按实物补齐。离线测试和包构建通过不等于上板验证通过；仓库也不包含线上网页控制台代码。
+
+## R3 四路共地电源板
+
+[99 × 99 mm 电源板](hardware/power_board/README.md)保留双开发板。单组 3S 电池向电机、香橙派主电池口及两块板外降压模块供电。舵机使用 6 V，RA8 预留 5 V。四路输出用四种插头，元件都在正面。
+
+[KiCad 工程](hardware/power_board/schematic_draft/README.md) · [供电与验证](docs/power_design.md) · [接线表](docs/wiring.md) · [电池与 BMS](hardware/power_board/battery_spec.md)
+
+**工程样板设计，尚未完成带载和温升验证。** RA8 的 3V3 排针禁止接 5 V。核实受电入口前，J11 留空。

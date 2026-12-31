@@ -1,0 +1,1682 @@
+{
+  "status": "LOCAL_NON_GROUND_ROUTING_MATCHES",
+  "board": "pickup_power_draft.kicad_pcb",
+  "board_sha256": "d514f36115d3c2bf1b3f986666f513040231665c34c97f88ee53e2539f1d9908",
+  "delta_sha256": "613fb30a79e07069660afca7aaf1447cea169d46106bec41e31ac1dfa946ba11",
+  "checks_passed": 291,
+  "checks_failed": 0,
+  "failures": [],
+  "new_tracks": 153,
+  "new_vias": 30,
+  "updated_existing_tracks": 0,
+  "local_net_connectivity": [
+    {
+      "net": "/+5V_AUX_RAW",
+      "pad_instances": 6,
+      "connected": true
+    },
+    {
+      "net": "/+5V_RA8",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/+6V_SERVO",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "pad_instances": 6,
+      "connected": true
+    },
+    {
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "pad_instances": 1,
+      "connected": true
+    },
+    {
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "pad_instances": 1,
+      "connected": true
+    },
+    {
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/protection_ra8/RA8_COMP",
+      "pad_instances": 2,
+      "connected": true
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE",
+      "pad_instances": 2,
+      "connected": true
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE_DRIVE",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "pad_instances": 5,
+      "connected": true
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "pad_instances": 2,
+      "connected": true
+    },
+    {
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/protection_servo/SERVO_COMP",
+      "pad_instances": 2,
+      "connected": true
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE",
+      "pad_instances": 2,
+      "connected": true
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE_DRIVE",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "pad_instances": 5,
+      "connected": true
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "pad_instances": 3,
+      "connected": true
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "pad_instances": 2,
+      "connected": true
+    }
+  ],
+  "routing_statistics": {
+    "3A power path": {
+      "length_mm": 228.653,
+      "widths_mm": [
+        2,
+        2.2,
+        2.5,
+        3
+      ]
+    },
+    "upstream Kelvin sense": {
+      "length_mm": 1.5,
+      "widths_mm": [
+        0.3
+      ]
+    },
+    "control and test": {
+      "length_mm": 397.767,
+      "widths_mm": [
+        0.3,
+        0.45,
+        0.8
+      ]
+    },
+    "downstream Kelvin sense": {
+      "length_mm": 1.5,
+      "widths_mm": [
+        0.3
+      ]
+    }
+  },
+  "whole_board_unconnected": 0,
+  "ground_plane_verified": false,
+  "fabrication_ready": false,
+  "limitations": [
+    "This graph check intentionally excludes GND pads because the integrator owns the final GND zones.",
+    "Zero local net disconnects do not prove current rating, voltage drop, short-circuit SOA, temperature or noise immunity.",
+    "Full-board native DRC and schematic parity remain mandatory."
+  ],
+  "checks": [
+    {
+      "name": "C105 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C205 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C501 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C502 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C503 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C504 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C601 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C602 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C603 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "C604 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "F501 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "F601 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "J101 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "J11 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "J201 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "J7 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Q501 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Q601 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R501 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R502 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R503 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R504 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R505 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R601 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R602 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R603 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R604 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R605 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "SW501 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "SW601 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "TP501 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "TP502 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "TP601 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "TP602 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "U501 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "U601 present",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "physical connectivity /+5V_AUX_RAW",
+      "pass": true,
+      "detail": {
+        "pad_instances": 6,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /+5V_RA8",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /+6V_SERVO",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /+6V_SERVO_RAW",
+      "pass": true,
+      "detail": {
+        "pad_instances": 6,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /buck_5V/5V_VIN_FUSED",
+      "pass": true,
+      "detail": {
+        "pad_instances": 1,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /buck_6V/6V_VIN_FUSED",
+      "pass": true,
+      "detail": {
+        "pad_instances": 1,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_ra8/+5V_RA8_PRE_FUSE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_ra8/RA8_COMP",
+      "pass": true,
+      "detail": {
+        "pad_instances": 2,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_ra8/RA8_GATE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 2,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_ra8/RA8_GATE_DRIVE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_ra8/RA8_ON",
+      "pass": true,
+      "detail": {
+        "pad_instances": 5,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_ra8/RA8_SENSE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_ra8/RA8_TIMER",
+      "pass": true,
+      "detail": {
+        "pad_instances": 2,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_servo/+6V_SERVO_PRE_FUSE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_servo/SERVO_COMP",
+      "pass": true,
+      "detail": {
+        "pad_instances": 2,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_servo/SERVO_GATE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 2,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_servo/SERVO_GATE_DRIVE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_servo/SERVO_ON",
+      "pass": true,
+      "detail": {
+        "pad_instances": 5,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_servo/SERVO_SENSE",
+      "pass": true,
+      "detail": {
+        "pad_instances": 3,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "physical connectivity /protection_servo/SERVO_TIMER",
+      "pass": true,
+      "detail": {
+        "pad_instances": 2,
+        "unreachable": []
+      }
+    },
+    {
+      "name": "delta track 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 7",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 8",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 10",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 11",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 12",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 13",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 14",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 15",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 17",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 18",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 19",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 20",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 21",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 22",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 23",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 24",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 25",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 26",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 27",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 28",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 29",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 30",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 31",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 32",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 33",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 34",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 35",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 36",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 37",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 38",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 39",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 40",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 41",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 42",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 43",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 44",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 45",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 46",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 47",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 48",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 49",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 49",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 50",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 50",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 51",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 51",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 52",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 52",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 53",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 53",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 54",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 54",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 55",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 55",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 56",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 56",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 57",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 58",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 59",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 60",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 61",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 62",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 63",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "COMP width 63",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 64",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 64",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 65",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 65",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 66",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 66",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 67",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 68",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 69",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 69",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 70",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 70",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 71",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 71",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 72",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 72",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 73",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 74",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 74",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 75",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 75",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 76",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 76",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 77",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 77",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 78",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 78",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 79",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 79",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 80",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 81",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 82",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 83",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 84",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 85",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 86",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 87",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 88",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 89",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 90",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 91",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 92",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 93",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 94",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 95",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 96",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 97",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 98",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 99",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 100",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 101",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 102",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 103",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 104",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 105",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 106",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 107",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 108",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 109",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 110",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 111",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 112",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 113",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 114",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 115",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 116",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 117",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 118",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 119",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 120",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 121",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 122",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 123",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 123",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 124",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 124",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 125",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 125",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 126",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 126",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 127",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 127",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 128",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 128",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 129",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 129",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 130",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 130",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 131",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 132",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 133",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 134",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 135",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 136",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 137",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "COMP width 137",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 138",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 138",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 139",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 139",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 140",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 140",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 141",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 142",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 143",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 143",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 144",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 144",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 145",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 145",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 146",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "power width/layer 146",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 147",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 148",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 149",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 150",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 151",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta track 152",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 7",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 8",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 10",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 11",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 12",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 13",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 14",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 15",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 16",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 17",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 18",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 19",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 20",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 21",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 22",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 23",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 24",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 25",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 26",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 27",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 28",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "delta via 29",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R501.1 Kelvin on inner pad edge",
+      "pass": true,
+      "detail": [
+        74.65,
+        116
+      ]
+    },
+    {
+      "name": "R501.1 external Kelvin branch avoids main-current copper",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "R501.2 Kelvin on inner pad edge",
+      "pass": true,
+      "detail": [
+        79.35,
+        116
+      ]
+    },
+    {
+      "name": "R501.2 external Kelvin branch avoids main-current copper",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "R601.1 Kelvin on inner pad edge",
+      "pass": true,
+      "detail": [
+        124.15,
+        116
+      ]
+    },
+    {
+      "name": "R601.1 external Kelvin branch avoids main-current copper",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "R601.2 Kelvin on inner pad edge",
+      "pass": true,
+      "detail": [
+        128.85,
+        116
+      ]
+    },
+    {
+      "name": "R601.2 external Kelvin branch avoids main-current copper",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

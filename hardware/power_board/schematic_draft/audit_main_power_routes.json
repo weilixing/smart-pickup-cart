@@ -1,0 +1,2142 @@
+{
+  "status": "COARSE_MAIN_POWER_PATHS_EXIST",
+  "board": "pickup_power_draft.kicad_pcb",
+  "board_sha256": "d514f36115d3c2bf1b3f986666f513040231665c34c97f88ee53e2539f1d9908",
+  "minimum_track_width_mm": 2.0,
+  "geometry_method": "Same-net exact KiCad copper-shape intersections on a shared layer; PTH pads and qualified vias bridge faces. All zones and tracks below threshold excluded.",
+  "checks_passed": 45,
+  "checks_failed": 0,
+  "routes": [
+    {
+      "route": "J1.2 -> F1.1",
+      "pass": true,
+      "net": "/input_protection/BMS_PPLUS",
+      "source_pad_instances": 1,
+      "destination_pad_instances": 4,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "25f05631-dfbf-4a96-99db-bfbf78b45c8c",
+          "net": "/input_protection/BMS_PPLUS",
+          "ref": "J1",
+          "pin": "2",
+          "at_mm": [
+            68.0,
+            64.0
+          ],
+          "size_mm": [
+            4.1,
+            4.1
+          ],
+          "drill_mm": [
+            2.7,
+            2.7
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "7420be0f-e4ca-47fc-be92-78ae740ed205",
+          "net": "/input_protection/BMS_PPLUS",
+          "layer": "B.Cu",
+          "start_mm": [
+            66.75,
+            62.75
+          ],
+          "end_mm": [
+            66.75,
+            59.5
+          ],
+          "width_mm": 4.5,
+          "drawn_length_mm": 3.25
+        },
+        {
+          "kind": "track",
+          "uuid": "b4595b35-1a4e-4255-a345-d6be1b68e851",
+          "net": "/input_protection/BMS_PPLUS",
+          "layer": "B.Cu",
+          "start_mm": [
+            64.75,
+            57.5
+          ],
+          "end_mm": [
+            64.75,
+            55.25
+          ],
+          "width_mm": 4.5,
+          "drawn_length_mm": 2.25
+        },
+        {
+          "kind": "pad",
+          "uuid": "a8bf55ae-660c-4be2-9cc1-30f11a804284",
+          "net": "/input_protection/BMS_PPLUS",
+          "ref": "F1",
+          "pin": "1",
+          "at_mm": [
+            63.0,
+            54.0
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": [
+            1.4,
+            1.4
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 4.5
+    },
+    {
+      "route": "F1.2 -> J2.1",
+      "pass": true,
+      "net": "/input_protection/FUSED_BAT",
+      "source_pad_instances": 4,
+      "destination_pad_instances": 1,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "270c4f44-b981-4758-a836-54aa2a70708f",
+          "net": "/input_protection/FUSED_BAT",
+          "ref": "F1",
+          "pin": "2",
+          "at_mm": [
+            72.3,
+            54.0
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": [
+            1.4,
+            1.4
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "5958d387-3035-4348-bb70-09a836bb68cf",
+          "net": "/input_protection/FUSED_BAT",
+          "layer": "B.Cu",
+          "start_mm": [
+            76.0,
+            55.25
+          ],
+          "end_mm": [
+            80.75,
+            60.0
+          ],
+          "width_mm": 6.0,
+          "drawn_length_mm": 6.717514
+        },
+        {
+          "kind": "pad",
+          "uuid": "dffaf7c1-f201-481f-9cc4-98355bbb0089",
+          "net": "/input_protection/FUSED_BAT",
+          "ref": "J2",
+          "pin": "1",
+          "at_mm": [
+            85.0,
+            60.0
+          ],
+          "size_mm": [
+            5.0,
+            5.0
+          ],
+          "drill_mm": [
+            3.0,
+            3.0
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 6.0
+    },
+    {
+      "route": "J2.2 -> Q1.3",
+      "pass": true,
+      "net": "/input_protection/VIN",
+      "source_pad_instances": 1,
+      "destination_pad_instances": 1,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "a88e556a-9fb7-42de-ac76-ad9f9a326d2a",
+          "net": "/input_protection/VIN",
+          "ref": "J2",
+          "pin": "2",
+          "at_mm": [
+            92.2,
+            60.0
+          ],
+          "size_mm": [
+            5.0,
+            5.0
+          ],
+          "drill_mm": [
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "baa67cf6-83ad-41da-94bc-7256c3b4e5e3",
+          "net": "/input_protection/VIN",
+          "layer": "F.Cu",
+          "start_mm": [
+            92.2,
+            65.0
+          ],
+          "end_mm": [
+            92.2,
+            79.0
+          ],
+          "width_mm": 9.0,
+          "drawn_length_mm": 14.0
+        },
+        {
+          "kind": "track",
+          "uuid": "31aa501c-4fec-46fb-b614-e7a7f042a80e",
+          "net": "/input_protection/VIN",
+          "layer": "F.Cu",
+          "start_mm": [
+            87.0,
+            83.0
+          ],
+          "end_mm": [
+            92.2,
+            83.0
+          ],
+          "width_mm": 4.0,
+          "drawn_length_mm": 5.2
+        },
+        {
+          "kind": "pad",
+          "uuid": "fecc5eca-ed6f-46f3-b19b-baa1b808e580",
+          "net": "/input_protection/VIN",
+          "ref": "Q1",
+          "pin": "3",
+          "at_mm": [
+            86.08,
+            83.0
+          ],
+          "size_mm": [
+            1.905,
+            2.0
+          ],
+          "drill_mm": [
+            1.2,
+            1.2
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 4.0
+    },
+    {
+      "route": "Q1.2 -> F402.1",
+      "pass": true,
+      "net": "/VSAFE",
+      "source_pad_instances": 1,
+      "destination_pad_instances": 4,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "2ca5e556-6221-4e65-ab12-4cbb24988b1f",
+          "net": "/VSAFE",
+          "ref": "Q1",
+          "pin": "2",
+          "at_mm": [
+            83.54,
+            83.0
+          ],
+          "size_mm": [
+            1.905,
+            2.0
+          ],
+          "drill_mm": [
+            1.2,
+            1.2
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "712cab4d-4109-449c-87d4-6d7fe93f036f",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            83.54,
+            85.9
+          ],
+          "end_mm": [
+            83.54,
+            91.0
+          ],
+          "width_mm": 4.0,
+          "drawn_length_mm": 5.1
+        },
+        {
+          "kind": "track",
+          "uuid": "537081b1-63fe-4c45-a405-ebcfb9170801",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            83.54,
+            91.0
+          ],
+          "end_mm": [
+            95.0,
+            91.0
+          ],
+          "width_mm": 9.5,
+          "drawn_length_mm": 11.46
+        },
+        {
+          "kind": "track",
+          "uuid": "68503c89-408f-451a-aa48-19fa7ccac08e",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            95.0,
+            91.0
+          ],
+          "end_mm": [
+            101.25,
+            84.75
+          ],
+          "width_mm": 6.0,
+          "drawn_length_mm": 8.838835
+        },
+        {
+          "kind": "pad",
+          "uuid": "d7836ff7-e667-42fe-92fd-3d2d5b7a37fd",
+          "net": "/VSAFE",
+          "ref": "F402",
+          "pin": "1",
+          "at_mm": [
+            100.0,
+            84.0
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": [
+            1.4,
+            1.4
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 4.0
+    },
+    {
+      "route": "Q1.2 -> J303.1",
+      "pass": true,
+      "net": "/VSAFE",
+      "source_pad_instances": 1,
+      "destination_pad_instances": 1,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "2ca5e556-6221-4e65-ab12-4cbb24988b1f",
+          "net": "/VSAFE",
+          "ref": "Q1",
+          "pin": "2",
+          "at_mm": [
+            83.54,
+            83.0
+          ],
+          "size_mm": [
+            1.905,
+            2.0
+          ],
+          "drill_mm": [
+            1.2,
+            1.2
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "712cab4d-4109-449c-87d4-6d7fe93f036f",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            83.54,
+            85.9
+          ],
+          "end_mm": [
+            83.54,
+            91.0
+          ],
+          "width_mm": 4.0,
+          "drawn_length_mm": 5.1
+        },
+        {
+          "kind": "track",
+          "uuid": "537081b1-63fe-4c45-a405-ebcfb9170801",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            83.54,
+            91.0
+          ],
+          "end_mm": [
+            95.0,
+            91.0
+          ],
+          "width_mm": 9.5,
+          "drawn_length_mm": 11.46
+        },
+        {
+          "kind": "via",
+          "uuid": "10facb5e-b7e0-4b6d-9231-eafba7126728",
+          "net": "/VSAFE",
+          "at_mm": [
+            87.0,
+            94.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5
+        },
+        {
+          "kind": "track",
+          "uuid": "746e2d05-5b90-4fbf-9f27-fe2660fe5517",
+          "net": "/VSAFE",
+          "layer": "F.Cu",
+          "start_mm": [
+            90.0,
+            91.0
+          ],
+          "end_mm": [
+            101.0,
+            91.0
+          ],
+          "width_mm": 7.8,
+          "drawn_length_mm": 11.0
+        },
+        {
+          "kind": "track",
+          "uuid": "bb9f180c-a9ea-48dd-9b19-d857f2bebe79",
+          "net": "/VSAFE",
+          "layer": "F.Cu",
+          "start_mm": [
+            101.0,
+            91.0
+          ],
+          "end_mm": [
+            109.25,
+            82.75
+          ],
+          "width_mm": 7.8,
+          "drawn_length_mm": 11.667262
+        },
+        {
+          "kind": "track",
+          "uuid": "b938463f-56b8-434c-a4db-ed212f20177d",
+          "net": "/VSAFE",
+          "layer": "F.Cu",
+          "start_mm": [
+            109.25,
+            82.75
+          ],
+          "end_mm": [
+            109.25,
+            66.0
+          ],
+          "width_mm": 7.8,
+          "drawn_length_mm": 16.75
+        },
+        {
+          "kind": "pad",
+          "uuid": "62c86bfe-b153-4c8a-8f18-50f884d7306b",
+          "net": "/VSAFE",
+          "ref": "J303",
+          "pin": "1",
+          "at_mm": [
+            112.6,
+            60.0
+          ],
+          "size_mm": [
+            5.0,
+            5.0
+          ],
+          "drill_mm": [
+            3.0,
+            3.0
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 4.0
+    },
+    {
+      "route": "Q1.2 -> F101.1",
+      "pass": true,
+      "net": "/VSAFE",
+      "source_pad_instances": 1,
+      "destination_pad_instances": 1,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "2ca5e556-6221-4e65-ab12-4cbb24988b1f",
+          "net": "/VSAFE",
+          "ref": "Q1",
+          "pin": "2",
+          "at_mm": [
+            83.54,
+            83.0
+          ],
+          "size_mm": [
+            1.905,
+            2.0
+          ],
+          "drill_mm": [
+            1.2,
+            1.2
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "712cab4d-4109-449c-87d4-6d7fe93f036f",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            83.54,
+            85.9
+          ],
+          "end_mm": [
+            83.54,
+            91.0
+          ],
+          "width_mm": 4.0,
+          "drawn_length_mm": 5.1
+        },
+        {
+          "kind": "track",
+          "uuid": "4f19f84f-5c16-4ac3-bf05-ffb4ded5e866",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            83.54,
+            91.0
+          ],
+          "end_mm": [
+            59.045,
+            91.0
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 24.495
+        },
+        {
+          "kind": "track",
+          "uuid": "ef2fbcac-e2c9-4bf5-9ddc-a22cec578356",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            59.045,
+            91.0
+          ],
+          "end_mm": [
+            55.045,
+            95.0
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 5.656854
+        },
+        {
+          "kind": "via",
+          "uuid": "21c21cbb-23e2-4f40-b3cb-ed66160af525",
+          "net": "/VSAFE",
+          "at_mm": [
+            54.45,
+            95.45
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5
+        },
+        {
+          "kind": "track",
+          "uuid": "f9e13ef4-e84a-4f70-b0ef-917438242708",
+          "net": "/VSAFE",
+          "layer": "F.Cu",
+          "start_mm": [
+            55.045,
+            94.05
+          ],
+          "end_mm": [
+            55.045,
+            98.0
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 3.95
+        },
+        {
+          "kind": "pad",
+          "uuid": "8f4a9690-4f34-4922-96a1-81dbed070489",
+          "net": "/VSAFE",
+          "ref": "F101",
+          "pin": "1",
+          "at_mm": [
+            55.045,
+            98.0
+          ],
+          "size_mm": [
+            1.96,
+            3.15
+          ],
+          "drill_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "B.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 2.4
+    },
+    {
+      "route": "J303.2 -> F403.1",
+      "pass": true,
+      "net": "/ACT_BUS",
+      "source_pad_instances": 1,
+      "destination_pad_instances": 4,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "5f48aef7-81d5-4d92-b4bc-0af57cfbc174",
+          "net": "/ACT_BUS",
+          "ref": "J303",
+          "pin": "2",
+          "at_mm": [
+            119.8,
+            60.0
+          ],
+          "size_mm": [
+            5.0,
+            5.0
+          ],
+          "drill_mm": [
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "367b0066-dcbd-401f-ae5a-8e329dce3669",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            119.8,
+            60.0
+          ],
+          "end_mm": [
+            119.8,
+            63.25
+          ],
+          "width_mm": 6.0,
+          "drawn_length_mm": 3.25
+        },
+        {
+          "kind": "track",
+          "uuid": "ecb52115-f56f-4d97-8454-fcf86308f31a",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            116.95,
+            66.1
+          ],
+          "end_mm": [
+            116.95,
+            83.0
+          ],
+          "width_mm": 6.05,
+          "drawn_length_mm": 16.9
+        },
+        {
+          "kind": "track",
+          "uuid": "07291bc3-83d7-4de9-9dcc-dc2c69816544",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            120.1,
+            86.15
+          ],
+          "end_mm": [
+            123.5,
+            86.15
+          ],
+          "width_mm": 6.05,
+          "drawn_length_mm": 3.4
+        },
+        {
+          "kind": "pad",
+          "uuid": "916a21c2-efe9-44bf-aa34-c377b6b9a23c",
+          "net": "/ACT_BUS",
+          "ref": "F403",
+          "pin": "1",
+          "at_mm": [
+            122.25,
+            87.9
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": [
+            1.4,
+            1.4
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 6.0
+    },
+    {
+      "route": "J303.2 -> F201.1",
+      "pass": true,
+      "net": "/ACT_BUS",
+      "source_pad_instances": 1,
+      "destination_pad_instances": 1,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "5f48aef7-81d5-4d92-b4bc-0af57cfbc174",
+          "net": "/ACT_BUS",
+          "ref": "J303",
+          "pin": "2",
+          "at_mm": [
+            119.8,
+            60.0
+          ],
+          "size_mm": [
+            5.0,
+            5.0
+          ],
+          "drill_mm": [
+            3.0,
+            3.0
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "367b0066-dcbd-401f-ae5a-8e329dce3669",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            119.8,
+            60.0
+          ],
+          "end_mm": [
+            119.8,
+            63.25
+          ],
+          "width_mm": 6.0,
+          "drawn_length_mm": 3.25
+        },
+        {
+          "kind": "track",
+          "uuid": "ecb52115-f56f-4d97-8454-fcf86308f31a",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            116.95,
+            66.1
+          ],
+          "end_mm": [
+            116.95,
+            83.0
+          ],
+          "width_mm": 6.05,
+          "drawn_length_mm": 16.9
+        },
+        {
+          "kind": "track",
+          "uuid": "07291bc3-83d7-4de9-9dcc-dc2c69816544",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            120.1,
+            86.15
+          ],
+          "end_mm": [
+            123.5,
+            86.15
+          ],
+          "width_mm": 6.05,
+          "drawn_length_mm": 3.4
+        },
+        {
+          "kind": "track",
+          "uuid": "d4735fe5-261e-47a3-80b4-b8096051a75d",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            116.95,
+            87.5
+          ],
+          "end_mm": [
+            112.7,
+            92.0
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 6.189709
+        },
+        {
+          "kind": "track",
+          "uuid": "897d0f73-e748-4100-bd96-ccedac47498e",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            112.7,
+            92.0
+          ],
+          "end_mm": [
+            109.5,
+            92.0
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 3.2
+        },
+        {
+          "kind": "track",
+          "uuid": "eb52325a-982a-489c-a268-17327f592265",
+          "net": "/ACT_BUS",
+          "layer": "F.Cu",
+          "start_mm": [
+            109.5,
+            92.0
+          ],
+          "end_mm": [
+            104.545,
+            96.955
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 7.007428
+        },
+        {
+          "kind": "pad",
+          "uuid": "05e5e02f-0ea8-43de-9016-0b1837231421",
+          "net": "/ACT_BUS",
+          "ref": "F201",
+          "pin": "1",
+          "at_mm": [
+            104.545,
+            98.0
+          ],
+          "size_mm": [
+            1.96,
+            3.15
+          ],
+          "drill_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 2.4
+    },
+    {
+      "route": "F403.2 -> J3.1",
+      "pass": true,
+      "net": "/battery_voltage_branches/MOTOR_3S",
+      "source_pad_instances": 4,
+      "destination_pad_instances": 1,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "ae53e80d-9c12-4a98-8680-e62cd80a02aa",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "ref": "F403",
+          "pin": "2",
+          "at_mm": [
+            122.25,
+            78.6
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": [
+            1.4,
+            1.4
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "525f6b37-1cf4-4389-83c0-5658fa0e3ba7",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "layer": "F.Cu",
+          "start_mm": [
+            123.5,
+            76.85
+          ],
+          "end_mm": [
+            123.5,
+            72.8
+          ],
+          "width_mm": 6.1,
+          "drawn_length_mm": 4.05
+        },
+        {
+          "kind": "track",
+          "uuid": "6171bc05-d813-402c-8034-fe6a791f2e02",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "layer": "F.Cu",
+          "start_mm": [
+            123.5,
+            72.8
+          ],
+          "end_mm": [
+            132.6,
+            63.7
+          ],
+          "width_mm": 6.1,
+          "drawn_length_mm": 12.869343
+        },
+        {
+          "kind": "pad",
+          "uuid": "21a5be82-1c16-44e0-a806-8f22b3869cf3",
+          "net": "/battery_voltage_branches/MOTOR_3S",
+          "ref": "J3",
+          "pin": "1",
+          "at_mm": [
+            132.6,
+            63.7
+          ],
+          "size_mm": [
+            3.7,
+            3.7
+          ],
+          "drill_mm": [
+            1.8,
+            1.8
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 6.1
+    },
+    {
+      "route": "F402.2 -> J4.1",
+      "pass": true,
+      "net": "/battery_voltage_branches/PI_3S",
+      "source_pad_instances": 4,
+      "destination_pad_instances": 1,
+      "missing": [],
+      "witness": [
+        {
+          "kind": "pad",
+          "uuid": "7448dfe1-93e9-420e-9a2f-e80eed9a58b0",
+          "net": "/battery_voltage_branches/PI_3S",
+          "ref": "F402",
+          "pin": "2",
+          "at_mm": [
+            100.0,
+            74.7
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": [
+            1.4,
+            1.4
+          ]
+        },
+        {
+          "kind": "track",
+          "uuid": "6aa28f96-e4f7-4e3a-9a42-457b464f1bd4",
+          "net": "/battery_voltage_branches/PI_3S",
+          "layer": "F.Cu",
+          "start_mm": [
+            101.25,
+            72.95
+          ],
+          "end_mm": [
+            101.25,
+            62.75
+          ],
+          "width_mm": 4.7,
+          "drawn_length_mm": 10.2
+        },
+        {
+          "kind": "track",
+          "uuid": "ed5f8168-bc09-4b5a-ada6-ff6dc87e5a4c",
+          "net": "/battery_voltage_branches/PI_3S",
+          "layer": "F.Cu",
+          "start_mm": [
+            101.25,
+            62.75
+          ],
+          "end_mm": [
+            105.0,
+            59.0
+          ],
+          "width_mm": 4.7,
+          "drawn_length_mm": 5.303301
+        },
+        {
+          "kind": "pad",
+          "uuid": "de1b2c04-04df-47fc-b7d0-971b32ae2219",
+          "net": "/battery_voltage_branches/PI_3S",
+          "ref": "J4",
+          "pin": "1",
+          "at_mm": [
+            105.0,
+            56.0
+          ],
+          "size_mm": [
+            3.0,
+            3.0
+          ],
+          "drill_mm": [
+            1.8,
+            1.8
+          ]
+        }
+      ],
+      "contact_layers": [
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ],
+        [
+          "F.Cu"
+        ]
+      ],
+      "witness_track_min_width_mm": 4.7
+    }
+  ],
+  "power_via_banks": [
+    {
+      "net": "/VSAFE",
+      "bank": 1,
+      "expected_vias": 4,
+      "actual_vias": 4,
+      "pass": true,
+      "vias": [
+        {
+          "kind": "via",
+          "uuid": "bffa3c41-ff53-43e3-97b4-fb3854483198",
+          "net": "/VSAFE",
+          "at_mm": [
+            54.45,
+            94.05
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "21c21cbb-23e2-4f40-b3cb-ed66160af525",
+          "net": "/VSAFE",
+          "at_mm": [
+            54.45,
+            95.45
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "ea815c69-8cf5-42d1-ad74-78129c9efb34",
+          "net": "/VSAFE",
+          "at_mm": [
+            55.75,
+            94.05
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "f28bae97-fb2f-4fd4-9e68-a1e92305e253",
+          "net": "/VSAFE",
+          "at_mm": [
+            55.75,
+            95.45
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        }
+      ]
+    },
+    {
+      "net": "/VSAFE",
+      "bank": 2,
+      "expected_vias": 25,
+      "actual_vias": 25,
+      "pass": true,
+      "vias": [
+        {
+          "kind": "via",
+          "uuid": "7436caaf-4118-431f-9bd7-33156d41ef26",
+          "net": "/VSAFE",
+          "at_mm": [
+            87.0,
+            88.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "e37dbc41-cb56-4e60-a277-e5475e22241b",
+          "net": "/VSAFE",
+          "at_mm": [
+            87.0,
+            89.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "3abe7d7d-6822-40d7-8df5-6bae27c7e335",
+          "net": "/VSAFE",
+          "at_mm": [
+            87.0,
+            91.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "3cdb95eb-7741-495e-909a-9028794a6ab0",
+          "net": "/VSAFE",
+          "at_mm": [
+            87.0,
+            92.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "10facb5e-b7e0-4b6d-9231-eafba7126728",
+          "net": "/VSAFE",
+          "at_mm": [
+            87.0,
+            94.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "9bfe3f65-a3a6-4b00-b173-13356ee092c7",
+          "net": "/VSAFE",
+          "at_mm": [
+            88.5,
+            88.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "83297c93-a659-46d8-88dd-0f749cc0c516",
+          "net": "/VSAFE",
+          "at_mm": [
+            88.5,
+            89.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "ae20580a-08d5-4515-a9e7-883e34bdfc6d",
+          "net": "/VSAFE",
+          "at_mm": [
+            88.5,
+            91.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "826567d1-1577-42ca-8b02-69b63b0ca867",
+          "net": "/VSAFE",
+          "at_mm": [
+            88.5,
+            92.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "85a9e3a5-8f37-4744-be19-0aa4df9d14c6",
+          "net": "/VSAFE",
+          "at_mm": [
+            88.5,
+            94.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "b404545b-0582-4f4c-b936-82d38cd77d3f",
+          "net": "/VSAFE",
+          "at_mm": [
+            90.0,
+            88.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "8cd7375a-101a-42b8-9d14-9a7e8bf6cfb8",
+          "net": "/VSAFE",
+          "at_mm": [
+            90.0,
+            89.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "7a7f12f7-e62f-43b8-ad1f-d9a91c08aa72",
+          "net": "/VSAFE",
+          "at_mm": [
+            90.0,
+            91.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "68bb01c1-eace-4f02-8da4-149cdd95c091",
+          "net": "/VSAFE",
+          "at_mm": [
+            90.0,
+            92.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "24262b6b-5ea2-4f7a-9dd5-f22adc996e96",
+          "net": "/VSAFE",
+          "at_mm": [
+            90.0,
+            94.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "6f67c2e5-22af-4f50-b576-7cdd232b6e15",
+          "net": "/VSAFE",
+          "at_mm": [
+            91.5,
+            88.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "ec23cf09-8bfc-4b6d-8267-f33ec4ec10da",
+          "net": "/VSAFE",
+          "at_mm": [
+            91.5,
+            89.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "53834962-ce93-4349-8c47-c36db7bde16d",
+          "net": "/VSAFE",
+          "at_mm": [
+            91.5,
+            91.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "677ef391-3b68-4e7c-be60-8e1f1392fd6f",
+          "net": "/VSAFE",
+          "at_mm": [
+            91.5,
+            92.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "d21ce172-df43-4a76-88e2-476bb50ba93a",
+          "net": "/VSAFE",
+          "at_mm": [
+            91.5,
+            94.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "cd790dce-9635-4a65-a2ef-3c3b59bf9dee",
+          "net": "/VSAFE",
+          "at_mm": [
+            93.0,
+            88.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "8cc93ae9-ebd3-4b40-acfc-6c010af43922",
+          "net": "/VSAFE",
+          "at_mm": [
+            93.0,
+            89.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "761da1a6-27d9-4272-a7ee-85d2a51e14dc",
+          "net": "/VSAFE",
+          "at_mm": [
+            93.0,
+            91.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "a669d109-c5f5-433e-91a5-509de7ea1c35",
+          "net": "/VSAFE",
+          "at_mm": [
+            93.0,
+            92.5
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        },
+        {
+          "kind": "via",
+          "uuid": "78b21a7d-cfcf-4644-8860-63d14b6627b3",
+          "net": "/VSAFE",
+          "at_mm": [
+            93.0,
+            94.0
+          ],
+          "diameter_mm": 1.0,
+          "drill_mm": 0.5,
+          "touches_main_track_F_Cu": true,
+          "touches_main_track_B_Cu": true
+        }
+      ]
+    }
+  ],
+  "neck_segments_below_2mm": [],
+  "neck_drawn_length_total_mm": 0,
+  "excluded_items": [
+    {
+      "kind": "track",
+      "uuid": "2698e746-d8b8-4c5b-88bc-7545c6078087",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        67.055,
+        80.475
+      ],
+      "end_mm": [
+        66.0,
+        80.475
+      ],
+      "width_mm": 0.25,
+      "drawn_length_mm": 1.055
+    },
+    {
+      "kind": "track",
+      "uuid": "3d62fb92-b852-4594-9f28-272888401c58",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        86.08,
+        87.5
+      ],
+      "end_mm": [
+        76.0,
+        87.5
+      ],
+      "width_mm": 0.35,
+      "drawn_length_mm": 10.08
+    },
+    {
+      "kind": "track",
+      "uuid": "5021697b-dded-405a-91bf-0b5252b562aa",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        86.08,
+        83.0
+      ],
+      "end_mm": [
+        86.08,
+        87.5
+      ],
+      "width_mm": 0.35,
+      "drawn_length_mm": 4.5
+    },
+    {
+      "kind": "track",
+      "uuid": "596cefdd-b35d-4994-a96b-c902b73f68a1",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        74.0,
+        81.97
+      ],
+      "end_mm": [
+        72.71,
+        81.97
+      ],
+      "width_mm": 0.25,
+      "drawn_length_mm": 1.29
+    },
+    {
+      "kind": "track",
+      "uuid": "61201532-b93b-44fb-97bd-7843fea0115f",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        72.475,
+        86.0
+      ],
+      "end_mm": [
+        74.0,
+        84.5
+      ],
+      "width_mm": 0.25,
+      "drawn_length_mm": 2.139071
+    },
+    {
+      "kind": "track",
+      "uuid": "a4915bce-0879-4829-88aa-c133901770ea",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        76.0,
+        87.5
+      ],
+      "end_mm": [
+        72.475,
+        86.0
+      ],
+      "width_mm": 0.35,
+      "drawn_length_mm": 3.830878
+    },
+    {
+      "kind": "track",
+      "uuid": "b0ce2149-ae7f-471f-b27b-00153d50ee89",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        67.5,
+        80.03
+      ],
+      "end_mm": [
+        67.055,
+        80.475
+      ],
+      "width_mm": 0.25,
+      "drawn_length_mm": 0.629325
+    },
+    {
+      "kind": "track",
+      "uuid": "f1ceef4a-b77f-45b8-85a6-7b867a03a912",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        69.29,
+        80.03
+      ],
+      "end_mm": [
+        67.5,
+        80.03
+      ],
+      "width_mm": 0.25,
+      "drawn_length_mm": 1.79
+    },
+    {
+      "kind": "track",
+      "uuid": "f598e0b1-4141-451d-8377-6d4076fe862d",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        66.0,
+        80.475
+      ],
+      "end_mm": [
+        64.0,
+        80.475
+      ],
+      "width_mm": 0.35,
+      "drawn_length_mm": 2.0
+    },
+    {
+      "kind": "track",
+      "uuid": "fe08b38c-3d26-4302-a1c2-1cd17a465743",
+      "net": "/input_protection/VIN",
+      "layer": "F.Cu",
+      "start_mm": [
+        74.0,
+        84.5
+      ],
+      "end_mm": [
+        74.0,
+        81.97
+      ],
+      "width_mm": 0.25,
+      "drawn_length_mm": 2.53
+    },
+    {
+      "kind": "via",
+      "uuid": "a84c31ba-df70-48ed-9ddc-e85b3b7ab6d3",
+      "net": "/input_protection/VIN",
+      "at_mm": [
+        64.0,
+        80.475
+      ],
+      "diameter_mm": 0.8,
+      "drill_mm": 0.4
+    },
+    {
+      "kind": "track",
+      "uuid": "1c0566bf-4797-4c39-a623-a992c15e155f",
+      "net": "/input_protection/VIN",
+      "layer": "B.Cu",
+      "start_mm": [
+        64.0,
+        80.475
+      ],
+      "end_mm": [
+        64.0,
+        86.5
+      ],
+      "width_mm": 0.35,
+      "drawn_length_mm": 6.025
+    },
+    {
+      "kind": "track",
+      "uuid": "1e494b64-4ec7-4669-b07b-addab05eb7b7",
+      "net": "/input_protection/VIN",
+      "layer": "B.Cu",
+      "start_mm": [
+        64.0,
+        86.5
+      ],
+      "end_mm": [
+        65.0,
+        87.5
+      ],
+      "width_mm": 0.35,
+      "drawn_length_mm": 1.414214
+    },
+    {
+      "kind": "track",
+      "uuid": "8e37370d-6dc9-4d5c-b709-9046bcf8a033",
+      "net": "/input_protection/VIN",
+      "layer": "B.Cu",
+      "start_mm": [
+        65.0,
+        87.5
+      ],
+      "end_mm": [
+        76.0,
+        87.5
+      ],
+      "width_mm": 0.35,
+      "drawn_length_mm": 11.0
+    },
+    {
+      "kind": "pad",
+      "uuid": "2d8dc656-5523-47f7-be8a-2e7c7a5fad13",
+      "net": "/input_protection/VIN",
+      "ref": "U1",
+      "pin": "1",
+      "at_mm": [
+        69.29,
+        80.03
+      ],
+      "size_mm": [
+        2.0,
+        0.4
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "pad",
+      "uuid": "8a45aad5-2b03-4189-b9e2-c5cfb50bec02",
+      "net": "/input_protection/VIN",
+      "ref": "U1",
+      "pin": "5",
+      "at_mm": [
+        72.71,
+        81.97
+      ],
+      "size_mm": [
+        2.0,
+        0.4
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "pad",
+      "uuid": "c6a82b8f-9b52-4c26-9b1c-f12ad81c2729",
+      "net": "/input_protection/VIN",
+      "ref": "C2",
+      "pin": "2",
+      "at_mm": [
+        72.475,
+        86.0
+      ],
+      "size_mm": [
+        1.15,
+        1.8
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "kind": "pad",
+      "uuid": "9b94737a-0e06-43e0-81ee-9909156b70ae",
+      "net": "/input_protection/VIN",
+      "ref": "C1",
+      "pin": "1",
+      "at_mm": [
+        66.0,
+        80.475
+      ],
+      "size_mm": [
+        1.15,
+        1.8
+      ],
+      "drill_mm": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "eligible_objects": 162,
+  "zones_used": false,
+  "checks": [
+    {
+      "name": "endpoint F1.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint F1.2 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint F101.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint F201.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint F402.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint F402.2 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint F403.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint F403.2 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint J1.2 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint J2.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint J2.2 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint J3.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint J303.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint J303.2 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint J4.1 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint Q1.2 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "endpoint Q1.3 exists",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J1.2 -> F1.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J1.2 -> F1.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "F1.2 -> J2.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F1.2 -> J2.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "J2.2 -> Q1.3: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J2.2 -> Q1.3: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "Q1.2 -> F402.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q1.2 -> F402.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "Q1.2 -> J303.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q1.2 -> J303.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "Q1.2 -> F101.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Q1.2 -> F101.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "J303.2 -> F403.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J303.2 -> F403.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "J303.2 -> F201.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "J303.2 -> F201.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "F403.2 -> J3.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F403.2 -> J3.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "F402.2 -> J4.1: same net",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "F402.2 -> J4.1: coarse copper connects every source/destination pad instance",
+      "pass": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "/VSAFE: expected power via bank count",
+      "pass": true,
+      "details": {
+        "actual": 2,
+        "expected": 2
+      }
+    },
+    {
+      "name": "/VSAFE: bank 1 has all 4 vias attached to wide copper on both faces",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "/VSAFE: bank 2 has all 25 vias attached to wide copper on both faces",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "/ACT_BUS: expected power via bank count",
+      "pass": true,
+      "details": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "Q1.3: full-width power take-off",
+      "pass": true,
+      "details": [
+        {
+          "kind": "track",
+          "uuid": "b11a62a4-c532-4f39-a6b3-e511bdb89dd4",
+          "net": "/input_protection/VIN",
+          "layer": "F.Cu",
+          "start_mm": [
+            86.08,
+            83.0
+          ],
+          "end_mm": [
+            87.0,
+            83.0
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 0.92
+        }
+      ]
+    },
+    {
+      "name": "Q1.2: full-width power take-off",
+      "pass": true,
+      "details": [
+        {
+          "kind": "track",
+          "uuid": "f61215b9-4e48-4ec0-b0d9-7e05b1535366",
+          "net": "/VSAFE",
+          "layer": "B.Cu",
+          "start_mm": [
+            83.54,
+            83.0
+          ],
+          "end_mm": [
+            83.54,
+            85.9
+          ],
+          "width_mm": 2.4,
+          "drawn_length_mm": 2.9
+        }
+      ]
+    },
+    {
+      "name": "via drill edges clear all pad copper by at least 0.20 mm",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "board remained unchanged during audit",
+      "pass": true,
+      "details": null
+    }
+  ],
+  "failures": [],
+  "current_rating_verified": false,
+  "limitations": [
+    "A path through qualifying-width objects is not a proof of minimum copper cross-section at intersections or around holes.",
+    "Track centerline lengths are drawn segment lengths; overlapping wider copper is not subtracted.",
+    "Via barrel plating, annular rings, component terminals, contact resistance, temperature and allowable load current require separate review and test.",
+    "This audit covers only the ten named positive PCB interconnections; external switch, relay, fuse and transistor conduction is not bridged or assumed by the graph."
+  ]
+}

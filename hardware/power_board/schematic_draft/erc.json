@@ -1,0 +1,53 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-31T19:57:43+0800",
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4",
+            "violations": []
+        },
+        {
+            "path": "/input_protection/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/a8566805-e17c-50c6-b757-08e182a96eac",
+            "violations": []
+        },
+        {
+            "path": "/buck_5V/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/b0c0f7cb-1409-5625-a4ac-089ba8fe64af",
+            "violations": []
+        },
+        {
+            "path": "/buck_6V/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/235524ae-30df-5ff7-8f5c-2f2cfa74982c",
+            "violations": []
+        },
+        {
+            "path": "/estop_and_actuator_bus/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/acd4c07f-1682-5fcf-84c2-3850702355e6",
+            "violations": []
+        },
+        {
+            "path": "/battery_voltage_branches/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/f8eb337e-efa3-5693-b770-a22a53790228",
+            "violations": []
+        },
+        {
+            "path": "/protection_ra8/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/955bf71e-2215-5af8-8d82-4ed235275f54",
+            "violations": []
+        },
+        {
+            "path": "/protection_servo/",
+            "uuid_path": "/d670c69f-b68c-5ea0-aa8c-b6b8e213efb4/ac030632-47f2-5490-9549-39381958bda6",
+            "violations": []
+        }
+    ],
+    "source": "pickup_power_draft.kicad_sch"
+}

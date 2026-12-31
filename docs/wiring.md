@@ -1,15 +1,22 @@
 # 接线表
 
-## 电源
+## R3 电源板
 
-| 从 | 到 | 说明 |
+**接线前先断开电池和 USB 供电。** 下表针号均指电源板。J1 的 1 脚接地，四路输出则都是 1 脚正、2 脚地。按壳体、板面丝印和断电导通结果核对两端，插头正面与线尾视角相反。
+
+| 接口 | 板端 | 线束去向与注意事项 |
 | --- | --- | --- |
-| 电池组（按电机额定电压） | 电机驱动 VM | 电机动力电 |
-| 电池 → 稳压 | OrangePi AIpro | 按官方规格给足电流，独立一路 |
-| 稳压 5V | RA8 开发板 / 舵机电源（大电流舵机建议单独 BEC） | 逻辑与舵机供电隔离时注意共地 |
-| — | — | **所有地必须共地** |
+| J1 · 输入 | XT60，1 接 P−、2 接 P+ | 只接独立 3S BMS 的受保护输出。各路负线回电源板，禁止另接裸电池负极 |
+| J3 · 动力 | Mega-Fit，3S | 电机驱动 VM 与 GND。核对驱动器输入范围、堵转电流与制动回灌 |
+| J4 · 常供 | XT30，3S | OrangePi AIpro 20T 两针主电池口。先核实针序与载流，禁接 RTC，禁同时接入 Type-C 供电。雷达、相机接香橙派 USB |
+| J7 · 动力 | JST VH，6 V | 仅接额定电压兼容的舵机，信号另接。合计峰值超过 3 A 时先停用并复核容量，不能从香橙派 USB 补电 |
+| J11 · 常供 | Mini-Fit Jr.，5 V | 预留给 RA8P1。**禁止接 3V3 排针**。未确认同版 5 V 受电入口前留空，电脑 USB 供电烧录时断开 J11 |
 
-详见 `docs/power_design.md`。
+J2 总开关和 J303 动力继电器主触点都使用两根直焊线。**两脚均在正极回路，严禁接地。** J2.1 经总开关回 J2.2，J303.1 经 K301 的 COM、NO 回 J303.2。J301 为单独的十针控制插座。
+
+J101、J201 分别接板外 5 V 和 6 V 模块。方盘 1 接 IN+，2 接 IN−，3 接 OUT+，4 接 OUT−。两根负线都要接，禁止短接 1 和 3。调好档位后先空载测压，负载只能接保护后的 J11 和 J7。普通杜邦线仅用于符合其额定条件的信号，供电线束按实际电流、压降和温升选择。
+
+[板端逐针表](../hardware/power_board/schematic_draft/connector-net-map.csv) · [配对插头与装配](../hardware/power_board/schematic_draft/connector_assembly.md) · [控制线束](../hardware/power_board/schematic_draft/control_wiring.md) · [模块接线](../hardware/power_board/schematic_draft/ubec_wiring.md) · [上电检查](power_design.md)
 
 ## OrangePi AIpro ↔ 逐飞 RA8P1（用户 UART1 / SCI1）
 
