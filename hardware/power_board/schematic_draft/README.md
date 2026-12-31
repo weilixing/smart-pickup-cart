@@ -37,3 +37,5 @@
 ```
 
 第一步刷新 [ERC](erc-summary.json)、网表、原理图预览、清单、[拓扑](audit_power_topology.json)和[保护电路](output_protection_audit.json)。第二步核查封装和铜连接，执行包含网表一致性检查的完整 [DRC](pcb_drc_summary.json)。改板后先在 KiCad 中重新铺铜并保存。两步均不改写设计源文件。新版铜皮、孔位或布线变更后应逐项复核[回归检查基准](routing/README.md)，另行导出板图预览。现有[预览清单](pcb_preview/preview_manifest.json)记录对应板文件及各图的 SHA-256。
+
+[检查脚本复核记录](verification_review.md)列出 8 组正常和异常回归，以及重新运行的方法。

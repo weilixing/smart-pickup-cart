@@ -13,7 +13,16 @@ def main():
     ap.add_argument('--placement-only', action='store_true', help='Permit unresolved airwires, explicitly without fabrication approval')
     args = ap.parse_args()
     drc = json.loads((BASE / 'pcb_drc.json').read_text())
-    groups = {key: drc.get(key, []) for key in ('violations', 'schematic_parity', 'unconnected_items')}
+    keys = ('violations', 'schematic_parity', 'unconnected_items')
+    if not (isinstance(drc, dict)
+            and drc.get('$schema') == 'https://schemas.kicad.org/drc.v1.json'
+            and drc.get('source') == 'pickup_power_draft.kicad_pcb'
+            and isinstance(drc.get('kicad_version'), str) and drc['kicad_version'].strip()
+            and isinstance(drc.get('included_severities'), list)
+            and {'error', 'warning'}.issubset(drc['included_severities'])
+            and all(isinstance(drc.get(key), list) for key in keys)):
+        raise SystemExit('Invalid or incomplete KiCad DRC report. Run verify_pcb.sh again.')
+    groups = {key: drc[key] for key in keys}
     result = {
         'status': 'DRC_ITEMS_OPEN' if any(groups.values()) else 'ROUTED_CAD_CHECKS_PASS',
         'fabrication_ready': False,
