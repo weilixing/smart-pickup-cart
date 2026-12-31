@@ -2,7 +2,7 @@
  * board_hal_fsp.c —— RA8P1 的 FSP HAL 实现（逐飞 RA8P1K 板，FSP 6.6.0）
  *
  * 实现 board_hal.h 的全部接口。当前进度：
- *   ✅ Host UART（接 OrangePi，115200）已跑通
+ *   Host UART 接 OrangePi，115200。串口示例独立验证，主程序时基须显式开启。
  *   ⬜ Voice UART（SYN6288，9600）待接独立 SCI
  *   ⬜ 电机 PWM / 编码器 / 灰度 ADC / 超声波 / 舵机 PWM 待实现
  *
@@ -25,13 +25,38 @@
 #include "hal_data.h"
 #include <string.h>
 
+#if defined(PICKUP_FSP_FREERTOS_TICK) && PICKUP_FSP_FREERTOS_TICK
+#include "FreeRTOS.h"
+#include "task.h"
+_Static_assert(configTICK_RATE_HZ == 1000u, "The RA8 control loop requires 1 ms ticks");
+_Static_assert(sizeof(TickType_t) == sizeof(uint32_t), "Use a 32-bit FreeRTOS tick");
+#define CONTROL_CLOCK_READY 1
+#else
+#define CONTROL_CLOCK_READY 0
+#endif
+
 /* ===================== Host UART（OrangePi ↔ RA8） ===================== */
 
 #define HOST_RX_BUF_SIZE 256u
-static uint8_t           s_host_rx_buf[HOST_RX_BUF_SIZE];
+static volatile uint8_t  s_host_rx_buf[HOST_RX_BUF_SIZE];
 static volatile uint16_t s_host_rx_wr;   /* 写索引（中断回调写） */
-static uint16_t          s_host_rx_rd;   /* 读索引（board_host_uart_read 读） */
+static volatile uint16_t s_host_rx_rd;   /* 读索引（board_host_uart_read 读） */
 static uint8_t           s_host_rx_byte; /* Read() 的目标缓冲必须是静态的，不能用栈上临时变量 */
+
+static volatile bool s_host_rx_overflow;
+static bool s_host_ready;
+
+/* ISR 只写，主循环只读。发生丢字节后整段作废，等待主循环确认。 */
+static void receive_byte(uint8_t value)
+{
+    if (s_host_rx_overflow) return;
+    if ((uint16_t)(s_host_rx_wr - s_host_rx_rd) >= HOST_RX_BUF_SIZE) {
+        s_host_rx_overflow = true;
+        return;
+    }
+    s_host_rx_buf[s_host_rx_wr % HOST_RX_BUF_SIZE] = value;
+    ++s_host_rx_wr;
+}
 
 #define HOST_TX_QUEUE_SIZE 16u
 #define HOST_TX_FRAME_SIZE 64u
@@ -55,13 +80,13 @@ void uart0_callback(uart_callback_args_t *p_args)
         s_host_tx_done = true;
     }
     else if (p_args->event == UART_EVENT_RX_CHAR) {
-        s_host_rx_buf[s_host_rx_wr % HOST_RX_BUF_SIZE] = (uint8_t)p_args->data;
-        s_host_rx_wr++;
+        receive_byte((uint8_t)p_args->data);
     }
     else if (p_args->event == UART_EVENT_RX_COMPLETE) {
-        s_host_rx_buf[s_host_rx_wr % HOST_RX_BUF_SIZE] = s_host_rx_byte;
-        s_host_rx_wr++;
-        (void)R_SCI_B_UART_Read(&g_uart0_ctrl, &s_host_rx_byte, 1u);
+        receive_byte(s_host_rx_byte);
+        if (R_SCI_B_UART_Read(&g_uart0_ctrl, &s_host_rx_byte, 1u) != FSP_SUCCESS) {
+            s_host_rx_overflow = true;
+        }
     }
 }
 
@@ -70,21 +95,23 @@ void uart0_callback(uart_callback_args_t *p_args)
 void board_init(void)
 {
     s_host_rx_wr = s_host_rx_rd = 0;
+    s_host_rx_overflow = false;
+    s_host_ready = false;
     s_host_tx_rd = s_host_tx_count = 0;
     s_host_tx_active = false;
     s_host_tx_done = false;
     s_host_tx_stats = (board_uart_tx_stats_t){0};
     /* ---- Host UART ---- */
-    (void)R_SCI_B_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
+    if (R_SCI_B_UART_Open(&g_uart0_ctrl, &g_uart0_cfg) != FSP_SUCCESS) return;
 
     /* 波特率重算并应用：静态配置是 SCICLK=Disabled 时生成的（100% 误差），必须重算 */
     {
         sci_b_baud_setting_t baud;
-        (void)R_SCI_B_UART_BaudCalculate(HOST_UART_BAUD, false, 1500, &baud);
-        (void)R_SCI_B_UART_BaudSet(&g_uart0_ctrl, &baud);
+        if (R_SCI_B_UART_BaudCalculate(HOST_UART_BAUD, false, 1500, &baud) != FSP_SUCCESS ||
+            R_SCI_B_UART_BaudSet(&g_uart0_ctrl, &baud) != FSP_SUCCESS) return;
     }
 
-    (void)R_SCI_B_UART_Read(&g_uart0_ctrl, &s_host_rx_byte, 1u);   /* 启动第一次单字节接收 */
+    s_host_ready = R_SCI_B_UART_Read(&g_uart0_ctrl, &s_host_rx_byte, 1u) == FSP_SUCCESS;   /* 启动第一次单字节接收 */
 
     /* TODO: 电机 PWM / 编码器 / 灰度 ADC / 超声波 / 舵机 PWM / Voice UART 的初始化 */
 }
@@ -116,7 +143,7 @@ void board_host_uart_poll(void)
 bool board_host_uart_write(const uint8_t *data, uint16_t len)
 {
     board_host_uart_poll();
-    if (data == NULL || len == 0u || len > HOST_TX_FRAME_SIZE ||
+    if (!s_host_ready || data == NULL || len == 0u || len > HOST_TX_FRAME_SIZE ||
         s_host_tx_count == HOST_TX_QUEUE_SIZE) {
         s_host_tx_stats.rejected_frames++;
         return false;
@@ -136,10 +163,17 @@ board_uart_tx_stats_t board_host_uart_tx_stats(void)
 
 int board_host_uart_read(uint8_t *data, uint16_t max_len)
 {
+    /* 无时基时不能依靠通信超时，拒收全部动作，包括立即执行的舵机动作。 */
+    if (!CONTROL_CLOCK_READY || !s_host_ready || data == NULL) return -1;
     uint16_t n = 0;
     while ((s_host_rx_rd != s_host_rx_wr) && (n < max_len)) {
         data[n++] = s_host_rx_buf[s_host_rx_rd % HOST_RX_BUF_SIZE];
         s_host_rx_rd++;
+    }
+    if (s_host_rx_overflow) {
+        s_host_rx_rd = s_host_rx_wr;
+        s_host_rx_overflow = false;
+        return -1;
     }
     return (int)n;
 }
@@ -158,15 +192,20 @@ void board_voice_uart_write(const uint8_t *data, uint16_t len)
 
 uint32_t board_millis(void)
 {
-    /* TODO: FreeRTOS 下可用 xTaskGetTickCount()（需 1ms tick）；
-     *       裸机用 SysTick 计数。返回毫秒。 */
-    return 0;
+#if CONTROL_CLOCK_READY
+    return (uint32_t)xTaskGetTickCount();
+#else
+    return 0; /* 未适配，board_host_uart_read 同时禁止命令进入 app。 */
+#endif
 }
 
 void board_delay_ms(uint32_t ms)
 {
-    /* TODO: R_BSP_SoftwareDelay(ms, BSP_DELAY_UNITS_MILLISECONDS); */
+#if CONTROL_CLOCK_READY
+    if (ms != 0u) vTaskDelay((TickType_t)ms);
+#else
     (void)ms;
+#endif
 }
 
 void board_motor_set_duty(int16_t left_duty, int16_t right_duty)

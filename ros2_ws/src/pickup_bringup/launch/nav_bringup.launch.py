@@ -4,11 +4,24 @@
 无雷达时可用：ros2 launch pickup_bringup nav_bringup.launch.py --show-args
 """
 
+from pathlib import Path
+
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, SetLaunchConfiguration,
+)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
+
+
+def _check_map(context):
+    # 在启动 Nav2 进程前检查文件，避免其余节点在地图缺失时继续启动。
+    value = LaunchConfiguration("map").perform(context)
+    path = Path(value).expanduser()
+    if not value.strip() or not path.is_file():
+        raise RuntimeError(f"请用 map:=... 指定已保存的地图 YAML 文件，收到 {value!r}")
+    return [SetLaunchConfiguration("map", str(path.absolute()))]
 
 
 def generate_launch_description():
@@ -17,8 +30,7 @@ def generate_launch_description():
     )
     map_arg = DeclareLaunchArgument(
         "map",
-        default_value="",
-        description="已保存地图 yaml 路径；空则需先建图",
+        description="已保存地图 YAML 路径。无地图时先用 slam.launch.py 建图。",
     )
     use_sim = DeclareLaunchArgument("use_sim_time", default_value="false")
 
@@ -36,4 +48,4 @@ def generate_launch_description():
         }.items(),
     )
 
-    return LaunchDescription([map_arg, use_sim, nav2])
+    return LaunchDescription([map_arg, use_sim, OpaqueFunction(function=_check_map), nav2])

@@ -45,9 +45,7 @@ void arm_init(void)
     g.busy = 0;
     g.last_seq = 0;
     g.ok = 1;
-    for (uint8_t i = 0; i < ARM_JOINT_COUNT; i++) {
-        board_servo_set_deg(i, 90.0f);
-    }
+    /* 上电不下发未标定的角度，等待显式动作。 */
 }
 
 static void start_seq(const arm_pose_t *poses, uint8_t count, uint8_t seq_id)
@@ -86,10 +84,19 @@ void arm_request_seq(uint8_t seq_id)
 
 void arm_set_joint_cdeg(uint8_t joint, uint16_t angle_cdeg)
 {
-    if (joint >= ARM_JOINT_COUNT) {
+    if (joint >= ARM_JOINT_COUNT || angle_cdeg > 1800u) {
         return;
     }
     board_servo_set_deg(joint, (float)angle_cdeg / 10.0f);
+}
+
+void arm_cancel(void)
+{
+    if (g.busy) {
+        g.busy = 0;
+        g.poses = NULL;
+        g.ok = 0;
+    }
 }
 
 void arm_update(void)

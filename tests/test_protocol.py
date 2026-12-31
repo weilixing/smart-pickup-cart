@@ -54,5 +54,13 @@ class ProtocolTests(unittest.TestCase):
         )
 
 
+    def test_oversized_feedback_length_does_not_hide_next_frame(self):
+        parser = protocol.FrameParser(mcu_feedback=True)
+        ack = protocol.pack_frame(protocol.CMD_ACK, b"\x03")
+        bad = protocol.HEADER + bytes([protocol.CMD_LINE, 255])
+        self.assertEqual(parser.feed(bad + ack), [(protocol.CMD_ACK, b"\x03")])
+        self.assertEqual(parser.feed(protocol.pack_frame(protocol.CMD_VOICE_DONE, b"ab")), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,12 +6,13 @@
  */
 
 static uint32_t g_ms;
-static int32_t g_enc_l;
-static int32_t g_enc_r;
+static uint32_t g_enc_l;
+static uint32_t g_enc_r;
 
 void board_init(void)
 {
     g_ms = 0;
+    g_enc_l = g_enc_r = 0;
 }
 
 uint32_t board_millis(void)
@@ -26,8 +27,6 @@ void board_delay_ms(uint32_t ms)
 
 void board_motor_set_duty(int16_t left_duty, int16_t right_duty)
 {
-    (void)left_duty;
-    (void)right_duty;
     g_enc_l += left_duty / 100;
     g_enc_r += right_duty / 100;
 }
@@ -39,12 +38,12 @@ void board_motor_set_duty4(int16_t fl, int16_t fr, int16_t rl, int16_t rr)
 
 int32_t board_encoder_left(void)
 {
-    return g_enc_l;
+    return (int32_t)g_enc_l;
 }
 
 int32_t board_encoder_right(void)
 {
-    return g_enc_r;
+    return (int32_t)g_enc_r;
 }
 
 void board_line_read(uint16_t out[8])

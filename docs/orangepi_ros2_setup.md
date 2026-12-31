@@ -20,32 +20,14 @@ sudo apt upgrade -y
 
 ## 1. 设置软件源与密钥
 
-```bash
-sudo apt install -y curl gnupg lsb-release software-properties-common
-
-sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key \
-  -o /usr/share/keyrings/ros-archive-keyring.gpg
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
-http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" \
-| sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
-
-sudo apt update
-```
-
-若访问 GitHub / packages.ros.org 很慢，可改用国内镜像（任选其一，不要重复添加）：
+按 [ROS 2 Humble 官方安装说明](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)的 Apt 仓库步骤启用 Universe，安装适用于 Ubuntu 22.04 Jammy 的 [ros2-apt-source](https://github.com/ros-infrastructure/ros-apt-source/releases)。软件包负责配置公钥和仓库。已有手工配置的设备先核对是否重复添加同一个源。不要跳过软件包签名验证。
 
 ```bash
-# 清华源示例
-sudo curl -sSL https://mirrors.tuna.tsinghua.edu.cn/rosdistro/ros.key \
-  -o /usr/share/keyrings/ros-archive-keyring.gpg
-
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] \
-https://mirrors.tuna.tsinghua.edu.cn/ros2/ubuntu jammy main" \
-| sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
-
 sudo apt update
+apt-cache policy ros-humble-ros-base
 ```
+
+确认出现可安装的候选版本后再继续。
 
 ## 2. 安装 ROS2 Humble
 
@@ -76,7 +58,7 @@ sudo apt install -y \
 初始化 rosdep（首次）：
 
 ```bash
-sudo rosdep init || true
+if [ ! -e /etc/ros/rosdep/sources.list.d/20-default.list ]; then sudo rosdep init; fi
 rosdep update
 ```
 
@@ -132,14 +114,14 @@ bash scripts/install_nav_pkgs.sh
 ```bash
 sudo usermod -aG dialout $USER
 # 重新登录后生效
-ls /dev/ttyUSB* /dev/ttyACM* 2>/dev/null
+ls -l /dev/ttyAMA2  # 当前项目使用香橙派 UART7
 ```
 
-联调示例：
+确认供电、共地、已启用的串口号并断开电机动力后联调。离线检查用 `serial_port:=mock`。
 
 ```bash
 source ~/smart-pickup-cart/ros2_ws/install/setup.bash
-ros2 launch pickup_bringup bringup.launch.py serial_port:=/dev/ttyUSB0
+ros2 launch pickup_bringup bringup.launch.py serial_port:=/dev/ttyAMA2
 # 另开终端遥控：
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ```

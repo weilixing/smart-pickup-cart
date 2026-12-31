@@ -50,23 +50,39 @@
 #define LED3  BSP_IO_PORT_01_PIN_10
 
 #define RX_BUF_SIZE  128u
-static uint8_t           s_rx_buf[RX_BUF_SIZE];
+static volatile uint8_t  s_rx_buf[RX_BUF_SIZE];
 static volatile uint16_t s_rx_wr;
-static uint16_t          s_rx_rd;
+static volatile uint16_t s_rx_rd;
 
 /* Read() 的目标缓冲必须是静态的，不能用栈上临时变量 */
 static uint8_t s_rx_byte;
 
+static volatile bool s_tx_busy;
+static volatile bool s_rx_lost;
+static uint8_t s_parse_state;
+
+static void receive_byte(uint8_t value)
+{
+    if (s_rx_lost) return;
+    if ((uint16_t)(s_rx_wr - s_rx_rd) >= RX_BUF_SIZE) {
+        s_rx_lost = true;
+        return;
+    }
+    s_rx_buf[s_rx_wr % RX_BUF_SIZE] = value;
+    ++s_rx_wr;
+}
+
 void uart0_callback(uart_callback_args_t *p_args)
 {
-    if (p_args->event == UART_EVENT_RX_CHAR) {
-        s_rx_buf[s_rx_wr % RX_BUF_SIZE] = (uint8_t)p_args->data;
-        s_rx_wr++;
+    if (p_args->event == UART_EVENT_TX_COMPLETE) {
+        s_tx_busy = false;
+    }
+    else if (p_args->event == UART_EVENT_RX_CHAR) {
+        receive_byte((uint8_t)p_args->data);
     }
     else if (p_args->event == UART_EVENT_RX_COMPLETE) {
-        s_rx_buf[s_rx_wr % RX_BUF_SIZE] = s_rx_byte;
-        s_rx_wr++;
-        (void)R_SCI_B_UART_Read(&g_uart0_ctrl, &s_rx_byte, 1u);
+        receive_byte(s_rx_byte);
+        if (R_SCI_B_UART_Read(&g_uart0_ctrl, &s_rx_byte, 1u) != FSP_SUCCESS) s_rx_lost = true;
     }
 }
 
@@ -82,13 +98,15 @@ static uint8_t crc8(const uint8_t *d, uint16_t len)
 static void send_ack(uint8_t got_cmd)
 {
     static uint8_t f[6];
+    if (s_tx_busy) return;
     f[0] = PROTO_H0;
     f[1] = PROTO_H1;
     f[2] = CMD_ACK;
     f[3] = 1u;
     f[4] = got_cmd;
     f[5] = crc8(&f[2], 3u);
-    (void)R_SCI_B_UART_Write(&g_uart0_ctrl, f, sizeof(f));
+    s_tx_busy = true;
+    if (R_SCI_B_UART_Write(&g_uart0_ctrl, f, sizeof(f)) != FSP_SUCCESS) s_tx_busy = false;
 }
 
 /* LED3：实测高电平点亮（与早期笔记「低电平亮」相反） */
@@ -101,43 +119,47 @@ static void led_pulse(void)
 
 static int parse_frame(uint8_t b, uint8_t *out_cmd)
 {
-    static uint8_t st = 0, cmd = 0, len = 0, idx = 0, crc = 0;
+    static uint8_t cmd = 0, len = 0, idx = 0, crc = 0;
 
-    switch (st) {
+    switch (s_parse_state) {
     case 0:
         if (b == PROTO_H0) {
-            st = 1;
+            s_parse_state = 1;
         }
         break;
     case 1:
         if (b == PROTO_H1) {
-            st = 2;
+            s_parse_state = 2;
         }
         else {
-            st = (b == PROTO_H0) ? 1u : 0u;
+            s_parse_state = (b == PROTO_H0) ? 1u : 0u;
         }
         break;
     case 2:
         cmd = b;
         crc = b;
-        st = 3;
+        s_parse_state = 3;
         break;
     case 3:
         len = b;
+        if (len > 6u) {
+            s_parse_state = 0;
+            break;
+        }
         crc ^= b;
         idx = 0;
-        st = (len == 0u) ? 5u : 4u;
+        s_parse_state = (len == 0u) ? 5u : 4u;
         break;
     case 4:
         crc ^= b;
         idx++;
         if (idx >= len) {
-            st = 5;
+            s_parse_state = 5;
         }
         break;
     case 5:
-        st = 0;
-        if (b == crc) {
+        s_parse_state = 0;
+        if (b == crc && (cmd != CMD_HB || len == 0u)) {
             *out_cmd = cmd;
             return 1;
         }
@@ -153,16 +175,16 @@ void new_thread0_entry(void *pvParameters)
     R_BSP_PinAccessEnable();
     R_BSP_PinWrite(LED3, BSP_IO_LEVEL_LOW); /* 先灭 */
 
-    (void)R_SCI_B_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
+    if (R_SCI_B_UART_Open(&g_uart0_ctrl, &g_uart0_cfg) != FSP_SUCCESS) goto failed;
 
     /* 运行时重算并应用波特率：静态配置是 SCICLK=Disabled 时生成的（100% 误差），必须重算 */
     {
         sci_b_baud_setting_t baud;
-        (void)R_SCI_B_UART_BaudCalculate(115200, false, 1500, &baud);
-        (void)R_SCI_B_UART_BaudSet(&g_uart0_ctrl, &baud);
+        if (R_SCI_B_UART_BaudCalculate(115200, false, 1500, &baud) != FSP_SUCCESS ||
+            R_SCI_B_UART_BaudSet(&g_uart0_ctrl, &baud) != FSP_SUCCESS) goto failed;
     }
 
-    (void)R_SCI_B_UART_Read(&g_uart0_ctrl, &s_rx_byte, 1u);
+    if (R_SCI_B_UART_Read(&g_uart0_ctrl, &s_rx_byte, 1u) != FSP_SUCCESS) goto failed;
 
     /* 上电快闪 3 次：确认已烧到本联调固件（不是旧慢闪程序） */
     for (int i = 0; i < 3; i++) {
@@ -172,7 +194,14 @@ void new_thread0_entry(void *pvParameters)
 
     while (1) {
         uint8_t cmd = 0;
-        while (s_rx_rd != s_rx_wr) {
+        /* TX_COMPLETE 前不能复用 send_ack 的静态缓冲。 */
+        while (!s_tx_busy && (s_rx_lost || s_rx_rd != s_rx_wr)) {
+            if (s_rx_lost) {
+                s_rx_rd = s_rx_wr;
+                s_parse_state = 0;
+                s_rx_lost = false;
+                break;
+            }
             uint8_t b = s_rx_buf[s_rx_rd % RX_BUF_SIZE];
             s_rx_rd++;
             if (parse_frame(b, &cmd)) {
@@ -185,4 +214,7 @@ void new_thread0_entry(void *pvParameters)
         }
         vTaskDelay(pdMS_TO_TICKS(1));
     }
+failed:
+    /* FreeRTOS 任务不可直接返回，初始化失败后不再收发。 */
+    for (;;) vTaskDelay(pdMS_TO_TICKS(1000));
 }

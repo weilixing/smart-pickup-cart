@@ -2,7 +2,6 @@ slam_toolbox:
   ros__parameters:
     use_sim_time: false
     mode: mapping
-    slam_toolbox_mode: mapping
     odom_frame: odom
     map_frame: map
     base_frame: base_footprint

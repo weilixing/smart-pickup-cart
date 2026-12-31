@@ -1,89 +1,63 @@
 #!/usr/bin/env python3
-"""无 ROS 的麦轮遥控：WASD 平移，QE 旋转，空格停车。
+"""无 ROS 控制。按住或重复按方向键，超过 250 ms 没有新按键即发零速度。"""
 
-  python3 scripts/uart_cmdvel_keys.py /dev/ttyAMA2
-"""
-
-from __future__ import annotations
-
+import os
 import select
-import struct
 import sys
 import termios
 import time
 import tty
 
-try:
-    import serial
-except ImportError:
-    print("请先: sudo apt install -y python3-serial")
-    sys.exit(1)
+from uart_link import motion_session, protocol, send
 
-VX = 180  # mm/s
-VY = 180
-WZ = 900  # mrad/s
-
-
-def crc8(data: bytes) -> int:
-    c = 0
-    for b in data:
-        c ^= b
-    return c
+STOP = (0, 0, 0)
+DIRECTIONS = {
+    "w": (180, 0, 0), "s": (-180, 0, 0),
+    "a": (0, 180, 0), "d": (0, -180, 0),
+    "q": (0, 0, 900), "e": (0, 0, -900),
+}
+KEY_TIMEOUT = 0.25
 
 
-def pack(cmd: int, payload: bytes = b"") -> bytes:
-    body = bytes([cmd, len(payload)]) + payload
-    return b"\xaa\x55" + body + bytes([crc8(body)])
+def control_loop(fd, ser):
+    send(ser, protocol.pack_set_mode(1))
+    target = STOP
+    valid_until = next_heartbeat = 0.0
+    while True:
+        now = time.monotonic()
+        if select.select([fd], [], [], 0)[0]:
+            keys = os.read(fd, 64)
+            if not keys:
+                return
+            # A pasted string, escape sequence or space must not become motion.
+            key = keys.decode("ascii", errors="replace").lower()
+            target = DIRECTIONS.get(key[-1], STOP) if len(set(key)) == 1 else STOP
+            valid_until = now + KEY_TIMEOUT
+        if now >= valid_until:
+            target = STOP
+        send(ser, protocol.pack_set_vel(*target))
+        if now >= next_heartbeat:
+            send(ser, protocol.pack_heartbeat())
+            next_heartbeat = now + 0.1
+        # Drain telemetry without blocking the next stop frame on terminal output.
+        if ser.in_waiting:
+            ser.read(min(ser.in_waiting, 512))
+        time.sleep(0.05)
 
 
-def pack_vel(vx: int, vy: int, wz: int) -> bytes:
-    return pack(0x02, struct.pack("<hhh", vx, vy, wz))
-
-
-def main() -> None:
+def main():
     port = sys.argv[1] if len(sys.argv) > 1 else "/dev/ttyAMA2"
-    ser = serial.Serial(port, 115200, timeout=0.0)
-    ser.write(pack(0x01, b"\x01"))
-    vx = vy = wz = 0
-    last_hb = 0.0
     fd = sys.stdin.fileno()
     old = termios.tcgetattr(fd)
-    print("WASD 平移  QE 旋转  空格停  Ctrl+C 退出")
+    print("WASD 平移，QE 旋转，空格停车，Ctrl+C 退出。需持续按键，250 ms 无更新停车。")
     try:
         tty.setcbreak(fd)
-        while True:
-            if select.select([sys.stdin], [], [], 0)[0]:
-                ch = sys.stdin.read(1)
-                if ch in ("w", "W"):
-                    vx, vy, wz = VX, 0, 0
-                elif ch in ("s", "S"):
-                    vx, vy, wz = -VX, 0, 0
-                elif ch in ("a", "A"):
-                    vx, vy, wz = 0, VY, 0
-                elif ch in ("d", "D"):
-                    vx, vy, wz = 0, -VY, 0
-                elif ch in ("q", "Q"):
-                    vx, vy, wz = 0, 0, WZ
-                elif ch in ("e", "E"):
-                    vx, vy, wz = 0, 0, -WZ
-                elif ch == " ":
-                    vx = vy = wz = 0
-                print(f"\rvx={vx:4d}  vy={vy:4d}  wz={wz:4d}   ", end="", flush=True)
-            ser.write(pack_vel(vx, vy, wz))
-            now = time.time()
-            if now - last_hb > 1.0:
-                ser.write(pack(0x03))
-                last_hb = now
-            echo = ser.read(64)
-            if echo:
-                print(f"  rx={echo.hex()}", end="", flush=True)
-            time.sleep(0.05)
+        with motion_session(port) as ser:
+            control_loop(fd, ser)
     except KeyboardInterrupt:
-        ser.write(pack_vel(0, 0, 0))
-        print("\n已停车")
+        print("\n已请求停车，确认实车停止后再离开。")
     finally:
         termios.tcsetattr(fd, termios.TCSADRAIN, old)
-        ser.close()
 
 
 if __name__ == "__main__":

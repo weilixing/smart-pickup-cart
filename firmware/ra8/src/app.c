@@ -18,11 +18,14 @@ static uint32_t g_last_line_tx;
 static uint32_t g_last_obs_tx;
 static uint32_t g_last_arm_tx;
 static uint8_t g_pending_voice_done;
+static bool g_line_active;
 
 void app_init(void)
 {
     board_init();
     motor_init();
+    motor_estop();
+    g_line_active = false;
     line_init();
     obstacle_init();
     arm_init();
@@ -46,12 +49,29 @@ void app_loop(void)
     comm_poll_rx();
     const host_cmd_t *cmd = comm_cmd();
     uint32_t now = board_millis();
-    const bool link_alive =
-        (now - cmd->last_rx_ms) <= APP_HEARTBEAT_TIMEOUT_MS;
-    const bool force_stop = (!link_alive) || (cmd->mode == 3u);
+    bool estop = comm_take_estop();
+    if (estop) {
+        motor_estop();
+        arm_cancel();
+        comm_clear_arm_req();
+    }
+    bool line_active = !estop && cmd->mode == 2u;
+    if (line_active && !g_line_active) {
+        line_init();
+        obstacle_init();
+    }
+    if (line_active && (!g_line_active || (now - g_last_line) >= (1000u / LINE_CTRL_HZ))) {
+        g_last_line = now;
+        line_update();
+    }
+    if (line_active && (!g_line_active || (now - g_last_obs) >= (1000u / OBSTACLE_CTRL_HZ))) {
+        g_last_obs = now;
+        obstacle_update();
+    }
+    g_line_active = line_active;
 
     if (cmd->arm_seq_req != 0xFF) {
-        arm_request_seq(cmd->arm_seq_req);
+        if (cmd->mode != 3u && !arm_busy()) arm_request_seq(cmd->arm_seq_req);
         comm_clear_arm_req();
     }
     if (cmd->voice_index_req != 0xFF) {
@@ -65,37 +85,23 @@ void app_loop(void)
         int16_t vx = 0;
         int16_t vy = 0;
         int16_t wz = 0;
-        if (!force_stop && cmd->mode == 1) {
+        if (!estop && cmd->mode == 1u && cmd->velocity_valid) {
             vx = cmd->cmd_vx_mm_s;
             vy = cmd->cmd_vy_mm_s;
             wz = cmd->cmd_wz_mrad_s;
-        } else if (!force_stop && cmd->mode == 2) {
+        } else if (line_active && line_on_line()) {
             line_get_cmd(&vx, &wz);
             obstacle_apply(&vx, &wz);
-            vy = 0;
         }
 
-        if (force_stop) {
+        /* 零速、停车、失联、丢线或避障停车均清空斜坡和积分。 */
+        if (!vx && !vy && !wz) {
             motor_estop();
         } else {
             motor_clear_estop();
             motor_set_target(vx, vy, wz);
         }
         motor_update_1khz();
-    }
-
-    if ((now - g_last_line) >= (1000u / LINE_CTRL_HZ)) {
-        g_last_line = now;
-        if (cmd->mode == 2) {
-            line_update();
-        }
-    }
-
-    if ((now - g_last_obs) >= (1000u / OBSTACLE_CTRL_HZ)) {
-        g_last_obs = now;
-        if (cmd->mode == 2) {
-            obstacle_update();
-        }
     }
 
     arm_update();

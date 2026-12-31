@@ -10,8 +10,8 @@ void obstacle_init(void)
     g_st.front_mm = 0xFFFF;
     g_st.left_mm = 0xFFFF;
     g_st.right_mm = 0xFFFF;
-    g_st.state = OBS_OK;
-    g_action = OBS_OK;
+    g_st.state = OBS_STOP;
+    g_action = OBS_STOP;
 }
 
 void obstacle_update(void)
@@ -21,12 +21,13 @@ void obstacle_update(void)
     g_st.right_mm = board_ultrasonic_right_mm();
 
     uint16_t f = g_st.front_mm;
-    if (f == 0xFFFF) {
-        g_action = OBS_OK;
-    } else if (f < OBS_STOP_MM) {
+    if (f == 0xFFFFu || f < OBS_STOP_MM) {
         g_action = OBS_STOP;
     } else if (f < OBS_SLOW_MM) {
-        g_action = OBS_AVOID;
+        /* 无效侧距不等同于空旷。无法确认绕行方向时停下。 */
+        g_action = (g_st.left_mm == 0xFFFFu || g_st.right_mm == 0xFFFFu ||
+                    (g_st.left_mm < OBS_CLEAR_MM && g_st.right_mm < OBS_CLEAR_MM))
+                   ? OBS_STOP : OBS_AVOID;
     } else if (f < OBS_CLEAR_MM) {
         g_action = OBS_SLOW;
     } else {

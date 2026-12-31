@@ -41,7 +41,7 @@ cd ~/smart-pickup-cart
 git pull
 cd ros2_ws
 source /opt/ros/humble/setup.bash
-colcon build --packages-select pickup_bringup pickup_description
+colcon build --packages-up-to pickup_bringup
 source install/setup.bash
 ```
 
@@ -57,8 +57,10 @@ ros2 launch pickup_bringup nav_bringup.launch.py --show-args
 | --- | --- |
 | 雷达驱动 | 装 YDLIDAR X3 的 ROS2 驱动，话题一般为 `/scan` |
 | 建图 | `ros2 launch pickup_bringup slam.launch.py` |
-| 导航 | 有地图后 `ros2 launch pickup_bringup nav_bringup.launch.py` |
-| 底盘 | `motor_bridge` 已发 `/cmd_vel`（含 `linear.y`） |
+| 导航 | 有地图后 `ros2 launch pickup_bringup nav_bringup.launch.py map:=/绝对路径/地图.yaml`，在 RViz 中标出实测初始位姿 |
+| 底盘 | `motor_bridge` 订阅 `/cmd_vel`，发布 `/odom`，默认同时发布 odom 到 base_footprint 的 TF |
+
+先启动单个桥接器、车体模型和雷达驱动，核对真实安装位置与扫描坐标系的 TF。避免同时运行多个桥接器或让多个节点发布同一变换。建图结束并保存地图后，退出建图程序再运行定位导航。
 
 雷达到前也可继续用 `teleop.launch.py` + 键盘练串口。
 
