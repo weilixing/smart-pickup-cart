@@ -3,7 +3,8 @@
 /* 可按实车修改的参数；引脚映射在 board_hal 中对接 FSP */
 
 #define APP_TICK_HZ                 1000u
-#define APP_HEARTBEAT_TIMEOUT_MS    500u
+/* 链路、速度及未完成帧分别计时。需在主循环轮询到期时执行停车。 */
+#define APP_HEARTBEAT_TIMEOUT_MS    400u
 
 #define MOTOR_CTRL_HZ               1000u
 #define LINE_CTRL_HZ                100u
