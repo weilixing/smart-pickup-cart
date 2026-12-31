@@ -24,4 +24,4 @@ void comm_send_odom(const proto_odom_t *o);
 void comm_send_line(const proto_line_t *l);
 void comm_send_obstacle(const proto_obstacle_t *o);
 void comm_send_arm_state(const proto_arm_state_t *a);
-void comm_send_voice_done(uint8_t index);
+bool comm_send_voice_done(uint8_t index); /* false 时调用者保留事件并稍后重试 */

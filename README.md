@@ -74,6 +74,31 @@ RA8 烧 `firmware/ra8/examples/uart_cmdvel.c`（替换 `new_thread0_entry.c`）�
 导航软件（无雷达可先装）：**[docs/orangepi_nav_install.md](docs/orangepi_nav_install.md)**  
 `bash scripts/install_nav_pkgs.sh`
 
+## 控制与故障处理
+
+- `motor_bridge` 的 `cmd_timeout` 默认 **0.25 秒**。超过该时间未收到新的 `/cmd_vel`，下一个发送周期会下发零速度；默认发送周期为 50 ms。模式切换会清空旧速度，返回遥控模式后必须发送新指令。遥控/导航程序应持续发布指令，例如 20 Hz。
+- 心跳固定 **10 Hz**，在任务模式下仍发送；RA8 的 500 ms 通信超时保持不变。速度指令过期与通信断开是两种独立的停车条件。
+- 桥接器默认同步发布 `/odom` 和 `odom → base_footprint` 动态 TF。若由 EKF 等其他节点负责这段 TF，在桥接器启动时设置 `publish_odom_tf:=false`，避免重复发布。
+- 机械臂使用 `/arm/state` 的 `UInt8MultiArray [busy, last_seq, ok]` 原子反馈。桥接器仍保留旧的 `/arm/busy`、`/arm/ok` 话题；升级时应一起更新桥接器与机械臂节点。执行新动作前必须有最近 1 秒内的空闲状态，完成判定要求匹配序列经历 busy → idle。
+- `/arm/pick`、`/arm/place`、`/arm/home`、`/voice/test` 仍使用 `std_srvs/Trigger`，等待反馈不会阻塞 executor。语音请求进入有界 FIFO，默认最多 16 条（含正在播报的一条）。
+- 机械臂或语音动作超时后，对应节点会拒绝新动作。当前串口协议没有请求 ID/动作取消确认，无法可靠判断迟到反馈属于哪次请求；请先确认硬件停止、排查通信，再重启对应节点。任务编排器会保留 FAILED 状态并发送底盘急停，排查后可明确发送新的 `/start_delivery=true` 重试。
+
+## 离线验证
+
+先加载 ROS2 环境（目标版本为 Humble），安装 `pytest`、PyYAML 和 GCC 后，在仓库根目录运行：
+
+```bash
+source /opt/ros/humble/setup.bash
+python3 scripts/test_protocol.py
+python3 -m pytest -q
+```
+
+回归测试使用内存串口、ROS 消息/单线程执行器和可控 FSP/HAL，不打开硬件串口。覆盖速度超时、回调反馈、状态机异常、TF、导航参数和固件发送队列；Nav2 未安装时，依赖它的参数重写测试会明确跳过。
+
+无板启动桥接器可用 `ros2 launch pickup_bringup teleop.launch.py serial_port:=mock`。这里的 `mock` 只跳过串口并记录速度，**不模拟 RA8 的里程计、机械臂或语音反馈**，不能据此宣称完成整车仿真。
+
+目前 FSP 的系统计时、电机/编码器、传感器及舵机 HAL、站点识别、实际 SYN6288 协议仍需按实物补齐。离线测试和包构建通过不等于上板验证通过；仓库也不包含线上网页控制台代码。
+
 ## 电源板重新设计
 
 3S 四路共地电源板已完成 R2 完整布线工程审查：424 段走线、263 个过孔、2 个 GND 铜区，KiCad DRC 0 违规、0 未连接。八页可编辑原理图、PCB、预览及检查记录见 [电源板目录](hardware/power_board/README.md)。实物温升、连续载流、电机回灌及 RA8 供电入口仍待确认；这不是已实测 20 A 的成品或可无条件投板的生产包。

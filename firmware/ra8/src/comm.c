@@ -113,14 +113,14 @@ void comm_poll_rx(void)
     }
 }
 
-static void send_raw(uint8_t cmd, const uint8_t *payload, uint8_t len)
+static bool send_raw(uint8_t cmd, const uint8_t *payload, uint8_t len)
 {
     uint8_t frame[64];
     if ((uint16_t)len + 5u > sizeof(frame)) {
-        return;
+        return false;
     }
     uint16_t n = proto_pack(cmd, payload, len, frame);
-    board_host_uart_write(frame, n);
+    return board_host_uart_write(frame, n);
 }
 
 void comm_send_odom(const proto_odom_t *o)
@@ -143,7 +143,7 @@ void comm_send_arm_state(const proto_arm_state_t *a)
     send_raw(PROTO_CMD_ARM_STATE, (const uint8_t *)a, (uint8_t)sizeof(*a));
 }
 
-void comm_send_voice_done(uint8_t index)
+bool comm_send_voice_done(uint8_t index)
 {
-    send_raw(PROTO_CMD_VOICE_DONE, &index, 1);
+    return send_raw(PROTO_CMD_VOICE_DONE, &index, 1);
 }

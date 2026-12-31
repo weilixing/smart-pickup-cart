@@ -1,35 +1,65 @@
-import threading
+"""Non-blocking FIFO speech requests with Trigger service compatibility."""
+
+import math
+import time
+from collections import deque
+from dataclasses import dataclass
 
 import rclpy
+from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.node import Node
+from rclpy.task import Future
 from std_msgs.msg import String, UInt8
 from std_srvs.srv import Trigger
 
 # 与 RA8 / SYN6288 预置语编号约定一致
 PHRASES = {
-    "arrive_pickup": 1,  # 已到达取货点
-    "pick_done": 2,  # 抓取完成
-    "arrive_drop": 3,  # 已到达投放点
-    "place_done": 4,  # 投放完成
-    "returning": 5,  # 开始返航
-    "home": 6,  # 已返回出发点
+    "arrive_pickup": 1,
+    "pick_done": 2,
+    "arrive_drop": 3,
+    "place_done": 4,
+    "returning": 5,
+    "home": 6,
 }
+
+
+@dataclass
+class _Speech:
+    index: int
+    future: Future
+    deadline: float = 0.0
 
 
 class VoiceAnnounce(Node):
     def __init__(self) -> None:
         super().__init__("voice_announce")
         self.declare_parameter("timeout", 8.0)
+        self.declare_parameter("queue_size", 16)
         self._pub = self.create_publisher(UInt8, "voice/play", 10)
         self.create_subscription(UInt8, "voice/done", self._on_done, 10)
         self.create_subscription(String, "voice/say", self._on_say, 10)
-        self.create_service(Trigger, "voice/test", self._on_test)
-        self._expect = None
-        self._done = threading.Event()
+        self._service_group = ReentrantCallbackGroup()
+        self.create_service(
+            Trigger, "voice/test", self._on_test, callback_group=self._service_group,
+        )
+        self._queue = deque()
+        self._active = None
+        self._faulted = False
+        self.create_timer(0.02, self._tick)
 
     def _on_done(self, msg: UInt8) -> None:
-        if self._expect is None or msg.data == self._expect:
-            self._done.set()
+        speech = self._active
+        if speech is not None and time.monotonic() >= speech.deadline:
+            self._tick()
+            return
+        if speech is None or msg.data != speech.index:
+            return
+        self._active = None
+        if not speech.future.done():
+            speech.future.set_result((True, "播报完成"))
+        # The next item starts on a later timer tick, not inside this callback.
+        # DONE contains only an index: arbitrary duplicate old DONE frames
+        # cannot be distinguished from a later playback of the same index.
 
     def _on_say(self, msg: String) -> None:
         key = msg.data.strip()
@@ -38,19 +68,56 @@ class VoiceAnnounce(Node):
             return
         self.play(key)
 
-    def _on_test(self, _req, response):
-        ok = self.play("arrive_pickup")
-        response.success = ok
-        response.message = "播报测试完成" if ok else "播报超时"
+    async def _on_test(self, _req, response):
+        response.success, response.message = await self.play("arrive_pickup")
         return response
 
-    def play(self, key: str) -> bool:
-        index = PHRASES[key]
-        self._expect = index
-        self._done.clear()
-        self._pub.publish(UInt8(data=index))
-        timeout = self.get_parameter("timeout").value
-        return self._done.wait(timeout)
+    def play(self, key: str) -> Future:
+        """Queue exactly one playback; completion never blocks a ROS callback."""
+        future = Future()
+        if self._faulted:
+            message = "语音节点已因超时锁定；检查 RA8/语音模块后重启 voice_announce"
+        elif key not in PHRASES:
+            message = f"未知提示语键：{key}"
+        elif len(self._queue) + int(self._active is not None) >= int(self.get_parameter("queue_size").value):
+            message = "语音队列已满，未接受此次播报"
+        else:
+            self._queue.append(_Speech(PHRASES[key], future))
+            return future
+        self.get_logger().warn(message)
+        future.set_result((False, message))
+        return future
+
+    def _fail_all(self, message: str) -> None:
+        items = list(self._queue)
+        self._queue.clear()
+        if self._active is not None:
+            items.insert(0, self._active)
+            self._active = None
+        for speech in items:
+            if not speech.future.done():
+                speech.future.set_result((False, message))
+
+    def _tick(self) -> None:
+        now = time.monotonic()
+        if self._active is not None and now >= self._active.deadline:
+            self._faulted = True
+            message = "播报超时；完成状态未知，已清空队列并锁定。检查 RA8/语音模块后重启 voice_announce"
+            self.get_logger().error(message)
+            self._fail_all(message)
+        if self._faulted or self._active is not None or not self._queue:
+            return
+        timeout = float(self.get_parameter("timeout").value)
+        if not math.isfinite(timeout) or timeout <= 0:
+            self._fail_all("timeout 必须为有限正数")
+            return
+        self._active = self._queue.popleft()
+        self._active.deadline = now + timeout
+        self._pub.publish(UInt8(data=self._active.index))
+
+    def destroy_node(self):
+        self._fail_all("语音节点已停止")
+        return super().destroy_node()
 
 
 def main(args=None) -> None:

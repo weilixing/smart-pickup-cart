@@ -23,6 +23,7 @@
 #include "board_hal.h"
 #include "app_config.h"
 #include "hal_data.h"
+#include <string.h>
 
 /* ===================== Host UART（OrangePi ↔ RA8） ===================== */
 
@@ -32,10 +33,28 @@ static volatile uint16_t s_host_rx_wr;   /* 写索引（中断回调写） */
 static uint16_t          s_host_rx_rd;   /* 读索引（board_host_uart_read 读） */
 static uint8_t           s_host_rx_byte; /* Read() 的目标缓冲必须是静态的，不能用栈上临时变量 */
 
+#define HOST_TX_QUEUE_SIZE 16u
+#define HOST_TX_FRAME_SIZE 64u
+typedef struct {
+    uint8_t data[HOST_TX_FRAME_SIZE];
+    uint16_t len;
+} host_tx_frame_t;
+static host_tx_frame_t s_host_tx[HOST_TX_QUEUE_SIZE];
+/* 队列和 active 仅在主循环修改；ISR 只发布单字节完成标志。
+ * 发送中的槽位也计入 count，直到 TX_COMPLETE 才能复用。 */
+static uint16_t s_host_tx_rd;
+static uint16_t s_host_tx_count;
+static bool s_host_tx_active;
+static volatile bool s_host_tx_done;
+static board_uart_tx_stats_t s_host_tx_stats;
+
 /* Host UART 接收回调（中断上下文；非 static，名字须与 Smart Configurator 里 Callback 一致） */
 void uart0_callback(uart_callback_args_t *p_args)
 {
-    if (p_args->event == UART_EVENT_RX_CHAR) {
+    if (p_args->event == UART_EVENT_TX_COMPLETE) {
+        s_host_tx_done = true;
+    }
+    else if (p_args->event == UART_EVENT_RX_CHAR) {
         s_host_rx_buf[s_host_rx_wr % HOST_RX_BUF_SIZE] = (uint8_t)p_args->data;
         s_host_rx_wr++;
     }
@@ -50,6 +69,11 @@ void uart0_callback(uart_callback_args_t *p_args)
 
 void board_init(void)
 {
+    s_host_rx_wr = s_host_rx_rd = 0;
+    s_host_tx_rd = s_host_tx_count = 0;
+    s_host_tx_active = false;
+    s_host_tx_done = false;
+    s_host_tx_stats = (board_uart_tx_stats_t){0};
     /* ---- Host UART ---- */
     (void)R_SCI_B_UART_Open(&g_uart0_ctrl, &g_uart0_cfg);
 
@@ -67,9 +91,47 @@ void board_init(void)
 
 /* ===================== Host UART ===================== */
 
-void board_host_uart_write(const uint8_t *data, uint16_t len)
+void board_host_uart_poll(void)
 {
-    (void)R_SCI_B_UART_Write(&g_uart0_ctrl, data, len);
+    if (s_host_tx_active && s_host_tx_done) {
+        s_host_tx_done = false;
+        s_host_tx_active = false;
+        s_host_tx_rd = (uint16_t)((s_host_tx_rd + 1u) % HOST_TX_QUEUE_SIZE);
+        s_host_tx_count--;
+    }
+    if (s_host_tx_active || s_host_tx_count == 0u) {
+        return;
+    }
+    host_tx_frame_t *frame = &s_host_tx[s_host_tx_rd];
+    s_host_tx_done = false;
+    s_host_tx_active = true;
+    fsp_err_t err = R_SCI_B_UART_Write(&g_uart0_ctrl, frame->data, frame->len);
+    if (err != FSP_SUCCESS) {
+        /* 不丢队首，也不循环等待；下次主循环再尝试，计数供诊断。 */
+        s_host_tx_active = false;
+        s_host_tx_stats.write_errors++;
+    }
+}
+
+bool board_host_uart_write(const uint8_t *data, uint16_t len)
+{
+    board_host_uart_poll();
+    if (data == NULL || len == 0u || len > HOST_TX_FRAME_SIZE ||
+        s_host_tx_count == HOST_TX_QUEUE_SIZE) {
+        s_host_tx_stats.rejected_frames++;
+        return false;
+    }
+    uint16_t wr = (uint16_t)((s_host_tx_rd + s_host_tx_count) % HOST_TX_QUEUE_SIZE);
+    memcpy(s_host_tx[wr].data, data, len);
+    s_host_tx[wr].len = len;
+    s_host_tx_count++;
+    board_host_uart_poll();
+    return true;
+}
+
+board_uart_tx_stats_t board_host_uart_tx_stats(void)
+{
+    return s_host_tx_stats;
 }
 
 int board_host_uart_read(uint8_t *data, uint16_t max_len)

@@ -64,10 +64,17 @@ void board_servo_set_deg(uint8_t joint, float angle_deg)
     (void)angle_deg;
 }
 
-void board_host_uart_write(const uint8_t *data, uint16_t len)
+bool board_host_uart_write(const uint8_t *data, uint16_t len)
 {
     (void)data;
     (void)len;
+    return true;
+}
+
+void board_host_uart_poll(void) {}
+board_uart_tx_stats_t board_host_uart_tx_stats(void)
+{
+    return (board_uart_tx_stats_t){0};
 }
 
 int board_host_uart_read(uint8_t *data, uint16_t max_len)
