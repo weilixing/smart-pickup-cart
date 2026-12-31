@@ -1,0 +1,164 @@
+[
+  {
+    "reference": "J1",
+    "value": "STUDY_INPUT",
+    "symbol": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+  },
+  {
+    "reference": "U1",
+    "value": "LMR51430XDDCR",
+    "symbol": "Regulator_Switching:LMR51430",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-6"
+  },
+  {
+    "reference": "C1",
+    "value": "10uF/25V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "C2",
+    "value": "100nF/50V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "C3",
+    "value": "100nF/16V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "L1",
+    "value": "6.8uH CANDIDATE",
+    "symbol": "Device:L",
+    "footprint": ""
+  },
+  {
+    "reference": "C4",
+    "value": "22uF/25V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "C5",
+    "value": "22uF/25V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "R1",
+    "value": "73.2k 0.1%",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "R2",
+    "value": "10.0k 0.1%",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "J2",
+    "value": "EN_CTRL",
+    "symbol": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+  },
+  {
+    "reference": "R3",
+    "value": "10k",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "R4",
+    "value": "100k",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "J3",
+    "value": "CORE_OUT",
+    "symbol": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+  },
+  {
+    "reference": "U2",
+    "value": "LMR51430XDDCR",
+    "symbol": "Regulator_Switching:LMR51430",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-6"
+  },
+  {
+    "reference": "C6",
+    "value": "10uF/25V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "C7",
+    "value": "100nF/50V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "C8",
+    "value": "100nF/16V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "L2",
+    "value": "6.8uH CANDIDATE",
+    "symbol": "Device:L",
+    "footprint": ""
+  },
+  {
+    "reference": "C9",
+    "value": "22uF/25V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "C10",
+    "value": "22uF/25V",
+    "symbol": "Device:C",
+    "footprint": "Capacitor_SMD:C_1206_3216Metric"
+  },
+  {
+    "reference": "R5",
+    "value": "90.9k 0.1%",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "R6",
+    "value": "10.1k 0.1%",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "J4",
+    "value": "EN_CTRL",
+    "symbol": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+  },
+  {
+    "reference": "R7",
+    "value": "10k",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "R8",
+    "value": "100k",
+    "symbol": "Device:R",
+    "footprint": "Resistor_SMD:R_0805_2012Metric"
+  },
+  {
+    "reference": "J5",
+    "value": "CORE_OUT",
+    "symbol": "Connector_Generic:Conn_01x02",
+    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+  }
+]

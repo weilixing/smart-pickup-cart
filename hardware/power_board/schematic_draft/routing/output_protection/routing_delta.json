@@ -1,0 +1,2422 @@
+{
+  "revision": "R3",
+  "scope": "Expected absolute coordinates for both module interfaces, output paths, reset, Kelvin, controller and test routes. Power paths tagged 3A include module input feeds.",
+  "tracks": [
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        71,
+        108
+      ],
+      "end": [
+        71,
+        111.5
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        71,
+        111.5
+      ],
+      "end": [
+        73.4,
+        113.9
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        73.4,
+        113.9
+      ],
+      "end": [
+        73.4,
+        116
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        80.6,
+        116
+      ],
+      "end": [
+        80.6,
+        102
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        80.6,
+        102
+      ],
+      "end": [
+        86.54,
+        102
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        86.54,
+        102
+      ],
+      "end": [
+        86.54,
+        107
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        74.65,
+        116
+      ],
+      "end": [
+        75.4,
+        116
+      ],
+      "width_mm": 0.3,
+      "purpose": "upstream Kelvin sense"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "B.Cu",
+      "start": [
+        75.4,
+        116
+      ],
+      "end": [
+        75.4,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "B.Cu",
+      "start": [
+        75.4,
+        113
+      ],
+      "end": [
+        85,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        85,
+        113
+      ],
+      "end": [
+        86.525,
+        112
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        86.525,
+        112
+      ],
+      "end": [
+        86.525,
+        113.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        86.525,
+        113.5
+      ],
+      "end": [
+        90.7,
+        113.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        90.7,
+        113.5
+      ],
+      "end": [
+        90.7,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        90.7,
+        116.05
+      ],
+      "end": [
+        89.71,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        79.35,
+        116
+      ],
+      "end": [
+        78.6,
+        116
+      ],
+      "width_mm": 0.3,
+      "purpose": "downstream Kelvin sense"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "B.Cu",
+      "start": [
+        78.6,
+        116
+      ],
+      "end": [
+        78.6,
+        114
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "B.Cu",
+      "start": [
+        78.6,
+        114
+      ],
+      "end": [
+        91.7,
+        114
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "B.Cu",
+      "start": [
+        91.7,
+        114
+      ],
+      "end": [
+        91.7,
+        117
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        91.7,
+        117
+      ],
+      "end": [
+        89.71,
+        117
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "layer": "F.Cu",
+      "start": [
+        86.29,
+        116.05
+      ],
+      "end": [
+        87.7,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "layer": "B.Cu",
+      "start": [
+        87.7,
+        116.05
+      ],
+      "end": [
+        86.8,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "layer": "B.Cu",
+      "start": [
+        86.8,
+        116.05
+      ],
+      "end": [
+        85.3,
+        117.55
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "layer": "B.Cu",
+      "start": [
+        85.3,
+        117.55
+      ],
+      "end": [
+        85.3,
+        121
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "layer": "F.Cu",
+      "start": [
+        85.3,
+        121
+      ],
+      "end": [
+        86.525,
+        121
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        86.29,
+        117
+      ],
+      "end": [
+        87.7,
+        117
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        89.71,
+        117.95
+      ],
+      "end": [
+        90.8,
+        117.95
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        90.8,
+        117.95
+      ],
+      "end": [
+        90.8,
+        119.3
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        90.8,
+        119.3
+      ],
+      "end": [
+        82.1,
+        119.3
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        82.1,
+        119.3
+      ],
+      "end": [
+        82.1,
+        111
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        82.1,
+        111
+      ],
+      "end": [
+        83.0875,
+        111
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        82.1,
+        119.3
+      ],
+      "end": [
+        82,
+        120.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE",
+      "layer": "F.Cu",
+      "start": [
+        84.9125,
+        111
+      ],
+      "end": [
+        84.9125,
+        109
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE",
+      "layer": "F.Cu",
+      "start": [
+        84.9125,
+        109
+      ],
+      "end": [
+        84,
+        108.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_GATE",
+      "layer": "F.Cu",
+      "start": [
+        84,
+        108.0875
+      ],
+      "end": [
+        84,
+        107
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        86.29,
+        117.95
+      ],
+      "end": [
+        84,
+        117.95
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "B.Cu",
+      "start": [
+        84,
+        117.95
+      ],
+      "end": [
+        80,
+        121.95
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "B.Cu",
+      "start": [
+        80,
+        121.95
+      ],
+      "end": [
+        80,
+        122.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        80,
+        122.5
+      ],
+      "end": [
+        80,
+        124.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        80,
+        124.0875
+      ],
+      "end": [
+        77,
+        124.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        77,
+        124.0875
+      ],
+      "end": [
+        79,
+        124.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        79,
+        124.0875
+      ],
+      "end": [
+        79,
+        130.9125
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        79,
+        130.9125
+      ],
+      "end": [
+        77,
+        130.9125
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        77,
+        125.9125
+      ],
+      "end": [
+        75.55,
+        126
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "B.Cu",
+      "start": [
+        75.55,
+        126
+      ],
+      "end": [
+        75.55,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "B.Cu",
+      "start": [
+        75.55,
+        113
+      ],
+      "end": [
+        75.4,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        89.475,
+        112
+      ],
+      "end": [
+        89.475,
+        110.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        89.475,
+        121
+      ],
+      "end": [
+        89.475,
+        122.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        82,
+        127.475
+      ],
+      "end": [
+        82,
+        129
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        77,
+        129.0875
+      ],
+      "end": [
+        75.5,
+        129.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        89.08,
+        107
+      ],
+      "end": [
+        92.6,
+        110.52
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        92.6,
+        110.52
+      ],
+      "end": [
+        92.6,
+        112.545
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        92.6,
+        112.545
+      ],
+      "end": [
+        94.6,
+        114.545
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        94.6,
+        114.545
+      ],
+      "end": [
+        95.6,
+        114.545
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        89.08,
+        107
+      ],
+      "end": [
+        89.08,
+        103
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_ra8/+5V_RA8_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        89.08,
+        103
+      ],
+      "end": [
+        93.4,
+        103
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_RA8",
+      "layer": "F.Cu",
+      "start": [
+        95.6,
+        119.455
+      ],
+      "end": [
+        95.6,
+        134.4
+      ],
+      "width_mm": 3,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_RA8",
+      "layer": "F.Cu",
+      "start": [
+        95.6,
+        134.4
+      ],
+      "end": [
+        89,
+        141
+      ],
+      "width_mm": 3,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_RA8",
+      "layer": "F.Cu",
+      "start": [
+        89,
+        141
+      ],
+      "end": [
+        89,
+        146.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_RA8",
+      "layer": "F.Cu",
+      "start": [
+        89,
+        146.5
+      ],
+      "end": [
+        78.7,
+        146.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_RA8",
+      "layer": "F.Cu",
+      "start": [
+        78.7,
+        146.5
+      ],
+      "end": [
+        76.2,
+        144
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        77,
+        130.9125
+      ],
+      "end": [
+        76.7875,
+        130.9125
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        76.7875,
+        130.9125
+      ],
+      "end": [
+        71.7,
+        136
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "layer": "F.Cu",
+      "start": [
+        71.7,
+        136
+      ],
+      "end": [
+        65.2,
+        136
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_ra8/RA8_COMP",
+      "layer": "F.Cu",
+      "start": [
+        82,
+        121.9125
+      ],
+      "end": [
+        82,
+        124.525
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        59.955,
+        98
+      ],
+      "end": [
+        59.955,
+        107
+      ],
+      "width_mm": 2.2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        59.955,
+        107
+      ],
+      "end": [
+        60,
+        107
+      ],
+      "width_mm": 2.2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        60,
+        107
+      ],
+      "end": [
+        60,
+        115
+      ],
+      "width_mm": 2.2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        60,
+        107
+      ],
+      "end": [
+        64.5,
+        111.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/buck_5V/5V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        64.5,
+        111.5
+      ],
+      "end": [
+        64.8,
+        111.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        60,
+        121
+      ],
+      "end": [
+        63,
+        121
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        63,
+        121
+      ],
+      "end": [
+        70.5,
+        113.5
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        70.5,
+        113.5
+      ],
+      "end": [
+        70.5,
+        108
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        70.5,
+        108
+      ],
+      "end": [
+        71,
+        108
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        66.6,
+        122
+      ],
+      "end": [
+        66.6,
+        117.4
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        120.5,
+        108
+      ],
+      "end": [
+        120.5,
+        111.5
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        120.5,
+        111.5
+      ],
+      "end": [
+        122.9,
+        113.9
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        122.9,
+        113.9
+      ],
+      "end": [
+        122.9,
+        116
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        130.1,
+        116
+      ],
+      "end": [
+        130.1,
+        102
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        130.1,
+        102
+      ],
+      "end": [
+        136.04,
+        102
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        136.04,
+        102
+      ],
+      "end": [
+        136.04,
+        107
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        124.15,
+        116
+      ],
+      "end": [
+        124.9,
+        116
+      ],
+      "width_mm": 0.3,
+      "purpose": "upstream Kelvin sense"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "B.Cu",
+      "start": [
+        124.9,
+        116
+      ],
+      "end": [
+        124.9,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "B.Cu",
+      "start": [
+        124.9,
+        113
+      ],
+      "end": [
+        134.5,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        134.5,
+        113
+      ],
+      "end": [
+        136.025,
+        112
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        136.025,
+        112
+      ],
+      "end": [
+        136.025,
+        113.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        136.025,
+        113.5
+      ],
+      "end": [
+        140.2,
+        113.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        140.2,
+        113.5
+      ],
+      "end": [
+        140.2,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        140.2,
+        116.05
+      ],
+      "end": [
+        139.21,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        128.85,
+        116
+      ],
+      "end": [
+        128.1,
+        116
+      ],
+      "width_mm": 0.3,
+      "purpose": "downstream Kelvin sense"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "B.Cu",
+      "start": [
+        128.1,
+        116
+      ],
+      "end": [
+        128.1,
+        114
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "B.Cu",
+      "start": [
+        128.1,
+        114
+      ],
+      "end": [
+        141.2,
+        114
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "B.Cu",
+      "start": [
+        141.2,
+        114
+      ],
+      "end": [
+        141.2,
+        117
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "layer": "F.Cu",
+      "start": [
+        141.2,
+        117
+      ],
+      "end": [
+        139.21,
+        117
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "layer": "F.Cu",
+      "start": [
+        135.79,
+        116.05
+      ],
+      "end": [
+        137.2,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "layer": "B.Cu",
+      "start": [
+        137.2,
+        116.05
+      ],
+      "end": [
+        136.3,
+        116.05
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "layer": "B.Cu",
+      "start": [
+        136.3,
+        116.05
+      ],
+      "end": [
+        134.8,
+        117.55
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "layer": "B.Cu",
+      "start": [
+        134.8,
+        117.55
+      ],
+      "end": [
+        134.8,
+        121
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "layer": "F.Cu",
+      "start": [
+        134.8,
+        121
+      ],
+      "end": [
+        136.025,
+        121
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        135.79,
+        117
+      ],
+      "end": [
+        137.2,
+        117
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        139.21,
+        117.95
+      ],
+      "end": [
+        140.3,
+        117.95
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        140.3,
+        117.95
+      ],
+      "end": [
+        140.3,
+        119.3
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        140.3,
+        119.3
+      ],
+      "end": [
+        131.6,
+        119.3
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        131.6,
+        119.3
+      ],
+      "end": [
+        131.6,
+        111
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        131.6,
+        111
+      ],
+      "end": [
+        132.5875,
+        111
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE_DRIVE",
+      "layer": "F.Cu",
+      "start": [
+        131.6,
+        119.3
+      ],
+      "end": [
+        131.5,
+        120.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE",
+      "layer": "F.Cu",
+      "start": [
+        134.4125,
+        111
+      ],
+      "end": [
+        134.4125,
+        109
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE",
+      "layer": "F.Cu",
+      "start": [
+        134.4125,
+        109
+      ],
+      "end": [
+        133.5,
+        108.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_GATE",
+      "layer": "F.Cu",
+      "start": [
+        133.5,
+        108.0875
+      ],
+      "end": [
+        133.5,
+        107
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        135.79,
+        117.95
+      ],
+      "end": [
+        133.5,
+        117.95
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "B.Cu",
+      "start": [
+        133.5,
+        117.95
+      ],
+      "end": [
+        129.5,
+        121.95
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "B.Cu",
+      "start": [
+        129.5,
+        121.95
+      ],
+      "end": [
+        129.5,
+        122.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        129.5,
+        122.5
+      ],
+      "end": [
+        129.5,
+        124.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        129.5,
+        124.0875
+      ],
+      "end": [
+        126.5,
+        124.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        126.5,
+        124.0875
+      ],
+      "end": [
+        128.5,
+        124.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        128.5,
+        124.0875
+      ],
+      "end": [
+        128.5,
+        130.9125
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        128.5,
+        130.9125
+      ],
+      "end": [
+        126.5,
+        130.9125
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        126.5,
+        125.9125
+      ],
+      "end": [
+        125.05,
+        126
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "B.Cu",
+      "start": [
+        125.05,
+        126
+      ],
+      "end": [
+        125.05,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "B.Cu",
+      "start": [
+        125.05,
+        113
+      ],
+      "end": [
+        124.9,
+        113
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        138.975,
+        112
+      ],
+      "end": [
+        138.975,
+        110.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        138.975,
+        121
+      ],
+      "end": [
+        138.975,
+        122.5
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        131.5,
+        127.475
+      ],
+      "end": [
+        131.5,
+        129
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/GND",
+      "layer": "F.Cu",
+      "start": [
+        126.5,
+        129.0875
+      ],
+      "end": [
+        125.0,
+        129.0875
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        138.58,
+        107
+      ],
+      "end": [
+        142.1,
+        110.52
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        142.1,
+        110.52
+      ],
+      "end": [
+        142.1,
+        112.545
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        142.1,
+        112.545
+      ],
+      "end": [
+        144.1,
+        114.545
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        144.1,
+        114.545
+      ],
+      "end": [
+        145.1,
+        114.545
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        138.58,
+        107
+      ],
+      "end": [
+        138.58,
+        103
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/protection_servo/+6V_SERVO_PRE_FUSE",
+      "layer": "F.Cu",
+      "start": [
+        138.58,
+        103
+      ],
+      "end": [
+        142.9,
+        103
+      ],
+      "width_mm": 2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO",
+      "layer": "F.Cu",
+      "start": [
+        145.1,
+        119.455
+      ],
+      "end": [
+        145.1,
+        132.9
+      ],
+      "width_mm": 3,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO",
+      "layer": "F.Cu",
+      "start": [
+        145.1,
+        132.9
+      ],
+      "end": [
+        137.0,
+        141
+      ],
+      "width_mm": 3,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO",
+      "layer": "F.Cu",
+      "start": [
+        137.0,
+        141
+      ],
+      "end": [
+        137.0,
+        146.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO",
+      "layer": "F.Cu",
+      "start": [
+        137.0,
+        146.5
+      ],
+      "end": [
+        128.2,
+        146.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO",
+      "layer": "F.Cu",
+      "start": [
+        128.2,
+        146.5
+      ],
+      "end": [
+        125.7,
+        144
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        126.5,
+        130.9125
+      ],
+      "end": [
+        126.2875,
+        130.9125
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        126.2875,
+        130.9125
+      ],
+      "end": [
+        121.2,
+        136
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "layer": "F.Cu",
+      "start": [
+        121.2,
+        136
+      ],
+      "end": [
+        114.7,
+        136
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/protection_servo/SERVO_COMP",
+      "layer": "F.Cu",
+      "start": [
+        131.5,
+        121.9125
+      ],
+      "end": [
+        131.5,
+        124.525
+      ],
+      "width_mm": 0.3,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        109.455,
+        98
+      ],
+      "end": [
+        109.455,
+        107
+      ],
+      "width_mm": 2.2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        109.455,
+        107
+      ],
+      "end": [
+        109.5,
+        107
+      ],
+      "width_mm": 2.2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        109.5,
+        107
+      ],
+      "end": [
+        109.5,
+        115
+      ],
+      "width_mm": 2.2,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        109.5,
+        107
+      ],
+      "end": [
+        114.0,
+        111.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/buck_6V/6V_VIN_FUSED",
+      "layer": "F.Cu",
+      "start": [
+        114.0,
+        111.5
+      ],
+      "end": [
+        114.3,
+        111.5
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        109.5,
+        121
+      ],
+      "end": [
+        112.5,
+        121
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        112.5,
+        121
+      ],
+      "end": [
+        120.0,
+        113.5
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        120.0,
+        113.5
+      ],
+      "end": [
+        120.0,
+        108
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        120.0,
+        108
+      ],
+      "end": [
+        120.5,
+        108
+      ],
+      "width_mm": 2.5,
+      "purpose": "3A power path"
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "layer": "F.Cu",
+      "start": [
+        116.1,
+        122
+      ],
+      "end": [
+        116.1,
+        117.4
+      ],
+      "width_mm": 0.45,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        71,
+        108
+      ],
+      "end": [
+        71,
+        103
+      ],
+      "width_mm": 0.8,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        71,
+        103
+      ],
+      "end": [
+        74.5,
+        99.5
+      ],
+      "width_mm": 0.8,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        74.5,
+        99.5
+      ],
+      "end": [
+        99.5,
+        99.5
+      ],
+      "width_mm": 0.8,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "B.Cu",
+      "start": [
+        99.5,
+        99.5
+      ],
+      "end": [
+        113.745,
+        99.5
+      ],
+      "width_mm": 0.8,
+      "purpose": "control and test"
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "layer": "F.Cu",
+      "start": [
+        113.745,
+        99.5
+      ],
+      "end": [
+        118.745,
+        94.5
+      ],
+      "width_mm": 0.8,
+      "purpose": "control and test"
+    }
+  ],
+  "vias": [
+    {
+      "net": "/+5V_AUX_RAW",
+      "at": [
+        75.4,
+        116
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "at": [
+        85,
+        113
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "at": [
+        78.6,
+        116
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_ra8/RA8_SENSE",
+      "at": [
+        91.7,
+        117
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "at": [
+        87.7,
+        116.05
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_ra8/RA8_TIMER",
+      "at": [
+        85.3,
+        121
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        87.7,
+        117
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "at": [
+        84,
+        117.95
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_ra8/RA8_ON",
+      "at": [
+        80,
+        122.5
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "at": [
+        75.55,
+        126
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        89.475,
+        110.5
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        89.475,
+        122.5
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        82,
+        129
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        75.5,
+        129.0875
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "at": [
+        124.9,
+        116
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "at": [
+        134.5,
+        113
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "at": [
+        128.1,
+        116
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_servo/SERVO_SENSE",
+      "at": [
+        141.2,
+        117
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "at": [
+        137.2,
+        116.05
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_servo/SERVO_TIMER",
+      "at": [
+        134.8,
+        121
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        137.2,
+        117
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "at": [
+        133.5,
+        117.95
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/protection_servo/SERVO_ON",
+      "at": [
+        129.5,
+        122.5
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/+6V_SERVO_RAW",
+      "at": [
+        125.05,
+        126
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        138.975,
+        110.5
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        138.975,
+        122.5
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        131.5,
+        129
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/GND",
+      "at": [
+        125.0,
+        129.0875
+      ],
+      "diameter_mm": 0.6,
+      "drill_mm": 0.3
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "at": [
+        99.5,
+        99.5
+      ],
+      "diameter_mm": 1.0,
+      "drill_mm": 0.5
+    },
+    {
+      "net": "/+5V_AUX_RAW",
+      "at": [
+        113.745,
+        99.5
+      ],
+      "diameter_mm": 1.0,
+      "drill_mm": 0.5
+    }
+  ],
+  "moves": [],
+  "width_updates": []
+}

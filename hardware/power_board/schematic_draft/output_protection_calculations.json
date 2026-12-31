@@ -1,0 +1,139 @@
+{
+  "status": "draft calculation, not qualification or fabrication release",
+  "controllers": [
+    "U501",
+    "U601"
+  ],
+  "controller": "LTC4210-2IS6#TRMPBF",
+  "controller_package": "S6: 6-lead plastic TSOT-23 per this part datasheet",
+  "sources": {
+    "ltc4210": "https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf",
+    "mosfet": "https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf",
+    "shunt": "https://www.vishay.com/docs/30100/wsl.pdf"
+  },
+  "specification_conditions": {
+    "ltc4210_electrical_table": "VCC = 5 V unless otherwise stated; dotted specs cover operating temperature. Do not claim 44-56 mV is separately guaranteed at 6 V from this table.",
+    "controller_grade_temperature_C": [
+      -40,
+      85
+    ],
+    "shunt_temperature_assumption_C": [
+      -40,
+      125
+    ],
+    "shunt_reference_temperature_C": 25,
+    "shunt_tcr_max_ppm_per_C": 75,
+    "shunt_tolerance_combination": "Multiplicative initial resistance error and TCR: Rmax = 0.014 * 1.01 * 1.0075; Rmin = 0.014 * 0.99 * 0.9925; no aging, mounting or thermoelectric error budget included",
+    "shunt_candidate": "WSL2512 14 mOhm 1%; full WSL2512R0140FEA ordering code matches coding rules but requires purchasing confirmation"
+  },
+  "current_limit": {
+    "equation": "I_limit = VCB / RSENSE",
+    "sense_resistance_ohm": 0.014,
+    "sense_voltage_min_typ_max_V": [
+      0.044,
+      0.05,
+      0.056
+    ],
+    "nominal_A": 3.5714285714285716,
+    "initial_1pct_min_max_A": [
+      3.1117397454031117,
+      4.040404040404041
+    ],
+    "initial_plus_tcr_min_max_A": [
+      3.0885754296805072,
+      4.070936060860493
+    ],
+    "minimum_static_margin_above_3A_A": 0.08857542968050724,
+    "shunt_drop_at_3A_V": 0.042,
+    "shunt_power_at_3A_W": 0.126,
+    "scope": "analog current limiting followed by timed latch-off, not a precision 3 A clamp; static calculations do not establish immunity to load inrush",
+    "initial_plus_tcr_min_max_ohm": [
+      0.013756050000000002,
+      0.014246050000000001
+    ]
+  },
+  "fault_timer": {
+    "equation": "t = VTIMER_HIGH * CTIMER / ITIMERUP_FAULT; starts at approximately 0 V for a continuous fault after normal operation",
+    "capacitor_nominal_F": 4.7e-08,
+    "capacitor_spec": "47 nF C0G 5%; calculation conservatively allows 10% effective error",
+    "threshold_min_typ_max_V": [
+      1.22,
+      1.3,
+      1.38
+    ],
+    "charge_current_min_typ_max_A": [
+      2.5e-05,
+      6e-05,
+      0.0001
+    ],
+    "nominal_s": 0.0010183333333333333,
+    "corner_min_max_s": [
+      0.0005160599999999999,
+      0.00285384
+    ],
+    "initial_startup_delay_typ_s": 0.012826299999999999,
+    "scope": "excludes fault detection and gate turn-off transients; intermittent faults can accumulate TIMER charge and latch sooner"
+  },
+  "on_divider": {
+    "scope": "Divider sensitivity at an assumed 4.841 V only. No UBEC output minimum is guaranteed here. Measure both RAW inputs under load and transients.",
+    "raw_min_assumption_V": 4.841,
+    "top_ohm": 20000,
+    "bottom_ohm": 10000,
+    "resistor_tolerance": 0.01,
+    "on_pin_current_budget_A": [
+      -1e-05,
+      1e-05
+    ],
+    "computed_min_max_V": [
+      1.5257840531561464,
+      1.7021371237458194
+    ],
+    "on_rising_threshold_max_V": 1.38,
+    "margin_at_raw_min_V": 0.1457840531561465,
+    "reset": "Normally-open manual button shorts ON to GND. Hold = off; release = fresh attempt. ON-low must exceed 30 us. No MCU auto retry.",
+    "power_loss": "Latch memory is volatile: sufficiently low RAW or ON resets it. Servo RAW restoration additionally requires relay START; this does not preserve fault memory across loss of power."
+  },
+  "mosfet": {
+    "part": "CSD18536KCS",
+    "package": "TO-220 KCS",
+    "pin_map": {
+      "1": "GATE",
+      "2_and_tab": "DRAIN",
+      "3": "SOURCE"
+    },
+    "connection": {
+      "DRAIN": "shunt downstream / LTC4210 SENSE",
+      "SOURCE": "protected PRE_FUSE node shared with effective >= 10 uF output capacitor; fuse then feeds final connector OUT",
+      "GATE": "LTC4210 GATE via 100 ohm"
+    },
+    "VGS_absolute_max_V": [
+      -20,
+      20
+    ],
+    "RDS_on_max_at_4p5V_TA25_ohm": 0.0022,
+    "MOS_drop_at_3A_at_this_RDS_V": 0.0066,
+    "series_shunt_plus_MOS_drop_at_3A_at_this_RDS_V": 0.0486,
+    "Qg_typ_max_at_VGS10_VDS30_ID100_nC": [
+      108,
+      140
+    ],
+    "Ciss_typ_max_at_VGS0_VDS30_1MHz_pF": [
+      8790,
+      11430
+    ],
+    "simple_Qg_over_min_gate_current_s": 0.028,
+    "charge_estimate_scope": "Only an order-of-magnitude comparison; actual 5/6 V startup depends on nonlinear capacitance, loading and compensation and must be measured.",
+    "gate_network": "100 ohm series gate resistor; LTC GATE also has 100 ohm + 10 nF series branch to GND; no gate-source pull-down",
+    "SOA_status": "Official Figure 4-10 visual screening places about 6.2 V / 4.1 A below the 10 ms curve. Not a hot linear-mode SOA qualification; validate actual short-circuit waveform and junction temperature.",
+    "reverse_current": "Single MOS body diode conducts from protected OUT to SENSE; reverse backfeed is not isolated."
+  },
+  "bench_validation_required": [
+    "3 A hot continuous voltage and temperature at both outputs",
+    "Current-limit threshold over actual RAW voltage and operating temperature",
+    "Hard short: transient peak, analog limit stability, timer duration, hot MOS SOA and inductive overshoot",
+    "Startup at minimum RAW with actual load capacitance and servo inrush",
+    "Output capacitor retains >= 10 uF effective after DC bias",
+    "Manual reset, held reset, repeated faults, brownout and emergency-stop/restart behavior",
+    "F501 provisional 3 A and F601 provisional 5 A: DC interruption rating, continuous-current derating, hot voltage drop and fault coordination"
+  ]
+}

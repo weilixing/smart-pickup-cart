@@ -1,0 +1,63 @@
+Reference,Included in purchasing BOM,Value (DRAFT candidate),MPN candidate,Selection status,Footprint (candidate),Datasheet
+C1,yes,100 nF / 50 V X7R,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+C2,yes,220 nF / 50 V X7R,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+F1,yes,20 A PROVISIONAL,Littelfuse 178.6165.0001 (holder; fuse sold separately),PLACEMENT CANDIDATE - NOT RELEASED,Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165,~
+J1,yes,XT60PW-M: 1- / 2+,AMASS XT60PW-M per original V1.2 drawing; M30 substitution remains unverified,PLACEMENT CANDIDATE - NOT RELEASED,Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal,~
+J2,no,EXTERNAL MAIN SWITCH >=20 A DC,Direct wire / main switch,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:WirePair_2p5mm2_P7p2_CableTie,~
+Q1,yes,CSD18536KCS CANDIDATE,CSD18536KCS,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2,https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf
+U1,yes,LM74500-Q1,LM74500QDDFRQ1,PLACEMENT CANDIDATE - NOT RELEASED,Package_TO_SOT_SMD:TSOT-23-8_HandSoldering,https://www.ti.com/lit/ds/symlink/lm74500-q1.pdf
+C101,yes,470 uF / 35 V CANDIDATE,EEUFR1V471L,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf
+C105,yes,560 uF / 35 V EEUFR1V561 CANDIDATE,EEUFR1V561,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf
+F101,yes,5 A PROVISIONAL,Littelfuse 0451005.MRL,PLACEMENT CANDIDATE - NOT RELEASED,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1
+J101,no,UBEC  /  5V   FIXED,Wire pad set / no connector,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:UBEC_Wire_4,~
+TP101,no,TP 5V_VIN_FUSED,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+TP102,no,TP +5V_AUX_RAW,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+TP103,no,TP GND,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+C201,yes,470 uF / 35 V CANDIDATE,EEUFR1V471L,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf
+C205,yes,560 uF / 35 V EEUFR1V561 CANDIDATE,EEUFR1V561,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf
+F201,yes,5 A PROVISIONAL,Littelfuse 0451005.MRL,PLACEMENT CANDIDATE - NOT RELEASED,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1
+J201,no,UBEC  /  6V   FIXED,Wire pad set / no connector,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:UBEC_Wire_4,~
+TP201,no,TP 6V_VIN_FUSED,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+TP202,no,TP +6V_SERVO_RAW,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+TP203,no,TP GND,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+D301,yes,1N4007 | SLOW RELEASE,,ENGINEERING CANDIDATE - NOT RELEASED,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,http://www.vishay.com/docs/88503/1n4001.pdf
+D302,yes,1N4007 | SLOW RELEASE,,ENGINEERING CANDIDATE - NOT RELEASED,Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,http://www.vishay.com/docs/88503/1n4001.pdf
+F301,yes,1 A PROVISIONAL,Littelfuse 0451001.MRL,ENGINEERING CANDIDATE - NOT RELEASED,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1
+J301,yes,MICRO-FIT 3.0  /  2x5,Molex 43045-1012,ENGINEERING CANDIDATE - NOT RELEASED,Connector_Molex:Molex_Micro-Fit_3.0_43045-1012_2x05_P3.00mm_Vertical,https://www.molex.com/en-us/products/part-detail/430451012
+J303,no,K301 NO  /  WIRE PAIR,Direct solder pads for external K301 power pair,ENGINEERING CANDIDATE - NOT RELEASED,PickupPowerDraft:WirePair_2p5mm2_P7p2_CableTie,~
+F402,yes,10 A PROVISIONAL,Littelfuse 178.6165.0001 (holder; fuse sold separately),PLACEMENT CANDIDATE - NOT RELEASED,Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165,~
+F403,yes,15 A PROVISIONAL,Littelfuse 178.6165.0001 (holder; fuse sold separately),PLACEMENT CANDIDATE - NOT RELEASED,Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165,~
+J3,yes,MOTOR DRIVER SUPPLY | PINOUT DRAFT,Molex 76829-0002,PLACEMENT CANDIDATE - NOT RELEASED,Connector_Molex:Molex_Mega-Fit_76829-0002_2x01_P5.70mm_Vertical,~
+J4,yes,ORANGEPI AIPRO 20T BATTERY INPUT | PINOUT DRAFT,AMASS XT30UPB-F,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:XT30UPB-F_Pin1Positive,~
+C501,yes,100 nF / 50 V X7R,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+C502,yes,47 nF / 5% / 50 V C0G,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+C503,yes,10 nF / 50 V C0G CANDIDATE,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+C504,yes,22 uF / 50 V CANDIDATE,EEUFR1H220,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf
+F501,yes,3 A PROVISIONAL,Littelfuse 0451003.MRL,PLACEMENT CANDIDATE - NOT RELEASED,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1
+J11,yes,RA8 POWER OUTPUT | PINOUT DRAFT,Molex 39-28-1023,PLACEMENT CANDIDATE - NOT RELEASED,Connector_Molex:Molex_Mini-Fit_Jr_5566-02A_2x01_P4.20mm_Vertical,https://www.molex.com/en-us/products/part-detail/39281023
+Q501,yes,CSD18536KCS CANDIDATE,CSD18536KCS,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2,https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf
+R501,yes,14 mOhm / 1% / >=1 W CANDIDATE,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_2512_6332Metric,~
+R502,yes,100 Ohm GATE,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+R503,yes,100 Ohm COMP,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+R504,yes,20.0 k / 1%,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+R505,yes,10.0 k / 1%,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+SW501,yes,MANUAL RESET (NO),ALPS SKHHAMA010 candidate,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:SW_ALPS_SKHHAMA010,~
+TP501,no,TP +5V_RA8,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+TP502,no,TP GND,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+U501,yes,LTC4210-2IS6#TRMPBF,LTC4210-2IS6#TRMPBF,PLACEMENT CANDIDATE - NOT RELEASED,Package_TO_SOT_SMD:TSOT-23-6_HandSoldering,https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf
+C601,yes,100 nF / 50 V X7R,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+C602,yes,47 nF / 5% / 50 V C0G,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+C603,yes,10 nF / 50 V C0G CANDIDATE,,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_SMD:C_1206_3216Metric,~
+C604,yes,22 uF / 50 V CANDIDATE,EEUFR1H220,PLACEMENT CANDIDATE - NOT RELEASED,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf
+F601,yes,5 A PROVISIONAL,Littelfuse 0451005.MRL,PLACEMENT CANDIDATE - NOT RELEASED,Fuse:Fuse_Littelfuse-NANO2-451_453,https://www.littelfuse.com/assetdocs/fuse-451-and-453-datasheet?assetguid=533cd5cc-956c-4243-867f-6ab5a62f6ba1
+J7,yes,SERVO POWER OUTPUT | PINOUT DRAFT,JST B2P-VH (LF)(SN),PLACEMENT CANDIDATE - NOT RELEASED,Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical,~
+Q601,yes,CSD18536KCS CANDIDATE,CSD18536KCS,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:CSD18536KCS_TO2203_Drill1p2,https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf
+R601,yes,14 mOhm / 1% / >=1 W CANDIDATE,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_2512_6332Metric,~
+R602,yes,100 Ohm GATE,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+R603,yes,100 Ohm COMP,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+R604,yes,20.0 k / 1%,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+R605,yes,10.0 k / 1%,,PLACEMENT CANDIDATE - NOT RELEASED,Resistor_SMD:R_0805_2012Metric,~
+SW601,yes,MANUAL RESET (NO),ALPS SKHHAMA010 candidate,PLACEMENT CANDIDATE - NOT RELEASED,PickupPowerDraft:SW_ALPS_SKHHAMA010,~
+TP601,no,TP +6V_SERVO,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+TP602,no,TP GND,,PLACEMENT CANDIDATE - NOT RELEASED,TestPoint:TestPoint_THTPad_D3.0mm_Drill1.5mm,~
+U601,yes,LTC4210-2IS6#TRMPBF,LTC4210-2IS6#TRMPBF,PLACEMENT CANDIDATE - NOT RELEASED,Package_TO_SOT_SMD:TSOT-23-6_HandSoldering,https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf

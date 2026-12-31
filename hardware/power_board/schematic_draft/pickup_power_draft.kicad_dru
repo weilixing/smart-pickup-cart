@@ -1,0 +1,6 @@
+(version 1)
+# U1 standard TSOT-23-8 has 0.24/0.26 mm intrinsic pad gaps.
+# This exception applies ONLY between its own pads, never external tracks/vias.
+(rule "U1 TSOT8 intrinsic pad pitch"
+ (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U1') && B.memberOfFootprint('U1')")
+ (constraint clearance (min 0.2mm)))

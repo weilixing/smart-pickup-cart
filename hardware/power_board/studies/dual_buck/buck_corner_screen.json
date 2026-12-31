@@ -1,0 +1,181 @@
+{
+  "model": "ideal CCM steady-state; no parasitics, transient, stability or thermal validation",
+  "input_assumption_v": [
+    9.0,
+    12.6
+  ],
+  "frequency_hz": [
+    450000.0,
+    560000.0
+  ],
+  "inductance_tolerance": 0.2,
+  "current_limit_note": "Open-loop datasheet limits; closed-loop values can differ. A failing corner does not prove the converter cannot deliver 3 A, but cannot justify a fixed-frequency, no-limit 3 A guarantee. TI section 8.3.6 states valley limiting extends low-side conduction and changes the effective switching period; these screened boundaries are not maximum output-current ratings and must not alone reject a part.",
+  "rails": {
+    "logic_5v": {
+      "resistor_top_ohm": 73200,
+      "resistor_bottom_ohm": 10000,
+      "nominal_vout_v": 4.992,
+      "reference_and_resistor_only_range_v": [
+        4.908476403596405,
+        5.075804684684685
+      ],
+      "range_excludes": [
+        "feedback leakage",
+        "temperature coefficient of resistors",
+        "ripple",
+        "line/load regulation",
+        "trace drop",
+        "transient overshoot"
+      ],
+      "inductor_screen": [
+        {
+          "nominal_inductance_uH": 5.6,
+          "max_peak_a": 3.7517507918784654,
+          "max_valley_a": 2.705946933976179,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 12.6,
+            "vout_v": 5.075804684684685,
+            "frequency_hz": 450000.0,
+            "inductance_uH": 4.48,
+            "ripple_a": 1.5035015837569303,
+            "peak_a": 3.7517507918784654,
+            "valley_a": 2.2482492081215346,
+            "no_limit_average_bound_a": 2.9182492081215345
+          }
+        },
+        {
+          "nominal_inductance_uH": 6.8,
+          "max_peak_a": 3.6190888874293243,
+          "max_valley_a": 2.7578386515097946,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 9.0,
+            "vout_v": 5.075804684684685,
+            "frequency_hz": 560000.0,
+            "inductance_uH": 8.159999999999998,
+            "ripple_a": 0.4843226969804111,
+            "peak_a": 3.2421613484902054,
+            "valley_a": 2.7578386515097946,
+            "no_limit_average_bound_a": 2.9921613484902054
+          }
+        },
+        {
+          "nominal_inductance_uH": 8.2,
+          "max_peak_a": 3.5133907846974886,
+          "max_valley_a": 2.799183271983732,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 9.0,
+            "vout_v": 5.075804684684685,
+            "frequency_hz": 560000.0,
+            "inductance_uH": 9.839999999999998,
+            "ripple_a": 0.4016334560325359,
+            "peak_a": 3.200816728016268,
+            "valley_a": 2.799183271983732,
+            "no_limit_average_bound_a": 2.950816728016268
+          }
+        },
+        {
+          "nominal_inductance_uH": 10.0,
+          "max_peak_a": 3.4209804434519406,
+          "max_valley_a": 2.8353302830266602,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 9.0,
+            "vout_v": 5.075804684684685,
+            "frequency_hz": 560000.0,
+            "inductance_uH": 11.999999999999998,
+            "ripple_a": 0.32933943394667947,
+            "peak_a": 3.1646697169733398,
+            "valley_a": 2.8353302830266602,
+            "no_limit_average_bound_a": 2.9146697169733398
+          }
+        }
+      ]
+    },
+    "servo_6v": {
+      "resistor_top_ohm": 90900,
+      "resistor_bottom_ohm": 10100,
+      "nominal_vout_v": 6.0,
+      "reference_and_resistor_only_range_v": [
+        5.899372627372628,
+        6.100972972972972
+      ],
+      "range_excludes": [
+        "feedback leakage",
+        "temperature coefficient of resistors",
+        "ripple",
+        "line/load regulation",
+        "trace drop",
+        "transient overshoot"
+      ],
+      "inductor_screen": [
+        {
+          "nominal_inductance_uH": 5.6,
+          "max_peak_a": 3.78047029010993,
+          "max_valley_a": 2.7388911691614393,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 12.6,
+            "vout_v": 6.100972972972972,
+            "frequency_hz": 450000.0,
+            "inductance_uH": 4.48,
+            "ripple_a": 1.5609405802198597,
+            "peak_a": 3.78047029010993,
+            "valley_a": 2.21952970989007,
+            "no_limit_average_bound_a": 2.88952970989007
+          }
+        },
+        {
+          "nominal_inductance_uH": 6.8,
+          "max_peak_a": 3.64274023891406,
+          "max_valley_a": 2.78496919813295,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 9.0,
+            "vout_v": 6.100972972972972,
+            "frequency_hz": 560000.0,
+            "inductance_uH": 8.159999999999998,
+            "ripple_a": 0.4300616037340999,
+            "peak_a": 3.21503080186705,
+            "valley_a": 2.78496919813295,
+            "no_limit_average_bound_a": 2.96503080186705
+          }
+        },
+        {
+          "nominal_inductance_uH": 8.2,
+          "max_peak_a": 3.533004100562879,
+          "max_valley_a": 2.821681774061471,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 9.0,
+            "vout_v": 6.100972972972972,
+            "frequency_hz": 560000.0,
+            "inductance_uH": 9.839999999999998,
+            "ripple_a": 0.35663645187705834,
+            "peak_a": 3.178318225938529,
+            "valley_a": 2.821681774061471,
+            "no_limit_average_bound_a": 2.928318225938529
+          }
+        },
+        {
+          "nominal_inductance_uH": 10.0,
+          "max_peak_a": 3.4370633624615605,
+          "max_valley_a": 2.8537790547304063,
+          "all_screened_corners_under_min_limits": false,
+          "worst_corner": {
+            "vin_v": 9.0,
+            "vout_v": 6.100972972972972,
+            "frequency_hz": 560000.0,
+            "inductance_uH": 11.999999999999998,
+            "ripple_a": 0.2924418905391879,
+            "peak_a": 3.1462209452695937,
+            "valley_a": 2.8537790547304063,
+            "no_limit_average_bound_a": 2.8962209452695937
+          }
+        }
+      ]
+    }
+  }
+}

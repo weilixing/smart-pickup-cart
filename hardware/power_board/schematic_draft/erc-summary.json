@@ -1,0 +1,17 @@
+{
+  "tool": "KiCad CLI 9.0.9 sch erc",
+  "errors": 0,
+  "warnings": 0,
+  "violations": 0,
+  "source_sha256": {
+    "battery_voltage_branches.kicad_sch": "e2bc01d0b8e08d329664d9a42d970cf11823c79adcbcf84ffd6e17acc21da352",
+    "buck_5V.kicad_sch": "3f06fae24d6510c26c29bdae8c08bf0027a900ed8929515f43fafc542b630b93",
+    "buck_6V.kicad_sch": "d8de1137241ff966c53ae1cd524079798992bab12850e125297b49671029bbf6",
+    "estop_and_actuator_bus.kicad_sch": "d13f13660454869f47d268b8842c4e55bc3930e013b6ce36e7af438dc49ba293",
+    "input_protection.kicad_sch": "521f57d15cc8dc2df4cee5d4af912d6a5b5ef149ad63eed8dea5bd7b23318b1d",
+    "pickup_power_draft.kicad_sch": "6814e19566c5e8f2407199ec500009c0e8bd5966a72fce3c085b0d5ff7f66741",
+    "protection_ra8.kicad_sch": "96bf3cb6bad3fa05cf82f5fe93ac174268f8edaa97df4fb88ea014982adb5ffb",
+    "protection_servo.kicad_sch": "84f3b0870bc2f2f6c4066ad47de8b7e03638658691c53bf95532165d47b24346"
+  },
+  "scope": "Electrical-rule connectivity only; not load, thermal or fault qualification."
+}

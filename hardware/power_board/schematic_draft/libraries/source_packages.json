@@ -1,0 +1,16 @@
+[
+  {
+    "name": "kicad-footprints",
+    "version": "9.0.9~ubuntu24.04.1",
+    "url": "https://ppa.launchpadcontent.net/kicad/kicad-9.0-releases/ubuntu/pool/main/k/kicad-library-footprints/kicad-footprints_9.0.9~ubuntu24.04.1_all.deb",
+    "sha256": "a2b6e341d87727502d2100bb70ceb11602ac70322c7b773058f1eb4016e04b93",
+    "size": 6899614
+  },
+  {
+    "name": "kicad-symbols",
+    "version": "9.0.9~ubuntu24.04.1",
+    "url": "https://ppa.launchpadcontent.net/kicad/kicad-9.0-releases/ubuntu/pool/main/k/kicad-library-symbols/kicad-symbols_9.0.9~ubuntu24.04.1_all.deb",
+    "sha256": "73bc5b5f7ada14abcbe324c5f289c6cf807db379a9ffaaaecc877df1b619bd0a",
+    "size": 2526672
+  }
+]

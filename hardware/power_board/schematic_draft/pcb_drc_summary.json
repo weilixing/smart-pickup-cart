@@ -1,0 +1,21 @@
+{
+  "status": "ROUTED_CAD_CHECKS_PASS",
+  "fabrication_ready": false,
+  "scope": "DRC and schematic parity only; component ratings, thermals, cable clearances, load behavior and chassis remain unqualified.",
+  "mode": "strict",
+  "kicad_version": "9.0.9",
+  "counts": {
+    "violations": 0,
+    "schematic_parity": 0,
+    "unconnected_items": 0
+  },
+  "rule_counts": {},
+  "source_sha256": {
+    "pickup_power_draft.kicad_pcb": "d514f36115d3c2bf1b3f986666f513040231665c34c97f88ee53e2539f1d9908",
+    "pickup_power_draft.kicad_pro": "93879199106e9790c83165b6f4ab65274973f36bea34d53b1f67b3b8fdee1e0d",
+    "pickup_power_draft.kicad_dru": "c46f5eecc6cb9c2cf47c5585dd298f6db24bad904ce0c916074184ddc815451c",
+    "pickup_power_draft.kicad_sch": "6814e19566c5e8f2407199ec500009c0e8bd5966a72fce3c085b0d5ff7f66741",
+    "pickup_power_draft.xml": "a0a65180e8dff5cf8f8608a7be88a6ea7e6f943f37da2efd93fb08eed790342f"
+  },
+  "remaining_work": "Confirm chassis and harness fit, exact load and component ratings, RA8 supply entry, motor regeneration, fuse coordination, power/thermal and fault behavior before manufacturing release."
+}

@@ -1,0 +1,44 @@
+{
+  "status": "R3 PARAMETER ESTIMATES; NOT FABRICATION OR RATING APPROVAL",
+  "output_protection": {
+    "nominal_limit_A": 3.5714285714285716,
+    "initial_only_min_A": 3.1117397454031117,
+    "initial_only_max_A": 4.040404040404041,
+    "with_shunt_temperature_min_A": 3.0885754296805072,
+    "with_shunt_temperature_max_A": 4.070936060860493,
+    "shunt_loss_at_3A_W": 0.126,
+    "shunt_drop_at_3A_V": 0.042,
+    "scope": "44-56 mV controller table; 14 milliohm +/-1% and assumed shunt temp -40..125 C, TCR <=75 ppm/C; actual resistor self-heating/MPN and 6 V controller behavior need validation. Not a guarantee of exactly 3 A current limiting."
+  },
+  "input_mos_cold_loss_20A_W": 0.64,
+  "power_budget": {
+    "assumed_each_converter_efficiency": 0.8,
+    "regulated_output_load_W": 35.5,
+    "cases": [
+      {
+        "battery_V": 9.0,
+        "regulated_input_A": 4.930555555555555,
+        "motor_15A_plus_pi_10A_plus_regulators_A": 29.930555555555557,
+        "remaining_motor_plus_pi_A_at_20A_total": 15.069444444444445
+      },
+      {
+        "battery_V": 11.1,
+        "regulated_input_A": 3.997747747747747,
+        "motor_15A_plus_pi_10A_plus_regulators_A": 28.99774774774775,
+        "remaining_motor_plus_pi_A_at_20A_total": 16.00225225225225
+      },
+      {
+        "battery_V": 12.6,
+        "regulated_input_A": 3.5218253968253967,
+        "motor_15A_plus_pi_10A_plus_regulators_A": 28.521825396825395,
+        "remaining_motor_plus_pi_A_at_20A_total": 16.478174603174605
+      }
+    ],
+    "scope": "Budget example only; 20 A is a provisional design target, not a precise fuse trip current or proven PCB rating; excludes other input/control losses."
+  },
+  "references": [
+    "https://oss.hobbywing.com/pdf/pdfcn/UBEC5Acn.pdf",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/421012fa.pdf",
+    "https://www.ti.com/lit/ds/symlink/csd18536kcs.pdf"
+  ]
+}
