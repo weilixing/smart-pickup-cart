@@ -250,17 +250,19 @@ class MotorBridgeTests(unittest.TestCase):
         node._task_fault = RecordingPublisher()
         with patch.object(bridge.time, "monotonic", return_value=10.0) as clock:
             node._on_mode(UInt8(data=2))
-            clock.return_value = 10.4
+            clock.return_value = 10.2
             node._on_task_tick(bridge.Empty())
-            clock.return_value = 10.8
+            clock.return_value = 10.499
             node._send_heartbeat()
             self.assertEqual(node._mode, 2)
-            clock.return_value = 11.0
+            clock.return_value = 10.5
             node._send_heartbeat()
             node._on_task_tick(bridge.Empty())
         self.assertEqual(node._mode, 3)
         self.assertEqual(len(node._task_fault.messages), 1)
-        self.assertEqual(self.commands(node)[-1], (protocol.CMD_SET_MODE, b"\x03"))
+        self.assertEqual(node._ser.frames[-2:], [
+            protocol.pack_set_mode(3), protocol.pack_set_vel(0, 0, 0),
+        ])
         node._on_arm_seq(UInt8(data=1))
         self.assertNotIn(protocol.CMD_ARM_SEQ, [cmd for cmd, _ in self.commands(node)])
 
@@ -268,9 +270,37 @@ class MotorBridgeTests(unittest.TestCase):
         node = self.make_node()
         with patch.object(bridge.time, "monotonic", return_value=10.0) as clock:
             node._on_mode(UInt8(data=2))
-            clock.return_value = 10.5
+            clock.return_value = 10.3
             node._on_task_tick(bridge.Empty())
             self.assertEqual(node._mode, 3)
+
+    def test_task_deadline_is_inclusive_before_next_heartbeat(self):
+        node = self.make_node()
+        with patch.object(bridge.time, "monotonic", return_value=2.0) as clock:
+            node._on_mode(UInt8(data=2))
+            clock.return_value = 2.299
+            node._send_heartbeat()
+            self.assertEqual(node._mode, 2)
+            clock.return_value = 2.300
+            node._send_heartbeat()
+            self.assertEqual(node._mode, 3)
+
+    def test_only_complete_feedback_renews_return_deadline(self):
+        node = self.make_node()
+        ser = node._ser
+        feedback = protocol.pack_frame(protocol.CMD_LINE, protocol.LINE_STRUCT.pack(0, 1, 0))
+        with patch.object(bridge.time, "monotonic", return_value=0.0) as clock:
+            samples = iter([(0.25, feedback), (0.549, feedback[:-1]), (0.55, b"")])
+
+            def receive(_size):
+                clock.return_value, data = next(samples)
+                return data
+
+            ser.read = Mock(side_effect=receive)
+            node._read_loop()
+        self.assertEqual(ser.read.call_count, 3)
+        self.assertFalse(ser.is_open)
+        self.assertEqual(ser.frames, [protocol.pack_set_mode(3), protocol.pack_set_vel(0, 0, 0)])
 
     def test_read_failure_stops_both_directions(self):
         node = self.make_node()
@@ -290,7 +320,7 @@ class MotorBridgeTests(unittest.TestCase):
         ser.read = Mock(side_effect=[b"noise", b"noise", b"noise"])
         with patch.object(bridge.time, "monotonic", return_value=0.0) as clock:
             def receive(_size):
-                clock.return_value += 0.5
+                clock.return_value += 0.15
                 return b"noise"
             ser.read.side_effect = receive
             node._read_loop()

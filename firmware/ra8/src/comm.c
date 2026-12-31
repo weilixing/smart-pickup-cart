@@ -142,15 +142,15 @@ void comm_poll_rx(void)
 {
     /* 先判超时再处理本轮新帧，迟到心跳不能让旧命令复活。 */
     uint32_t now = board_millis();
-    if (g_rx_len && (now - g_last_byte_ms) > APP_HEARTBEAT_TIMEOUT_MS) {
+    if (g_rx_len && (now - g_last_byte_ms) >= APP_HEARTBEAT_TIMEOUT_MS) {
         g_rx_len = 0;
     }
-    if ((now - g_cmd.last_rx_ms) > APP_HEARTBEAT_TIMEOUT_MS && g_cmd.mode != 3u) {
+    if ((now - g_cmd.last_rx_ms) >= APP_HEARTBEAT_TIMEOUT_MS && g_cmd.mode != 3u) {
         emergency_stop();
         g_rx_len = 0;
     }
     if (g_cmd.velocity_valid &&
-        (now - g_cmd.last_velocity_ms) > APP_HEARTBEAT_TIMEOUT_MS) {
+        (now - g_cmd.last_velocity_ms) >= APP_HEARTBEAT_TIMEOUT_MS) {
         clear_velocity();
     }
     uint8_t tmp[64];

@@ -9,7 +9,7 @@
 #include "motor.h"
 #include "obstacle.h"
 
-static uint32_t now;
+static uint32_t now, boot_ms;
 static uint8_t rx[64];
 static uint16_t rx_len;
 static int16_t duty;
@@ -19,7 +19,7 @@ static bool lost_line, rx_error;
 static int32_t encoder;
 static bool accept_tx;
 static unsigned voice_done_attempts, voice_done_sent;
-void board_init(void) { now = 0; rx_len = 0; duty = 0; accept_tx = true; voice_done_attempts = voice_done_sent = 0; }
+void board_init(void) { now = boot_ms; rx_len = 0; duty = 0; accept_tx = true; voice_done_attempts = voice_done_sent = 0; }
 uint32_t board_millis(void) { return now; }
 void board_delay_ms(uint32_t ms) { now += ms; }
 void board_motor_set_duty(int16_t l, int16_t r) { (void)r; duty = l; }
@@ -71,14 +71,14 @@ static void test_motion_timeout(void)
     ++now;
     app_loop();
     assert(duty > 0 && comm_cmd()->cmd_vy_mm_s == 0);
-    now += 400;
+    now += 399;
     frame(PROTO_CMD_HEARTBEAT, NULL, 0);
     app_loop();
-    assert(duty > 0);
-    now += 101;
+    assert(duty > 0 && comm_cmd()->velocity_valid);
+    ++now;
     frame(PROTO_CMD_HEARTBEAT, NULL, 0);
     app_loop();
-    assert(duty == 0 && !comm_cmd()->velocity_valid);
+    assert(duty == 0 && !comm_cmd()->velocity_valid && comm_cmd()->mode == 1);
     frame(PROTO_CMD_SET_VEL, velocity, 6);
     ++now;
     app_loop();
@@ -104,7 +104,7 @@ static void test_motion_timeout(void)
     frame(0x7F, nested, 5);
     app_loop();
     assert(comm_cmd()->last_rx_ms == last && comm_cmd()->mode == 2);
-    now = last + 501;
+    now = last + 401;
     frame(PROTO_CMD_HEARTBEAT, NULL, 0); /* delayed beyond link timeout */
     app_loop();
     assert(duty == 0 && comm_cmd()->mode == 3);
@@ -121,6 +121,60 @@ static void test_motion_timeout(void)
     app_loop();
     assert(duty == 0 && comm_cmd()->mode == 3);
     rx_error = false;
+}
+
+static void test_deadlines(uint32_t start)
+{
+    uint8_t velocity[] = {180, 0, 0, 0, 0, 0};
+    boot_ms = start;
+    app_init();
+    mode_frame(2);
+    uint32_t last = now;
+    now = last + 399u;
+    app_loop();
+    assert(comm_cmd()->mode == 2 && duty > 0);
+    now = last + 400u;
+    frame(PROTO_CMD_HEARTBEAT, NULL, 0); /* exactly at expiry */
+    app_loop();
+    assert(comm_cmd()->mode == 3 && duty == 0);
+    ++now;
+    frame(PROTO_CMD_SET_VEL, velocity, 6);
+    app_loop();
+    assert(comm_cmd()->mode == 3 && duty == 0 && !comm_cmd()->velocity_valid);
+
+    /* A mode change split by 400 ms must not release a stop. */
+    uint8_t remote = 1;
+    frame(PROTO_CMD_SET_MODE, &remote, 1);
+    uint8_t trailer = rx[--rx_len];
+    app_loop();
+    now += 400u;
+    rx[0] = trailer;
+    rx_len = 1;
+    app_loop();
+    assert(comm_cmd()->mode == 3 && duty == 0);
+
+    app_init();
+    mode_frame(1);
+    ++now;
+    frame(PROTO_CMD_SET_VEL, velocity, 6);
+    app_loop();
+    last = now;
+    now = last + 399u;
+    frame(PROTO_CMD_HEARTBEAT, NULL, 0);
+    app_loop();
+    assert(comm_cmd()->velocity_valid && duty > 0);
+    now = last + 400u;
+    app_loop();
+    assert(comm_cmd()->mode == 1 && !comm_cmd()->velocity_valid && duty == 0);
+    ++now;
+    frame(PROTO_CMD_SET_VEL, velocity, 6);
+    app_loop();
+    assert(comm_cmd()->velocity_valid && duty > 0);
+    now += 400u;
+    frame(PROTO_CMD_SET_VEL, velocity, 6); /* link also timed out */
+    app_loop();
+    assert(comm_cmd()->mode == 3 && !comm_cmd()->velocity_valid && duty == 0);
+    boot_ms = 0;
 }
 
 static void test_arm_estop(void)
@@ -148,7 +202,7 @@ static void test_arm_estop(void)
     mode_frame(0);
     frame(PROTO_CMD_ARM_SEQ, &pick, 1);
     app_loop();
-    now += 501;
+    now += 400; /* timeout must win over the next 400 ms pose */
     app_loop();
     assert(!arm_busy() && servo_commands == 8);
 }
@@ -215,9 +269,12 @@ int main(void)
         if (now > 100) assert(duty > 0);
     }
     /* The faster heartbeat must not remove the existing link-loss stop. */
-    now = 2501;
+    now = 2399;
     app_loop();
-    assert(duty == 0);
+    assert(duty > 0);
+    now = 2400;
+    app_loop();
+    assert(duty == 0 && comm_cmd()->mode == 3);
 
     app_init();
     uint8_t voice = 1;
@@ -235,6 +292,8 @@ int main(void)
     app_loop();
     assert(voice_done_sent == 1); /* Exactly one accepted completion event. */
     test_motion_timeout();
+    test_deadlines(0);
+    test_deadlines(UINT32_MAX - 200u);
     test_arm_estop();
     test_sensors_and_resync();
     test_encoder_wrap();

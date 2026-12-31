@@ -35,10 +35,11 @@ def to_i16_milli(value: float) -> int:
 class MotorBridge(Node):
     """串口桥：cmd_vel（含横移 linear.y）下行；里程计等上行。"""
 
-    # MCU 的通信超时为 500 ms；任务模式也必须保持足够频率的心跳。
+    # 为 500 ms 设计目标预留轮询和通信时间。主机调度和实际制动还需单独测量。
     HEARTBEAT_PERIOD = 0.1
-    TASK_TIMEOUT = 0.5
-    RX_TIMEOUT = 1.0
+    TASK_TIMEOUT = 0.3
+    RX_TIMEOUT = 0.3
+    UART_TIMEOUT = 0.05
 
     def __init__(self) -> None:
         super().__init__("motor_bridge")
@@ -102,7 +103,9 @@ class MotorBridge(Node):
             return
         if serial is None:
             raise RuntimeError("缺少 pyserial，请安装 python3-serial")
-        self._ser = serial.Serial(port, baud, timeout=0.1, write_timeout=0.1, exclusive=True)
+        self._ser = serial.Serial(
+            port, baud, timeout=self.UART_TIMEOUT, write_timeout=self.UART_TIMEOUT, exclusive=True
+        )
         try:
             self._write(protocol.pack_set_vel(0, 0, 0))
             self._write(protocol.pack_set_mode(1))
@@ -150,7 +153,7 @@ class MotorBridge(Node):
 
     def _task_expired(self, now: float) -> bool:
         if self._mode != 2 or (self._last_task_tick is not None
-                               and now - self._last_task_tick < self.TASK_TIMEOUT):
+                               and now < self._last_task_tick + self.TASK_TIMEOUT):
             return False
         self._on_mode(UInt8(data=3))
         self.get_logger().error("循迹任务保活超时，已请求急停")
@@ -189,11 +192,15 @@ class MotorBridge(Node):
         if mode != previous:
             self._last_task_tick = time.monotonic() if mode == 2 else None
             self._clear_velocity()
-            self._write(protocol.pack_set_vel(0, 0, 0))
+            if mode != 3:
+                self._write(protocol.pack_set_vel(0, 0, 0))
         self._mode = mode
+        # 循迹时 RA8 忽略速度帧。先发模式 3，避免急停等待额外一次串口写。
         self._write(protocol.pack_set_mode(self._mode))
-        if mode == 3 and previous != 3 and self._running:
-            self._task_fault.publish(Empty())
+        if mode == 3 and previous != 3:
+            self._write(protocol.pack_set_vel(0, 0, 0))
+            if self._running:
+                self._task_fault.publish(Empty())
 
     def _on_arm_seq(self, msg: UInt8) -> None:
         if self._mode != 3 and msg.data in (0, 1, 2):
@@ -245,8 +252,8 @@ class MotorBridge(Node):
                 if not self._running:
                     return
                 now = time.monotonic()
-                if now - last_rx >= self.RX_TIMEOUT:
-                    self._link_failed("超过 1 秒没有收到完整遥测或 ACK")
+                if now >= last_rx + self.RX_TIMEOUT:
+                    self._link_failed(f"{self.RX_TIMEOUT * 1000:g} ms 内没有收到完整遥测或 ACK")
                     return
                 for cmd, payload in self._parser.feed(data):
                     if not self._running:
